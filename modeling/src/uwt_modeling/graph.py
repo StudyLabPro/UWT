@@ -1,5 +1,6 @@
 """A four-part proximity graph in the one-dimensional additive UWT model."""
 
+from collections import deque
 from itertools import combinations
 from math import isfinite
 from numbers import Real
@@ -37,3 +38,44 @@ def relation_graph(
         if distance < radius or (distance == radius and error <= 0):
             edges.append([i, j])
     return {"distances": distances.tolist(), "edges": edges}
+
+
+def relation_horizon(offsets: list[float], radius: float) -> dict:
+    """Predict when each part can observe each source under synchronous exchange.
+
+    One edge takes one round. An unreachable source has no arrival time.
+    Components partition the parts only at convergence. Earlier neighbourhoods
+    may overlap without coinciding.
+    """
+    graph = relation_graph(offsets, radius)
+    # Preserve the exact boundary decisions rather than thresholding the
+    # rounded distances a second time.
+    neighbours = [[] for _ in offsets]
+    for i, j in graph["edges"]:
+        neighbours[i].append(j)
+        neighbours[j].append(i)
+
+    arrivals = []
+    components = []
+    convergence = 0
+    for origin in range(len(offsets)):
+        times = [None] * len(offsets)
+        times[origin] = 0
+        queue = deque([origin])
+        while queue:
+            part = queue.popleft()
+            for other in neighbours[part]:
+                if times[other] is None:
+                    times[other] = times[part] + 1
+                    convergence = max(convergence, times[other])
+                    queue.append(other)
+        arrivals.append(times)
+        members = [i for i, t in enumerate(times) if t is not None]
+        if origin == members[0]:
+            components.append(members)
+    return {
+        "graph": graph,
+        "arrivals": arrivals,
+        "components": components,
+        "convergence": convergence,
+    }
