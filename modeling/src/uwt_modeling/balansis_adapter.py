@@ -1,61 +1,55 @@
-"""Адаптер Balansis (АКТ — теория абсолютной компенсации) — векторизованный.
+"""Адаптер Balansis (АКТ — теория абсолютной компенсации).
 
-Честная карта компенсации (VERIFIED — закреплено тестами
-tests/test_balansis_adapter_and_metrics.py):
+Суммы и матричные произведения используют точное накопление с одним
+округлением на выходное значение. Повторное накопление с вычитанием
+округлённого результата даёт оценку остатка без редукций NumPy.
 
-- **Компенсируются** (через `balansis.numpy_integration`): суммы — error-free
-  transform (попарный Knuth TwoSum), осевые суммы — тот же EFT вдоль последней
-  оси, матричные произведения — BLAS + log-space защита от переполнения,
-  поэлементные сложение (Kahan two-sum) и умножение (overflow-safe).
-- **НЕ компенсируются** (сырой numpy, компенсация не применяется):
-  поэлементное деление (`compensated_elementwise_divide`) и поэлементные
-  exp/cos/sin/sqrt/log (`compensated_elementwise`). В Balansis нет
-  компенсированных float-векторных версий этих операций: его
-  `ufunc_exp`/`ufunc_log` и т.п. — объектные ufunc над `AbsoluteValue`
-  (Python-цикл, семантика АКТ-объектов), а не компенсация округления float64.
-  Префикс `compensated_` в именах этих двух функций сохранён только ради
-  стабильности API вызывающего кода; фактическое поведение — raw numpy.
-
-Ни одного Python-цикла по объектам `AbsoluteValue`, что даёт ускорение на
-порядки на больших структурах (реальные замеры — benchmarks/RESULTS.md).
-
-Balansis привязывает numpy на импорте, поэтому эти вызовы иммунны к
-monkeypatch'у `np.sum`/`np.matmul` в runtime-тесте ACT-чистоты волновой функции:
-сам модуль `wavefunction.py` по-прежнему не имеет сырых numpy-редукций.
+Поэлементные сложение и умножение выполняет Balansis. Деление и
+трансцендентные функции выполняет NumPy без компенсации.
 """
 from __future__ import annotations
 
 import numpy as np
 
+from balansis.array import exact_matmul, exact_sum
 from balansis.numpy_integration import (
     compensated_array_add as _bal_add,
     compensated_array_multiply as _bal_mul,
-    compensated_axis_sum as _bal_axis_sum,
-    compensated_matmul as _bal_matmul,
-    compensated_sum_c as _bal_sum_c,
 )
 
 _ELEMENTWISE = {"exp": np.exp, "cos": np.cos, "sin": np.sin, "sqrt": np.sqrt, "log": np.log}
 
 
 def compensated_sum(values: np.ndarray) -> tuple[float, float]:
-    """Компенсированная сумма (EFT); возвращает (результат, компенсация)."""
-    return _bal_sum_c(np.asarray(values, dtype=float))
+    """Сумма всех элементов и модуль остатка её округления."""
+    total, error = compensated_axis_sum(np.asarray(values, dtype=float).ravel())
+    return float(total), float(error)
 
 
 def compensated_axis_sum(values: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Компенсированные суммы по последней оси; возвращает (суммы, компенсации)."""
-    return _bal_axis_sum(np.asarray(values, dtype=float))
+    """Суммы по последней оси и модули остатков их округления."""
+    values = np.asarray(values, dtype=float)
+    totals = exact_sum(values, axis=-1)
+    extended = np.concatenate((values, -totals[..., None]), axis=-1)
+    return totals, np.abs(exact_sum(extended, axis=-1))
 
 
 def compensated_matmul(a: np.ndarray, b: np.ndarray) -> tuple[np.ndarray, float]:
-    """Вещественное матричное произведение через векторизованный ACT-GEMM Balansis."""
+    """Вещественное матричное произведение и максимум модулей остатков."""
     a = np.asarray(a, dtype=float)
     b = np.asarray(b, dtype=float)
-    if not a.any() or not b.any():
-        return np.zeros((a.shape[0], b.shape[1])), 1.0
-    result, compensation = _bal_matmul(a, b)
-    return result, float(compensation)
+    result = exact_matmul(a, b)
+    # Accumulate AB - result with one rounding per entry. Extend along the
+    # smaller output dimension to bound the size of the identity matrix.
+    rows, cols = result.shape
+    if rows <= cols:
+        left = np.hstack((a, np.eye(rows)))
+        right = np.vstack((b, -result))
+    else:
+        left = np.hstack((a, -result))
+        right = np.vstack((b, np.eye(cols)))
+    residual = exact_matmul(left, right)
+    return result, float(np.abs(residual).max(initial=0))
 
 
 def compensated_complex_matmul(a: np.ndarray, b: np.ndarray) -> tuple[np.ndarray, float]:

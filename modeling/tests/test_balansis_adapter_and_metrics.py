@@ -40,6 +40,20 @@ def test_compensated_matmul_matches_numpy():
     assert np.allclose(result, a @ b, atol=1e-10)
 
 
+def test_rounding_diagnostics_measure_the_residual_without_losing_it():
+    tiny = 2.0**-54
+    pairs = np.array([[1.0, tiny], [1.0, -tiny]])
+    sums, errors = ba.compensated_axis_sum(pairs)
+    np.testing.assert_array_equal(sums, [1.0, 1.0])
+    np.testing.assert_array_equal(errors, [tiny, tiny])
+    assert ba.compensated_sum(pairs[0]) == (1.0, tiny)
+    column = np.ones((2, 1))
+    for a, b in ((pairs, column), (column.T, pairs.T)):
+        product, error = ba.compensated_matmul(a, b)
+        np.testing.assert_array_equal(product, np.ones((a.shape[0], b.shape[1])))
+        assert error == tiny
+
+
 def test_compensated_complex_matmul_matches_numpy():
     rng = np.random.default_rng(3)
     a = rng.normal(size=(8, 8)) + 1j * rng.normal(size=(8, 8))

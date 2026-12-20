@@ -2,9 +2,20 @@ from __future__ import annotations
 
 from dataclasses import replace
 import numpy as np
+from balansis import dot_array
+from balansis.array import exact_sum
 
 from .config import UWTConfig
 from .universe import RelationalUniverse
+
+
+def _linear_fit(y: np.ndarray) -> tuple[float, float, float]:
+    """Keep the level separate while fitting a trend on a centered time axis."""
+    t = np.arange(len(y), dtype=float) - (len(y) - 1) / 2
+    # Subtraction cannot overflow when the observations share a sign.
+    level = float(y[0]) if y.min() >= 0 or y.max() <= 0 else 0.0
+    slope = dot_array(t, y) / dot_array(t, t)
+    return slope, exact_sum(y - level) / len(y), level
 
 
 def linear_forecast(values: list[float] | np.ndarray, horizon: int) -> list[float]:
@@ -13,10 +24,9 @@ def linear_forecast(values: list[float] | np.ndarray, horizon: int) -> list[floa
         return []
     if len(y) == 1:
         return [float(y[0])] * horizon
-    x = np.arange(len(y), dtype=float)
-    slope, intercept = np.polyfit(x, y, deg=1)
-    future_x = np.arange(len(y), len(y) + horizon, dtype=float)
-    return [float(v) for v in slope * future_x + intercept]
+    slope, mean, level = _linear_fit(y)
+    future_x = np.arange(horizon, dtype=float) + (len(y) + 1) / 2
+    return [float(v) for v in slope * future_x + mean + level]
 
 
 def _fit_exp_relaxation(y: np.ndarray) -> dict | None:
@@ -87,9 +97,10 @@ def model_forecast(values: list[float] | np.ndarray, horizon: int) -> dict:
     result: dict = {"selected": "linear", "forecast": linear_pred, "linear": {"sse": 0.0}, "exp_relaxation": None}
     if len(y) < 2:
         return result
-    t = np.arange(len(y), dtype=float)
-    slope, intercept = np.polyfit(t, y, deg=1)
-    result["linear"]["sse"] = float(np.sum((slope * t + intercept - y) ** 2))
+    t = np.arange(len(y), dtype=float) - (len(y) - 1) / 2
+    slope, mean, level = _linear_fit(y)
+    residual = slope * t + mean - (y - level)
+    result["linear"]["sse"] = dot_array(residual, residual)
     exp_fit = _fit_exp_relaxation(y)
     if exp_fit is not None:
         result["exp_relaxation"] = exp_fit
