@@ -7,7 +7,7 @@ export function TopNavigation({ active, onChange }: { active: Tab; onChange?: (t
   const { lang, t, toggleLang } = useLang()
   const [open,setOpen]=useState(false)
   const portal=import.meta.env.MODE==='atlas'
-  const primary=portal?navigationTabs.slice(0,2):navigationTabs.filter(tab=>['home','examples','monograph'].includes(tab.id))
+  const primary=portal?navigationTabs.slice(0,2):navigationTabs.filter(tab=>['home','examples','monograph','donate'].includes(tab.id))
   const others=navigationTabs.filter(tab=>!primary.includes(tab))
   useEffect(()=>{
     if(!open)return
@@ -41,6 +41,7 @@ export function TopNavigation({ active, onChange }: { active: Tab; onChange?: (t
     </a>
     <nav className="orbitLinks" aria-label={lang==='ru'?'Разделы':'Sections'}>{primary.map(renderLink)}</nav>
     <div className="atlasTools">
+      {!portal&&<a className="mobileDonate" href={href('donate')} onClick={e=>handleTabClick(e,'donate')}>{lang==='ru'?'Поддержать':'Support'}</a>}
       <a className="backScience" href={returnPath}>Magic Science <ArrowUpRight/></a>
       <button aria-label={lang==='ru'?'Switch to English':'Переключить на русский'} onClick={toggleLang}><Globe2/>{lang==='ru'?'EN':'RU'}</button>
       <button className="moreAtlas" aria-label={lang==='ru'?'Меню':'Menu'} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X/>:<Menu/>}</button>

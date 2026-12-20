@@ -1,20 +1,15 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tsconfigPaths from "vite-tsconfig-paths";
+import tsconfigPaths from 'vite-tsconfig-paths'
 
-// https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command, mode }) => ({
   build: {
-    sourcemap: 'hidden',
+    sourcemap: false,
   },
   plugins: [
-    react({
-      babel: {
-        plugins: [
-          'react-dev-locator',
-        ],
-      },
-    }),
-    tsconfigPaths()
+    react(command === 'serve' && mode === 'development'
+      ? { babel: { plugins: ['react-dev-locator'] } }
+      : {}),
+    tsconfigPaths(),
   ],
-})
+}))

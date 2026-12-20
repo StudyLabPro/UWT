@@ -300,3 +300,26 @@ summary{cursor:pointer}
 .neuron.center,.magicNeuron.center{stroke:#ffe6ca;filter:drop-shadow(0 0 2px #ff8233)}
 .sweep:has([aria-pressed=true])~svg [data-center=true].active{stroke-dasharray:6 2;animation:impulse .8s linear infinite}
 @keyframes impulse{to{stroke-dashoffset:-16}}
+
+/* Standalone reader and support routes. */
+.atlasBar .mobileDonate{display:none}
+.orbitLinks a[href="/donate"],.atlasBar .mobileDonate{color:var(--amber)}
+.footerInner>*{min-width:0;overflow-wrap:anywhere}
+.footerInner .codeBlock{max-width:100%;white-space:pre-wrap}
+@media(max-width:960px){
+  .monographHero,.footerInner{grid-template-columns:minmax(0,1fr)}
+  .monographStats{grid-template-columns:repeat(3,minmax(0,1fr));overflow-wrap:anywhere}
+  .monographHero{padding:18px}
+  .chapterSwitcher{max-width:100%}
+  .chapterSelect{min-width:0;max-width:100%}
+}
+@media(max-width:800px){
+  .atlasBar .mobileDonate{display:flex;font-size:13px}
+}
+@media(max-width:580px){
+  .footerLinks{grid-template-columns:minmax(0,1fr)}
+  .footerLink{min-height:0}
+  .monographHero h1,.donationHero h1{font-size:clamp(24px,7.5vw,36px)}
+  .monographStats div{padding:7px}
+  .monographAside{max-height:none}
+}

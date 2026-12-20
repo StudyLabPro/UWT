@@ -86,14 +86,14 @@ export const tabMetadata: Record<Tab, TabMeta> = {
   },
   graph: {
     id: 'graph',
-    title: loc('Полный граф экосистемы UWT', 'Full UWT ecosystem graph'),
+    title: loc('Граф исследований UWT', 'UWT research graph'),
     description: loc(
-      'Интерактивный граф зависимостей и взаимосвязей между репозиториями, сервисами и компонентами dev-стека в одном экране.',
-      'An interactive full-stack graph of dependencies and links between repositories, services, and components in one view.',
+      'Интерактивная карта связей между UWT, Balansis, MagicBrain и ANU.',
+      'An interactive map connecting UWT, Balansis, MagicBrain and ANU.',
     ),
     keywords: loc(
-      ['полный граф', 'экосистема UWT', 'зависимости', 'репозитории', 'инфраструктура'],
-      ['full graph', 'UWT ecosystem', 'dependencies', 'repositories', 'infrastructure'],
+      ['граф', 'UWT', 'Balansis', 'MagicBrain', 'ANU'],
+      ['research graph', 'UWT', 'Balansis', 'MagicBrain', 'ANU'],
     ),
   },
   donate: {

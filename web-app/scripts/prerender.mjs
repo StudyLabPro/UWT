@@ -7,7 +7,7 @@
  * ВНИМАНИЕ: таблица маршрутов дублирует src/data/navigation.ts (RU-вариант,
  * канонический для краулеров). При изменении навигации обновить и здесь.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -40,6 +40,11 @@ const routes = [
       'Как MetaBrain и архитектура MAGIC интегрируются с Unified Whole Theory: визуализация связей, идеи когнитивного слоя и взаимосвязи с реляционными моделями.',
   },
   {
+    path: '/graph',
+    title: 'Граф исследований UWT',
+    description: 'Интерактивная карта связей между UWT, Balansis, MagicBrain и ANU.',
+  },
+  {
     path: '/donate',
     title: 'Поддержать проект UWT',
     description:
@@ -62,6 +67,34 @@ const setMetaContent = (html, pattern, replacement) => {
   }
   return html.replace(pattern, replacement)
 }
+
+// Only publish the reviewed static documents and Vite assets. In particular,
+// hidden source maps are still separate public files if copied into dist.
+const documents = new Set([
+  'index.html', 'ecosystem.html', 'favicon.svg', 'og-image.png', 'og-image.svg',
+  'robots.txt', 'site.webmanifest', 'sitemap.xml',
+  ...routes.map(route => route.path.slice(1) + '/index.html'),
+])
+function checkFiles(directory, prefix = '') {
+  for (const item of readdirSync(directory, {withFileTypes:true})) {
+    const name = prefix + item.name
+    const file = join(directory, item.name)
+    if (item.isDirectory()) {
+      checkFiles(file, name + '/')
+      continue
+    }
+    if (!item.isFile() || (!documents.has(name) && !/^assets\/[\w.-]+-[\w-]{8}\.(?:js|css|ttf|woff2?)$/.test(name))) {
+      throw new Error('Unexpected file in the public build: ' + name)
+    }
+    if (/\.(?:js|css|html)$/.test(name)) {
+      const text = readFileSync(file, 'utf8')
+      if (/trae-inspector-|sourceMappingURL=|react-dev-locator|\/(?:Users|root)\/|-----BEGIN [^\n]*PRIVATE KEY-----|\b(?:sk|rk)_(?:live|test)_/.test(text)) {
+        throw new Error('Development metadata or sensitive data in ' + name)
+      }
+    }
+  }
+}
+checkFiles(distDir)
 
 const template = readFileSync(join(distDir, 'index.html'), 'utf8')
 

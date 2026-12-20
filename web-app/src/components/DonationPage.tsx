@@ -75,7 +75,7 @@ export function DonationPage() {
 
           {donationStatus === 'success' && (
             <div className="donationNotice success" role="status">
-              Спасибо! Stripe подтвердил возврат после оплаты. Ваш вклад уже стал частью общей структуры.
+              Спасибо за поддержку. Статус платежа можно проверить в подтверждении от Stripe.
             </div>
           )}
           {donationStatus === 'cancelled' && (
