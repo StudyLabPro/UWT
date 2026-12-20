@@ -23,9 +23,13 @@ relations, проверяемые вычислительные эксперим�
 
 ## Quick Start: Modeling
 
+For the four-part relation graph, use the matching Balansis source checkout
+(1.3.0.dev0 or newer) beside UWT. The example assumes Python 3.12.
+
 ```bash
 cd modeling
-python -m pip install -e ".[test]"
+python -m pip install ../../Balansis -e ".[test]"
+python -c "from uwt_modeling import relation_graph; print(relation_graph([0,1,2,3], 1))"
 pytest
 uwt-model --steps 200 --parts 24 --out results/run.json
 ```
