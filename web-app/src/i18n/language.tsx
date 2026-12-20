@@ -33,6 +33,9 @@ function detectInitialLang(): Lang {
     return 'ru'
   }
 
+  const requested = new URLSearchParams(window.location.search).get('lang')
+  if (requested === 'en' || requested === 'ru') return requested
+
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY)
     if (stored === 'ru' || stored === 'en') {
@@ -50,6 +53,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('lang', lang)
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('lang') && url.searchParams.get('lang') !== lang) {
+      url.searchParams.set('lang', lang)
+      history.replaceState(history.state, '', url)
+    }
     try {
       window.localStorage.setItem(STORAGE_KEY, lang)
     } catch {

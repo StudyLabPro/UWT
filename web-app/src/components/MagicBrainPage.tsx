@@ -14,8 +14,8 @@ export function MagicBrainPage() {
       <div className="magicHero glass">
         <div>
           <p className="kicker">MagicBrain Platform</p>
-          <h1>MetaBrain-платформа для живой AGI-памяти</h1>
-          <p>Отдельная лаборатория MagicBrain: SNN-память, genome-кодирование, NeuroGenesis, цифровые двойники, гибридная оркестрация, диагностика и Balansis ACT-арифметика.</p>
+          <h1>Machine Artificial General Intelligence Core Neurointerface</h1>
+          <p>Нейронный интерфейс ядра искусственного общего интеллекта. Направления исследований MagicBrain — SNN-память, genome-кодирование, NeuroGenesis, цифровые двойники, гибридная оркестрация, диагностика и Balansis ACT-арифметика.</p>
         </div>
         <div className="magicStack">
           {magicBrainRoadmap.map((item, index) => <span key={item} style={{ '--i': index } as React.CSSProperties}>{item}</span>)}
@@ -26,7 +26,7 @@ export function MagicBrainPage() {
         {magicBrainModules.map(([title, text]) => <article key={title} className="magicModuleCard glass"><h3>{title}</h3><p>{t(text)}</p></article>)}
       </div>
 
-      <MagicBrainSimulation />
+      <MagicBrainSimulation runner={BrowserPythonRunner} />
 
       <section className="magicDemoLab glass">
         <div className="sectionHeader compact">

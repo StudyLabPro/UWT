@@ -1,5 +1,7 @@
+import { useLang } from '../i18n/language'
+import { PhaseSweep } from './PhaseSweep'
 import { useMemo, useState } from 'react'
-import { BrowserPythonRunner } from './BrowserPythonRunner'
+import type { ComponentType } from 'react'
 import { RangeControl } from './RangeControl'
 
 const defaultGenome = '30121033102301230112332100123'
@@ -48,7 +50,9 @@ if sample_text is not None:
 `
 }
 
-export function MagicBrainSimulation({ embedded = false }: { embedded?: boolean }) {
+export type Runner = ComponentType<{code:string;needsMagicBrain?:boolean;needsBalansis?:boolean}>
+export function MagicBrainSimulation({ embedded = false, runner: Run }: { embedded?: boolean; runner?:Runner }) {
+  const ru=useLang().lang==='ru'
   const [genome, setGenome] = useState(defaultGenome)
   const [neurons, setNeurons] = useState(72)
   const [activity, setActivity] = useState(42)
@@ -100,22 +104,23 @@ export function MagicBrainSimulation({ embedded = false }: { embedded?: boolean 
     <section className={embedded ? 'magicBrainLab embeddedVisualizer visualizerShell' : 'magicBrainLab visualizerShell'}>
       <div className="sectionHeader compact visualizerHeader">
         <p className="kicker">MagicBrain · MetaBrain</p>
-        <h2>Геномная SNN-память как UWT-сеть отношений</h2>
-        <p>Genome задаёт архитектуру, нейроны — части Aᵢ, синапсы — отношения R(Aᵢ,Aⱼ), устойчивые связи — память, Balansis/MagicBrain-код можно запустить прямо в браузере.</p>
+        <h2>{ru?'Память MagicBrain':'MagicBrain memory'}</h2>
+        <p>{ru?'Выберите узел, запустите модель и сравните активные и устойчивые связи при разной пластичности.':'Select a node, press Play and compare active and stable links as plasticity changes.'}</p>
       </div>
 
       <div className="visualizerGrid magicBrainGrid">
         <div className="magicBrainControls glass visualizerControls">
-          <label>Genome<span>Base-4 строка MagicBrain, управляющая топологией и связностью.</span><input value={genome} onChange={(e) => setGenome(e.target.value)} /></label>
-          <label>Нейроны <strong>{neurons}</strong><span>Размер видимой SNN-сети.</span><RangeControl min={16} max={128} value={neurons} onChange={setNeurons} /></label>
-          <label>Активность <strong>{activity}%</strong><span>Доля активных спайковых узлов.</span><RangeControl min={0} max={100} value={activity} onChange={setActivity} /></label>
-          <label>Пластичность <strong>{plasticity}%</strong><span>Усиление устойчивых синаптических структур.</span><RangeControl min={0} max={100} value={plasticity} onChange={setPlasticity} /></label>
-          <label>Центр <strong>N{activeCenter + 1}</strong><span>Локальный центр описания UWT.</span><RangeControl min={0} max={Math.max(0, neurons - 1)} value={activeCenter} onChange={setViewCenter} /></label>
-          <label>Шаги обучения <strong>{steps}</strong><span>Параметр для запуска TextBrain-примера.</span><RangeControl min={10} max={1000} value={steps} onChange={setSteps} /></label>
+          <label>Genome <span>{ru?'Base-4 строка MagicBrain, управляющая топологией и связностью.':'Base-4 string controlling topology.'}</span><input value={genome} onChange={(e) => setGenome(e.target.value)} /></label>
+          <label>{ru?'Нейроны':'Neurons'} <strong>{neurons}</strong><span>{ru?'Размер видимой SNN-сети.':'Size of the spiking network.'}</span><RangeControl min={16} max={128} value={neurons} onChange={setNeurons} /></label>
+          <label>{ru?'Активность':'Activity'} <strong>{activity}%</strong><span>{ru?'Доля активных спайковых узлов.':'Excitation in the spiking network.'}</span><RangeControl min={0} max={100} value={activity} onChange={setActivity} /></label>
+          <label>{ru?'Пластичность':'Plasticity'} <strong>{plasticity}%</strong><span>{ru?'Усиление устойчивых синаптических структур.':'Changes link strength.'}</span><RangeControl min={0} max={100} value={plasticity} onChange={setPlasticity} /></label>
+          <label>{ru?'Центр':'Centre'} <strong>N{activeCenter + 1}</strong><span>{ru?'Локальный центр описания UWT.':'Select a neuron to inspect its connections.'}</span><RangeControl min={0} max={Math.max(0, neurons - 1)} value={activeCenter} onChange={setViewCenter} /></label>
+          <label>{ru?'Шаги обучения':'Training steps'} <strong>{steps}</strong><span>{ru?'Параметр для запуска TextBrain-примера.':'Parameter for the TextBrain example.'}</span><RangeControl min={10} max={1000} value={steps} onChange={setSteps} /></label>
           <div className="formulaBox">MagicBrain = genome → SNN → stable memory</div>
         </div>
 
         <div className="magicBrainStage visualizerStage">
+          <PhaseSweep labels={['Активность', 'Activity']} value={activity} change={setActivity} />
           <svg viewBox="0 0 100 100" className="magicBrainSvg" role="img" aria-label="MagicBrain SNN визуализация">
             <defs>
               <radialGradient id="magicNeuronGlow"><stop offset="0" stopColor="#f4f1e8" /><stop offset="0.48" stopColor="#7ee0b8" /><stop offset="1" stopColor="#2f80ed" /></radialGradient>
@@ -124,29 +129,28 @@ export function MagicBrainSimulation({ embedded = false }: { embedded?: boolean 
             {graph.links.map((link, index) => {
               const a = graph.nodes[link.a]
               const b = graph.nodes[link.b]
-              return <line key={index} x1={a.x} y1={a.y} x2={b.x} y2={b.y} className={link.active ? 'magicSynapse active' : link.stable ? 'magicSynapse stable' : 'magicSynapse'} opacity={link.active ? 0.9 : link.stable ? 0.62 : Math.max(0.08, link.weight * 0.28)} />
+              return <line key={index} x1={a.x} y1={a.y} x2={b.x} y2={b.y} data-center={a.id===activeCenter||b.id===activeCenter} className={link.active ? 'magicSynapse active' : link.stable ? 'magicSynapse stable' : 'magicSynapse'} opacity={link.active ? 0.9 : link.stable ? 0.62 : Math.max(0.08, link.weight * 0.28)} />
             })}
             {graph.nodes.map((node) => <g key={node.id} onClick={() => setViewCenter(node.id)} className="magicNeuronGroup"><circle cx={node.x} cy={node.y} r={node.id === activeCenter ? 3.9 : node.active ? 2.7 : 1.75} className={node.id === activeCenter ? 'magicNeuron center' : node.active ? 'magicNeuron active' : 'magicNeuron'} /><text x={node.x + 2.1} y={node.y - 1.4} className="magicNeuronLabel">{node.id + 1}</text></g>)}
           </svg>
 
           <div className="metricsGrid matterMetrics">
-            <div><small>Genome</small><strong>{safeGenome.length}</strong><span>base-4 символов</span></div>
-            <div><small>Нейроны</small><strong>{neurons}</strong><span>части Aᵢ</span></div>
-            <div><small>Синапсы</small><strong>{graph.links.length}</strong><span>отношения R</span></div>
-            <div><small>Активные</small><strong>{activeLinks}</strong><span>спайковые связи</span></div>
-            <div><small>Память</small><strong>{stableLinks}</strong><span>устойчивые связи</span></div>
-            <div><small>Stab</small><strong>{memoryStability}%</strong><span>устойчивость</span></div>
-            <div><small>Sparsity</small><strong>{sparsity}%</strong><span>активация</span></div>
-            <div><small>Energy</small><strong>{relationEnergy.toFixed(1)}</strong><span>∑ весов</span></div>
+            <div><small>Genome</small><strong>{safeGenome.length}</strong><span>{ru?'base-4 символов':'Base-4 digits'}</span></div>
+            <div><small>{ru?'Нейроны':'Neurons'}</small><strong>{neurons}</strong><span>{ru?'части Aᵢ':'Parts Aᵢ'}</span></div>
+            <div><small>{ru?'Синапсы':'Synapses'}</small><strong>{graph.links.length}</strong><span>{ru?'отношения R':'Relations R'}</span></div>
+            <div><small>{ru?'Активные':'Active'}</small><strong>{activeLinks}</strong><span>{ru?'спайковые связи':'Active links'}</span></div>
+            <div><small>{ru?'Память':'Memory'}</small><strong>{stableLinks}</strong><span>{ru?'устойчивые связи':'Stable links'}</span></div>
+            <div><small>Stab</small><strong>{memoryStability}%</strong><span>{ru?'устойчивость':'Stability'}</span></div>
+            <div><small>Sparsity</small><strong>{sparsity}%</strong><span>{ru?'активация':'Activation'}</span></div>
+            <div><small>Energy</small><strong>{relationEnergy.toFixed(1)}</strong><span>{ru?'∑ весов':'Weight sum'}</span></div>
           </div>
         </div>
       </div>
 
-      <div className="magicBrainCode glass">
-        <h3>Исполнимый MagicBrain-код</h3>
+      <details className="magicBrainCode glass"><summary>MagicBrain · Python</summary>
         <pre className="codeBlock"><code>{code}</code></pre>
-        <BrowserPythonRunner code={code} needsMagicBrain />
-      </div>
+        {Run&&<Run code={code} needsMagicBrain />}
+      </details>
     </section>
   )
 }

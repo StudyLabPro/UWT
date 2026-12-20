@@ -1,3 +1,5 @@
+import { useLang } from '../i18n/language'
+import { PhaseSweep } from './PhaseSweep'
 import { useMemo } from 'react'
 
 type Rotation = { x: number; y: number; z: number }
@@ -103,8 +105,10 @@ function shiftedLatticePoint(index: number, motion: number, center: number, offs
 
 function buildModel(parts: number, motion: number, center: number, rotation: Rotation, centerOffset: CenterOffset) {
   const normalizedCenter = parts > 0 ? Math.min(center, parts - 1) : 0
-  const absolute = Array.from({ length: parts }).map((_, id) => latticePoint(id, motion))
-  const previousAbsolute = Array.from({ length: parts }).map((_, id) => latticePoint(id, Math.max(0, motion - 1)))
+  const at = (t:number)=>Array.from({length:parts},(_,i)=>shiftedLatticePoint(i, Math.max(0,t), normalizedCenter, centerOffset))
+  const absolute=at(motion)
+  const previousAbsolute = at(motion-1)
+  const earlier = at(motion-2)
   const origin = absolute[normalizedCenter] ?? [0, 0, 0]
 
   const allRelations: Relation[] = []
@@ -117,7 +121,7 @@ function buildModel(parts: number, motion: number, center: number, rotation: Rot
       const distance = length3(vector)
       const previousDistance = length3(previousVector)
       const velocity = Math.abs(distance - previousDistance)
-      const previousPreviousDistance = length3(relativeVector(latticePoint(i, Math.max(0, motion - 2)), latticePoint(j, Math.max(0, motion - 2))))
+      const previousPreviousDistance = length3(relativeVector(earlier[i], earlier[j]))
       const previousVelocity = Math.abs(previousDistance - previousPreviousDistance)
       const acceleration = velocity - previousVelocity
       relationDeltasByPart[i] += velocity
@@ -164,6 +168,12 @@ function buildModel(parts: number, motion: number, center: number, rotation: Rot
     return { id, absolute: point, relative, projected, mass: masses[id] ?? 0, stability }
   })
 
+  // Keep the reference part at (50,50). Scale only the projection so
+  // extreme spatial offsets never clip nodes or modify the measurements.
+  const extent = Math.max(35, ...partsData.flatMap(p=>p.projected.map(x=>Math.abs(x-50))))
+  for(const p of partsData){
+    p.projected=[50+(p.projected[0]-50)*45/extent,50+(p.projected[1]-50)*45/extent]
+  }
   const hasRelations = parts > 1
   const centeredRelations = hasRelations ? relations.filter((relation) => relation.centered) : []
   const stableRelations = relations.filter((relation) => relation.stable)
@@ -221,13 +231,26 @@ function buildNextRelationForecast(parts: number, motion: number, center: number
 }
 
 function inferDimension(partsData: Part[]) {
-  const axes = [0, 1, 2].map((axis) => new Set(partsData.map((part) => part.relative[axis] as number)).size > 1)
-  return axes.filter(Boolean).length
+  // Count independent directions, not the number of axes onto which
+  // a direction happens to project. Two distinct points always give 1D.
+  const basis:number[][]=[]
+  for(const part of partsData){
+    const v=[...part.relative]
+    for(const b of basis){
+      const dot=v[0]*b[0]+v[1]*b[1]+v[2]*b[2]
+      for(let i=0;i<3;i++)v[i]-=dot*b[i]
+    }
+    const length=Math.hypot(...v)
+    if(length>1e-9)basis.push(v.map(x=>x/length))
+    if(basis.length===3)break
+  }
+  return basis.length
 }
 
 export function MiniUniverseCanvas({
   parts,
   motion,
+  onMotionChange,
   center,
   rotation,
   centerOffset,
@@ -237,6 +260,7 @@ export function MiniUniverseCanvas({
 }: {
   parts: number
   motion: number
+  onMotionChange: (value:number)=>void
   center: number
   rotation: Rotation
   centerOffset: CenterOffset
@@ -244,6 +268,7 @@ export function MiniUniverseCanvas({
   onCenterOffsetChange: (offset: CenterOffset) => void
   onCenterChange: (center: number) => void
 }) {
+  const ru=useLang().lang==='ru'
   const model = useMemo(() => buildModel(parts, motion, center, rotation, centerOffset), [parts, motion, center, rotation, centerOffset])
   const centerPart = model.partsData[model.normalizedCenter]
 
@@ -268,16 +293,17 @@ export function MiniUniverseCanvas({
 
   return (
     <div className="universePanel visualizerStage">
+          <PhaseSweep labels={['Состояние', 'State']} value={motion} change={onMotionChange} max={1000} step={4} />
       <div className="centerReadout">
-        <span>UWT-вычислитель отношений · вращение вокруг (0,0,0)</span>
+        <span>{ru?'Система отношений · Центр':'Relational model · Centre'}</span>
         <strong>{parts > 0 ? `A${model.normalizedCenter + 1}` : '∅'}</strong>
-        <small>{model.hasRelations ? 'Тяните сцену или меняйте X/Y/Z — отношения не искажаются' : 'Нет отношений: пространство, время и скорость = 0'}</small>
+        <small>{model.hasRelations ? (ru?'Тяните сцену для вращения. Сдвиг центра меняет расстояния.':'Drag to orbit. Moving the centre changes distances.') : (ru?'Без отношений пространство, время и скорость равны нулю':'Without relations, space, time and speed are zero')}</small>
       </div>
       <svg viewBox="0 0 100 100" className="universeSvg lattice" role="img" aria-label="UWT вычислитель отношений" onPointerMove={rotateByDrag}>
         <defs>
-          <radialGradient id="nodeGlow"><stop offset="0" stopColor="#f4f1e8" /><stop offset="1" stopColor="#2f80ed" /></radialGradient>
-          <radialGradient id="centerGlow"><stop offset="0" stopColor="#ffb347" /><stop offset="1" stopColor="#2f80ed" /></radialGradient>
-          <radialGradient id="stableGlow"><stop offset="0" stopColor="#7ee0b8" /><stop offset="1" stopColor="#2f80ed" /></radialGradient>
+          <radialGradient id="nodeGlow"><stop offset="0" stopColor="#f4f1e8" /><stop offset="1" stopColor="#155982" /></radialGradient>
+          <radialGradient id="centerGlow"><stop offset="0" stopColor="#fff9cf" /><stop offset="1" stopColor="#ff7f21" /></radialGradient>
+          <radialGradient id="stableGlow"><stop offset="0" stopColor="#c5fbff" /><stop offset="1" stopColor="#155982" /></radialGradient>
         </defs>
         <g className="gridAxes">
           <line x1="50" y1="50" x2="88" y2="66" />
@@ -286,35 +312,35 @@ export function MiniUniverseCanvas({
           <text x="90" y="68">x</text><text x="10" y="68">y</text><text x="52" y="12">z</text>
         </g>
         {centerPart && model.hasRelations && <circle cx={centerPart.projected[0]} cy={centerPart.projected[1]} r="18" className="centerHalo" />}
-        {parts === 0 && <text x="50" y="50" textAnchor="middle" className="emptyUniverseText">нет частей → нет пространства и времени</text>}
-        {parts === 1 && <text x="50" y="62" textAnchor="middle" className="emptyUniverseText">A1=(0,0,0), отношений нет, t=0, v=0</text>}
+        {parts === 0 && <text x="50" y="50" textAnchor="middle" className="emptyUniverseText">{ru?'нет частей → нет пространства и времени':'No parts → no space or time'}</text>}
+        {parts === 1 && <text x="50" y="62" textAnchor="middle" className="emptyUniverseText">{ru?'A1=(0,0,0), отношений нет, t=0, v=0':'A1=(0,0,0), no relations, t=0, v=0'}</text>}
         {model.visibleRelations.map((relation, index) => {
           const a = model.partsData[relation.i]
           const b = model.partsData[relation.j]
-          const className = relation.stable ? 'relationLine stable' : relation.centered ? 'relationLine centered' : 'relationLine'
-          return <line key={index} x1={a.projected[0]} y1={a.projected[1]} x2={b.projected[0]} y2={b.projected[1]} className={className} opacity={relation.stable ? 0.95 : relation.centered ? 0.78 : relation.intensity * 0.38} />
+          const className = relation.centered ? 'relationLine centered' : relation.stable ? 'relationLine stable' : 'relationLine'
+          return <line key={index} x1={a.projected[0]} y1={a.projected[1]} x2={b.projected[0]} y2={b.projected[1]} className={className} opacity={relation.stable ? 0.54 : relation.centered ? 0.84 : relation.intensity * 0.38} />
         })}
-        {model.partsData.map((part) => (
+        {[...model.partsData].sort((a,b)=>Number(a.id===model.normalizedCenter)-Number(b.id===model.normalizedCenter)).map((part) => (
           <g key={part.id} className="nodeButton" onPointerMove={part.id === model.normalizedCenter ? moveSelectedCenter : undefined} onClick={() => onCenterChange(part.id)}>
-            <circle cx={part.projected[0]} cy={part.projected[1]} r={part.id === model.normalizedCenter ? 4.9 : part.stability > 0.65 ? 3.5 : 2.2} className={part.id === model.normalizedCenter && model.hasRelations ? 'nodeDot center' : part.stability > 0.65 ? 'nodeDot stable' : 'nodeDot'} />
+            <circle cx={part.projected[0]} cy={part.projected[1]} r={part.id === model.normalizedCenter ? 3.75 : part.stability > 0.65 ? 1.8 : 1.48} className={part.id === model.normalizedCenter && model.hasRelations ? 'nodeDot center' : part.stability > 0.65 ? 'nodeDot stable' : 'nodeDot'} />
             <text x={part.projected[0] + 2.4} y={part.projected[1] - 2.4} className={part.id === model.normalizedCenter && model.hasRelations ? 'nodeLabel active' : 'nodeLabel'}>{part.id + 1}</text>
           </g>
         ))}
       </svg>
       <div className="metricsGrid expanded physicsGrid">
-        <div title="Сколько независимых направлений различимости возникает из отношений."><small>Размерность пространства</small><strong>{model.metrics.spaceDimension}D</strong><span>выведена из различимых осей</span></div>
-        <div title="Суммарное изменение расстояний между состояниями; если изменений нет, время равно нулю."><small>Время ΔS</small><strong>{model.metrics.time.toFixed(2)}</strong><span>мера изменения отношений</span></div>
-        <div title="Среднее расстояние от выбранного центра до связанных с ним частей."><small>Среднее расстояние</small><strong>{model.metrics.meanDistance.toFixed(2)}</strong><span>d = F(R)</span></div>
-        <div title="Средняя скорость как изменение расстояния между соседними состояниями."><small>Средняя скорость</small><strong>{model.metrics.meanVelocity.toFixed(2)}</strong><span>v = Δd / ΔS</span></div>
-        <div title="Масса выводится из устойчивости: чем меньше скачут отношения, тем выше масса."><small>Масса системы</small><strong>{model.metrics.totalMass.toFixed(2)}</strong><span>из устойчивости связей</span></div>
-        <div title="Сумма кинетической и потенциальной частей отношений."><small>Энергия</small><strong>{model.metrics.totalEnergy.toFixed(2)}</strong><span>K + P отношений</span></div>
-        <div title="Количество связей с малой дистанцией и малым изменением: модель устойчивой структуры."><small>Устойчивые структуры</small><strong>{model.metrics.stableCount}</strong><span>память/форма системы</span></div>
-        <div title="Компенсационный остаток суммирования в духе ACT/Balansis."><small>ACT compensation</small><strong>{model.metrics.compensation.toExponential(1)}</strong><span>аудит численной потери</span></div>
-        <div title="Оценка энергии следующего состояния при motion + 1."><small>Прогноз E</small><strong>{model.metrics.predictedEnergy.toFixed(2)}</strong><span>следующий шаг</span></div>
-        <div title="Оценка среднего расстояния следующего состояния."><small>Прогноз d</small><strong>{model.metrics.predictedMeanDistance.toFixed(2)}</strong><span>будущее d</span></div>
-        <div title="Углы камеры; меняют только вид, не физику."><small>Поворот</small><strong>{rotation.x},{rotation.y},{rotation.z}</strong><span>только визуальная проекция</span></div>
-        <div title="Физическое смещение выбранной части относительно остальных."><small>Сдвиг центра</small><strong>{centerOffset.x},{centerOffset.y},{centerOffset.z}</strong><span>пересчитывает R</span></div>
-        <div title="Полное количество парных отношений между частями."><small>Всего отношений</small><strong>{model.relations.length}</strong><span>n(n−1)/2</span></div>
+        <div title={ru?'Сколько независимых направлений различимости возникает из отношений.':'Dimensions · Independent axes'}><small>{ru?'Размерность пространства':'Dimensions'}</small><strong>{model.metrics.spaceDimension}D</strong><span>{ru?'независимые направления':'Independent axes'}</span></div>
+        <div title={ru?'Суммарное изменение расстояний между состояниями; если изменений нет, время равно нулю.':'Time ΔS · Distance change'}><small>{ru?'Время ΔS':'Time ΔS'}</small><strong>{model.metrics.time.toFixed(2)}</strong><span>{ru?'мера изменения отношений':'Distance change'}</span></div>
+        <div title={ru?'Среднее расстояние от выбранного центра до связанных с ним частей.':'Mean distance · d = F(R)'}><small>{ru?'Среднее расстояние':'Mean distance'}</small><strong>{model.metrics.meanDistance.toFixed(2)}</strong><span>d = F(R)</span></div>
+        <div title={ru?'Средняя скорость как изменение расстояния между соседними состояниями.':'Mean speed · Per step'}><small>{ru?'Средняя скорость':'Mean speed'}</small><strong>{model.metrics.meanVelocity.toFixed(2)}</strong><span>{ru?'|Δd| за шаг':'Per step'}</span></div>
+        <div title={ru?'Масса выводится из устойчивости: чем меньше скачут отношения, тем выше масса.':'Total mass · From stability'}><small>{ru?'Масса системы':'Total mass'}</small><strong>{model.metrics.totalMass.toFixed(2)}</strong><span>{ru?'из устойчивости связей':'From stability'}</span></div>
+        <div title={ru?'Сумма кинетической и потенциальной частей отношений.':'Energy · K + P'}><small>{ru?'Энергия':'Energy'}</small><strong>{model.metrics.totalEnergy.toFixed(2)}</strong><span>{ru?'K + P отношений':'K + P'}</span></div>
+        <div title={ru?'Количество связей с малой дистанцией и малым изменением: модель устойчивой структуры.':'Stable links · Structure'}><small>{ru?'Устойчивые структуры':'Stable links'}</small><strong>{model.metrics.stableCount}</strong><span>{ru?'память/форма системы':'Structure'}</span></div>
+        <div title={ru?'Компенсационный остаток суммирования в духе ACT/Balansis.':'ACT compensation · Rounding error'}><small>ACT compensation</small><strong>{model.metrics.compensation.toExponential(1)}</strong><span>{ru?'аудит численной потери':'Rounding error'}</span></div>
+        <div title={ru?'Оценка потенциальной энергии следующего состояния при motion + 1.':'Forecast P · Potential'}><small>{ru?'Прогноз P':'Forecast P'}</small><strong>{model.metrics.predictedEnergy.toFixed(2)}</strong><span>{ru?'следующий шаг':'Potential'}</span></div>
+        <div title={ru?'Оценка среднего расстояния следующего состояния.':'Forecast d · Mean distance'}><small>{ru?'Прогноз d':'Forecast d'}</small><strong>{model.metrics.predictedMeanDistance.toFixed(2)}</strong><span>{ru?'будущее d':'Mean distance'}</span></div>
+        <div title={ru?'Углы камеры; меняют только вид, не физику.':'Rotation · View only'}><small>{ru?'Поворот':'Rotation'}</small><strong>{rotation.x},{rotation.y},{rotation.z}</strong><span>{ru?'только визуальная проекция':'View only'}</span></div>
+        <div title={ru?'Физическое смещение выбранной части относительно остальных.':'Centre offset · Changes relations'}><small>{ru?'Сдвиг центра':'Centre offset'}</small><strong>{centerOffset.x},{centerOffset.y},{centerOffset.z}</strong><span>{ru?'пересчитывает R':'Changes relations'}</span></div>
+        <div title={ru?'Полное количество парных отношений между частями.':'Relations · n(n−1)/2'}><small>{ru?'Всего отношений':'Relations'}</small><strong>{model.relations.length}</strong><span>n(n−1)/2</span></div>
       </div>
     </div>
   )

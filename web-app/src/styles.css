@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
-
 :root {
   --ink: #07090f;
   --panel: rgba(15, 20, 31, 0.78);
@@ -25,7 +23,7 @@ body {
   margin: 0;
   min-width: 320px;
   color: var(--paper);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: Manrope, sans-serif;
   background:
     radial-gradient(circle at 10% 6%, rgba(47,128,237,.30), transparent 33rem),
     radial-gradient(circle at 88% 14%, rgba(126,224,184,.14), transparent 28rem),
@@ -53,7 +51,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: non
 .brandMark {
   width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%;
   background: conic-gradient(from 120deg, var(--blue), var(--green), var(--amber), var(--blue));
-  color: #05070b; font-family: 'STIX Two Text', serif; font-weight: 700; box-shadow: 0 0 30px rgba(47,128,237,.42);
+  color: #05070b; font-family: var(--display); font-weight: 700; box-shadow: 0 0 30px rgba(47,128,237,.42);
 }
 .brand strong { display: block; letter-spacing: .02em; }
 .brand small, .tab small, .kicker { color: var(--muted); }
@@ -73,7 +71,7 @@ main { position: relative; z-index: 1; }
 .page { width: min(1440px, calc(100% - 48px)); margin: 0 auto; padding: 38px 0 76px; }
 .pageLoader { margin-top: 38px; border-radius: var(--radius-lg); color: var(--amber); font-weight: 800; text-align: center; }
 .kicker { text-transform: uppercase; letter-spacing: .2em; font-size: 11px; font-weight: 800; margin: 0 0 12px; }
-h1, h2, h3 { font-family: 'STIX Two Text', serif; margin: 0; line-height: .98; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: .98; text-wrap: balance; }
 h1 { font-size: clamp(46px, 7vw, 106px); letter-spacing: -.065em; }
 h2 { font-size: clamp(34px, 5vw, 72px); letter-spacing: -.055em; }
 h3 { letter-spacing: -.035em; }
@@ -89,7 +87,7 @@ p { color: #d7dce7; line-height: 1.65; }
 .heroLead { font-size: 18px; max-width: 660px; }
 .homeStats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 30px; max-width: 540px; }
 .homeStats div { padding: 16px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.04); }
-.homeStats strong { display: block; font-family: 'STIX Two Text', serif; font-size: 32px; color: var(--amber); line-height: 1; }
+.homeStats strong { display: block; font-family: var(--display); font-size: 32px; color: var(--amber); line-height: 1; }
 .homeStats span { display: block; margin-top: 6px; color: var(--muted); font-size: 11.5px; line-height: 1.3; }
 .relationGlyph { position: relative; height: 440px; border-radius: var(--radius-xl); border: 1px solid var(--line); background: radial-gradient(circle, rgba(47,128,237,.18), transparent 62%); overflow: hidden; }
 .relationGlyph::before { content: ''; position: absolute; inset: 14%; border-radius: 50%; border: 1px dashed rgba(244,241,232,.25); animation: spin 18s linear infinite; }
@@ -112,10 +110,10 @@ p { color: #d7dce7; line-height: 1.65; }
 .slideCard::after { content: ''; position: absolute; right: -12%; top: -16%; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(255,179,71,.16), transparent 70%); }
 .slideCardHead { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
 .slideCardHead .kicker { margin: 0; }
-.slideIndex { flex-shrink: 0; font-family: 'STIX Two Text', serif; font-weight: 700; font-size: 14px; color: var(--amber); border: 1px solid rgba(255,179,71,.35); border-radius: 999px; padding: 4px 12px; }
+.slideIndex { flex-shrink: 0; font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--amber); border: 1px solid rgba(255,179,71,.35); border-radius: 999px; padding: 4px 12px; }
 .slideCard p { max-width: 820px; font-size: 20px; }
-.slideCard code, .formulaBox, .finalEquation { display: inline-block; margin-top: 18px; padding: 14px 18px; border-radius: 18px; color: var(--amber); background: rgba(255,179,71,.08); border: 1px solid rgba(255,179,71,.24); font-size: 17px; font-family: 'STIX Two Text', serif; font-weight: 600; }
-.slideInsight { margin: 22px 0 0; padding: 16px 24px; max-width: 780px; border-left: 3px solid var(--amber); border-radius: 0 18px 18px 0; background: rgba(255,179,71,.06); font-family: 'STIX Two Text', serif; font-style: italic; font-size: 19px; line-height: 1.5; color: var(--paper); }
+.slideCard code, .formulaBox, .finalEquation { display: inline-block; margin-top: 18px; padding: 14px 18px; border-radius: 18px; color: var(--amber); background: rgba(255,179,71,.08); border: 1px solid rgba(255,179,71,.24); font-size: 17px; font-family: var(--display); font-weight: 600; }
+.slideInsight { margin: 22px 0 0; padding: 16px 24px; max-width: 780px; border-left: 3px solid var(--amber); border-radius: 0 18px 18px 0; background: rgba(255,179,71,.06); font-family: var(--display); font-style: italic; font-size: 19px; line-height: 1.5; color: var(--paper); }
 
 .carouselFoot { display: flex; align-items: center; gap: 18px; margin-top: 24px; flex-wrap: wrap; }
 .carouselFoot .progressLine { flex: 1 1 220px; margin-bottom: 0; }
@@ -125,7 +123,7 @@ p { color: #d7dce7; line-height: 1.65; }
 .dot { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 1px solid var(--line-strong); background: rgba(255,255,255,.14); transition: .25s ease; }
 .dot:hover { background: rgba(255,179,71,.4); }
 .dot.active { width: 26px; border-radius: 5px; border-color: transparent; background: linear-gradient(90deg, var(--amber), var(--green)); }
-.carouselCount { font-family: 'STIX Two Text', serif; color: var(--muted); font-size: 13px; letter-spacing: .05em; white-space: nowrap; }
+.carouselCount { font-family: var(--display); color: var(--muted); font-size: 13px; letter-spacing: .05em; white-space: nowrap; }
 
 .sectionHeader { max-width: 980px; margin-bottom: 28px; }
 .sectionHeader.narrow { max-width: 850px; }
@@ -147,7 +145,7 @@ input[type='range'] { width: 100%; accent-color: var(--amber); height: 18px; cur
 .universePanel { border-radius: var(--radius-xl); padding: 22px; min-height: 560px; position: relative; }
 .centerReadout { display: flex; align-items: baseline; gap: 12px; padding: 0 4px 10px; }
 .centerReadout span { color: var(--muted); text-transform: uppercase; letter-spacing: .14em; font-size: 11px; }
-.centerReadout strong { color: var(--amber); font-size: 28px; font-family: 'STIX Two Text', serif; }
+.centerReadout strong { color: var(--amber); font-size: 28px; font-family: var(--display); }
 .centerReadout small { color: var(--muted); margin-left: auto; }
 .universeSvg, .matterSvg, .brainSvg, .electronSvg, .dnaSvg, .magicBrainSvg { width: 100%; height: 430px; }
 .universeSvg { filter: drop-shadow(0 0 20px rgba(47,128,237,.16)); }
@@ -254,7 +252,7 @@ input[type='range'] { width: 100%; accent-color: var(--amber); height: 18px; cur
 .taskBrief h3 { font-size: 30px; margin-bottom: 10px; }
 .codeModeTabs { display: flex; gap: 8px; margin: 18px 0 10px; }
 .codeBlock { margin: 0; padding: 16px; max-height: 520px; overflow: auto; border: 1px solid rgba(244,241,232,.1); border-radius: 20px; background: linear-gradient(180deg, rgba(0,0,0,.38), rgba(0,0,0,.22)); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
-.codeBlock code { color: #e9edf6; font-family: 'IBM Plex Sans', monospace; font-size: 12px; line-height: 1.5; white-space: pre; }
+.codeBlock code { color: #e9edf6; font-family: var(--mono); font-size: 12px; line-height: 1.5; white-space: pre; }
 .browserRunner { display: grid; gap: 10px; margin-top: 14px; padding: 14px; border: 1px solid rgba(255,179,71,.2); border-radius: 20px; background: rgba(255,179,71,.055); }
 .runnerActions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .browserRunner button { width: fit-content; border: 1px solid rgba(255,179,71,.62); border-radius: 999px; padding: 10px 16px; background: rgba(255,179,71,.15); color: var(--amber); font-weight: 800; transition: .2s ease; }
@@ -269,13 +267,13 @@ input[type='range'] { width: 100%; accent-color: var(--amber); height: 18px; cur
 .runnerOutput { margin: 0; padding: 12px; min-height: 92px; max-height: 260px; overflow: auto; border-radius: 14px; background: rgba(0,0,0,.34); color: #e9edf6; }
 .runnerOutput strong { display: block; margin-bottom: 8px; color: var(--amber); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
 .runnerOutput.error { color: var(--danger); border: 1px solid rgba(255,107,107,.28); }
-.runnerOutput code { display: block; font-family: 'IBM Plex Sans', monospace; font-size: 12px; line-height: 1.45; white-space: pre-wrap; }
+.runnerOutput code { display: block; font-family: var(--mono); font-size: 12px; line-height: 1.45; white-space: pre-wrap; }
 
 .compensationStage { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 34px 0; }
 .calcBox { border-radius: 36px; padding: 30px; min-height: 260px; }
 .calcBox small { color: var(--muted); text-transform: uppercase; letter-spacing: .16em; }
-.calcBox code { display: block; margin: 24px 0; color: var(--paper); font-size: 20px; font-family: 'STIX Two Text', serif; font-weight: 600; }
-.calcBox strong { display: block; font-family: 'STIX Two Text', serif; font-size: 42px; }
+.calcBox code { display: block; margin: 24px 0; color: var(--paper); font-size: 20px; font-family: var(--display); font-weight: 600; }
+.calcBox strong { display: block; font-family: var(--display); font-size: 42px; }
 .calcBox.danger { border-color: rgba(255,107,107,.35); }
 .calcBox.danger strong { color: var(--danger); }
 .calcBox.success { border-color: rgba(126,224,184,.45); }
@@ -284,7 +282,7 @@ input[type='range'] { width: 100%; accent-color: var(--amber); height: 18px; cur
 .bridgeDiagram { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin: 36px 0; }
 .bridgeNode { min-height: 150px; padding: 18px; border-radius: 26px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(47,128,237,.16), rgba(255,179,71,.08)); animation: rise .7s ease both; animation-delay: var(--delay); }
 .bridgeNode small { color: var(--amber); display: block; margin-bottom: 18px; }
-.bridgeNode strong { font-family: 'STIX Two Text', serif; font-size: 22px; }
+.bridgeNode strong { font-family: var(--display); font-size: 22px; }
 .finalEquation { display: block; text-align: center; font-size: clamp(22px, 4vw, 42px); width: 100%; margin-top: 26px; }
 
 .monographPage { width: min(1520px, calc(100% - 48px)); }
@@ -308,7 +306,7 @@ input[type='range'] { width: 100%; accent-color: var(--amber); height: 18px; cur
 }
 .monographStats strong {
   display: block;
-  font-family: 'STIX Two Text', serif;
+  font-family: var(--display);
   font-size: 36px;
   color: var(--amber);
   line-height: 1;
@@ -391,7 +389,7 @@ input[type='range'] { width: 100%; accent-color: var(--amber); height: 18px; cur
   border-radius: 14px;
   background: rgba(8,10,15,.32);
 }
-.symbolGrid code { color: var(--green); font-family: 'STIX Two Text', serif; font-size: 15px; overflow-wrap: anywhere; }
+.symbolGrid code { color: var(--green); font-family: var(--display); font-size: 15px; overflow-wrap: anywhere; }
 .symbolGrid span { color: rgba(215,220,231,.72); font-size: 11.5px; line-height: 1.35; }
 .monographPaper {
   border-radius: var(--radius-xl);
@@ -438,7 +436,7 @@ input[type='range'] { width: 100%; accent-color: var(--amber); height: 18px; cur
   display: block;
   margin-top: 4px;
   color: var(--paper);
-  font-family: 'STIX Two Text', serif;
+  font-family: var(--display);
   font-size: 20px;
   line-height: 1.15;
   overflow: hidden;
@@ -466,14 +464,14 @@ input[type='range'] { width: 100%; accent-color: var(--amber); height: 18px; cur
 }
 .monographPaper h4 {
   margin: 18px 0 8px;
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: Manrope, sans-serif;
   color: var(--amber);
   font-size: 15px;
 }
 .monoParagraph {
   margin: 0 0 13px;
   color: #e2e6ef;
-  font-family: 'STIX Two Text', serif;
+  font-family: var(--display);
   font-size: 18px;
   line-height: 1.72;
 }
@@ -485,7 +483,7 @@ input[type='range'] { width: 100%; accent-color: var(--amber); height: 18px; cur
   border-radius: 8px;
   background: rgba(255,179,71,.075);
   color: #ffe0a8;
-  font-family: 'STIX Two Text', serif;
+  font-family: var(--display);
   font-size: .94em;
   overflow-wrap: anywhere;
   vertical-align: baseline;
@@ -493,7 +491,7 @@ input[type='range'] { width: 100%; accent-color: var(--amber); height: 18px; cur
 .monoListItem {
   margin: 0 0 10px 20px;
   color: #e2e6ef;
-  font-family: 'STIX Two Text', serif;
+  font-family: var(--display);
   font-size: 17px;
   line-height: 1.62;
 }
@@ -536,7 +534,7 @@ input[type='range'] { width: 100%; accent-color: var(--amber); height: 18px; cur
 }
 .monoFormula code {
   color: #ffe0a8;
-  font-family: 'STIX Two Text', serif;
+  font-family: var(--display);
   font-size: 20px;
   line-height: 1.65;
   white-space: pre;
@@ -611,7 +609,7 @@ input[type='range'] { width: 100%; accent-color: var(--amber); height: 18px; cur
   height: 118px;
   border-radius: 50%;
   color: #07090f;
-  font-family: 'STIX Two Text', serif;
+  font-family: var(--display);
   font-size: 34px;
   letter-spacing: -.04em;
   background: linear-gradient(135deg, var(--amber), var(--green));
@@ -650,7 +648,7 @@ input[type='range'] { width: 100%; accent-color: var(--amber); height: 18px; cur
   resize: vertical;
 }
 .amountField input {
-  font-family: 'STIX Two Text', serif;
+  font-family: var(--display);
   font-size: clamp(36px, 6vw, 72px);
   line-height: 1;
   letter-spacing: -.055em;
@@ -834,7 +832,7 @@ body {
   border: 1px solid rgba(126,224,195,.34);
   color: var(--green);
   box-shadow: none;
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: Manrope, sans-serif;
   font-size: 15px;
 }
 .brand strong {
@@ -988,7 +986,7 @@ p { color: rgba(230,235,242,.78); line-height: 1.62; }
   padding: 9px 12px 8px 24px;
   background: rgba(8,11,17,.78);
   color: rgba(156,255,210,.76);
-  font-family: 'IBM Plex Sans', monospace;
+  font-family: var(--mono);
   font-size: 11px;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -1085,7 +1083,7 @@ p { color: rgba(230,235,242,.78); line-height: 1.62; }
     linear-gradient(90deg, rgba(126,224,195,.24), rgba(255,211,107,.12)),
     #0b1217;
   color: var(--pixel-lime);
-  font-family: 'IBM Plex Sans', monospace;
+  font-family: var(--mono);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: .18em;
@@ -1122,7 +1120,7 @@ p { color: rgba(230,235,242,.78); line-height: 1.62; }
     linear-gradient(90deg, rgba(126,224,195,.055), transparent 42%),
     rgba(4,8,12,.62);
   color: var(--pixel-lime);
-  font-family: 'IBM Plex Sans', monospace;
+  font-family: var(--mono);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .08em;
@@ -1137,7 +1135,7 @@ p { color: rgba(230,235,242,.78); line-height: 1.62; }
 .magicBrainControls label span {
   grid-column: 1 / -1;
   color: rgba(230,235,242,.64);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: Manrope, sans-serif;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0;
@@ -1156,7 +1154,7 @@ p { color: rgba(230,235,242,.78); line-height: 1.62; }
   border: 1px solid rgba(255,211,107,.36);
   background: rgba(255,211,107,.1);
   color: var(--pixel-amber);
-  font-family: 'IBM Plex Sans', monospace;
+  font-family: var(--mono);
   font-size: 11px;
   line-height: 1.2;
   text-align: right;
@@ -1210,7 +1208,7 @@ p { color: rgba(230,235,242,.78); line-height: 1.62; }
   padding: 9px 9px 9px 22px;
   background: rgba(8,11,17,.82);
   color: rgba(156,255,210,.74);
-  font-family: 'IBM Plex Sans', monospace;
+  font-family: var(--mono);
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: .06em;
@@ -1251,7 +1249,7 @@ p { color: rgba(230,235,242,.78); line-height: 1.62; }
     linear-gradient(90deg, rgba(255,211,107,.1), rgba(126,224,195,.045)),
     rgba(4,8,12,.62);
   color: var(--pixel-amber);
-  font-family: 'IBM Plex Sans', monospace;
+  font-family: var(--mono);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .04em;
@@ -1266,7 +1264,7 @@ p { color: rgba(230,235,242,.78); line-height: 1.62; }
   padding: 10px;
   background: rgba(4,8,12,.78);
   color: var(--pixel-lime);
-  font-family: 'IBM Plex Sans', monospace;
+  font-family: var(--mono);
   box-shadow: inset 0 0 0 2px rgba(0,0,0,.2);
 }
 
@@ -1315,14 +1313,14 @@ p { color: rgba(230,235,242,.78); line-height: 1.62; }
 }
 .metricsGrid small {
   color: rgba(156,255,210,.66);
-  font-family: 'IBM Plex Sans', monospace;
+  font-family: var(--mono);
   font-size: 10px;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
 .metricsGrid strong {
   color: var(--pixel-amber);
-  font-family: 'IBM Plex Sans', monospace;
+  font-family: var(--mono);
   text-shadow: 0 0 10px rgba(255,211,107,.24);
 }
 
@@ -1655,7 +1653,7 @@ p { color: rgba(230,235,242,.78); line-height: 1.62; }
 }
 .monographAside h2 {
   margin-bottom: 8px;
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: Manrope, sans-serif;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .14em;
@@ -1963,676 +1961,6 @@ p { color: rgba(230,235,242,.78); line-height: 1.62; }
   color: var(--green);
 }
 
-/* Unified 8/16-bit application skin */
-:root {
-  --retro-ink: #070a10;
-  --retro-panel: rgba(11, 17, 25, .94);
-  --retro-panel-soft: rgba(13, 23, 31, .82);
-  --retro-line: rgba(133, 255, 207, .34);
-  --retro-line-hot: rgba(255, 207, 99, .64);
-  --retro-lime: #9cffd2;
-  --retro-cyan: #83b5ff;
-  --retro-gold: #ffd36b;
-  --retro-red: #ff718d;
-  --retro-shadow: #010306;
-  --retro-cell: 8px;
-}
-
-html {
-  background: var(--retro-ink);
-  image-rendering: pixelated;
-}
-
-body {
-  color: var(--paper);
-  background:
-    linear-gradient(rgba(156,255,210,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(131,181,255,.018) 1px, transparent 1px),
-    radial-gradient(circle at 18% 12%, rgba(131,181,255,.18), transparent 24rem),
-    radial-gradient(circle at 86% 18%, rgba(156,255,210,.12), transparent 22rem),
-    linear-gradient(135deg, #05070d, #101723 52%, #06090e);
-  background-size: 16px 16px, 16px 16px, auto, auto, auto;
-}
-
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  background:
-    linear-gradient(rgba(255,255,255,.025) 50%, transparent 50%),
-    radial-gradient(circle at 50% 0, rgba(156,255,210,.08), transparent 42rem);
-  background-size: 100% 4px, auto;
-  mix-blend-mode: screen;
-  opacity: .42;
-}
-
-button,
-input,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-.appShell {
-  background:
-    linear-gradient(180deg, rgba(156,255,210,.035), transparent 320px),
-    repeating-linear-gradient(90deg, transparent 0 30px, rgba(255,255,255,.018) 30px 31px);
-}
-
-.cosmicNoise {
-  display: block;
-  opacity: .18;
-  background-image:
-    radial-gradient(circle, rgba(156,255,210,.24) 1px, transparent 1px),
-    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px);
-  background-size: 42px 42px, 8px 8px;
-  mask-image: linear-gradient(black, transparent 88%);
-}
-
-.topbar,
-.tabs,
-.brandMark,
-.tab,
-.glass,
-.homeHero,
-.relationGlyph,
-.slideCard,
-.taskCard,
-.conceptCard,
-.calcBox,
-.taskTabsPanel,
-.taskWorkspace,
-.codeBlock,
-.browserRunner,
-.runnerOutput,
-.matterLab,
-.brainLab,
-.electronLab,
-.dnaLab,
-.magicBrainLab,
-.magicDemoLab,
-.waveLab,
-.controlPanel,
-.matterControls,
-.brainControls,
-.electronControls,
-.dnaControls,
-.magicBrainControls,
-.universePanel,
-.matterStage,
-.brainStage,
-.electronStage,
-.dnaStage,
-.magicBrainStage,
-.waveStage,
-.monographHero,
-.monographAside,
-.monographPaper,
-.chapterSwitcher,
-.chapterTab,
-.monoFormula pre,
-.monoFormula figcaption,
-.appFooter,
-.footerInner,
-.footerLink {
-  border-radius: 0;
-}
-
-.topbar {
-  padding: 12px 18px;
-  border-bottom: 2px solid var(--retro-line);
-  background:
-    linear-gradient(90deg, rgba(156,255,210,.12), transparent 34%),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px var(--retro-cell)),
-    rgba(5, 9, 14, .94);
-  box-shadow: 0 4px 0 var(--retro-shadow), 0 18px 46px rgba(0,0,0,.38);
-}
-
-.brand {
-  min-width: 260px;
-}
-
-.brandMark {
-  width: 38px;
-  height: 38px;
-  border: 2px solid var(--retro-lime);
-  background:
-    linear-gradient(135deg, rgba(156,255,210,.22), rgba(131,181,255,.1)),
-    #081019;
-  color: var(--retro-lime);
-  font-family: 'IBM Plex Sans', monospace;
-  font-size: 18px;
-  box-shadow: 3px 3px 0 var(--retro-shadow), inset 0 0 0 1px rgba(255,255,255,.08);
-}
-
-.brand strong,
-.brand small,
-.tab,
-.kicker,
-.visualizerTab,
-.taskTab,
-.codeModeTabs button,
-.chapterTab,
-.chapterSwitcher,
-.footerMeta,
-.footerLink strong,
-.metricsGrid small {
-  font-family: 'IBM Plex Sans', monospace;
-}
-
-.brand strong {
-  color: var(--retro-lime);
-  font-size: 13px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.brand small {
-  color: rgba(156,255,210,.62);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
-.tabs,
-.visualizerTabs,
-.taskTabs,
-.codeModeTabs {
-  border: 2px solid rgba(156,255,210,.22);
-  border-radius: 0;
-  background:
-    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 8px),
-    rgba(7, 12, 18, .78);
-  box-shadow: 3px 3px 0 var(--retro-shadow);
-}
-
-.tab,
-.visualizerTab,
-.taskTab,
-.codeModeTabs button,
-.browserRunner button,
-.chapterSwitcher button,
-.footerMeta a,
-.footerMeta button {
-  border: 1px solid rgba(156,255,210,.24);
-  border-radius: 0;
-  background: rgba(9, 15, 22, .86);
-  color: rgba(244,246,248,.82);
-  box-shadow: 2px 2px 0 var(--retro-shadow);
-  text-transform: uppercase;
-}
-
-.tab:hover,
-.visualizerTab:hover,
-.taskTab:hover,
-.codeModeTabs button:hover,
-.browserRunner button:hover:not(:disabled),
-.chapterSwitcher button:hover:not(:disabled),
-.footerMeta a:hover,
-.footerMeta button:hover {
-  transform: translate(-1px, -1px);
-  border-color: var(--retro-line-hot);
-  color: var(--retro-gold);
-  background: rgba(255,211,107,.1);
-}
-
-.tab.active,
-.visualizerTab.active,
-.taskTab.active,
-.codeModeTabs button.active {
-  border-color: var(--retro-gold);
-  background: var(--retro-gold);
-  color: #07100d;
-  box-shadow: inset -3px -3px 0 rgba(0,0,0,.24), inset 3px 3px 0 rgba(255,255,255,.2), 2px 2px 0 var(--retro-shadow);
-}
-
-.tab.active small {
-  color: rgba(7,16,13,.62);
-}
-
-h1,
-h2,
-h3 {
-  font-family: 'IBM Plex Sans', monospace;
-  letter-spacing: -.025em;
-  text-shadow: 3px 3px 0 rgba(0,0,0,.32);
-}
-
-h1 {
-  color: var(--retro-lime);
-}
-
-h2 {
-  color: #eef7ff;
-}
-
-h3 {
-  color: var(--retro-gold);
-}
-
-.kicker {
-  color: var(--retro-gold);
-  letter-spacing: .22em;
-}
-
-p {
-  color: rgba(230,235,242,.78);
-}
-
-.page {
-  width: min(1440px, calc(100% - 32px));
-}
-
-.labPage {
-  width: min(1500px, calc(100% - 32px));
-}
-
-.glass,
-.slideCard,
-.taskCard,
-.conceptCard,
-.calcBox,
-.universePanel,
-.controlPanel,
-.matterControls,
-.brainControls,
-.electronControls,
-.dnaControls,
-.magicBrainControls,
-.monographHero,
-.monographAside,
-.monographPaper,
-.footerInner,
-.magicBrainCode,
-.taskTabsPanel,
-.taskWorkspace {
-  border: 2px solid rgba(156,255,210,.2);
-  background:
-    linear-gradient(135deg, rgba(156,255,210,.075), transparent 36%),
-    repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px var(--retro-cell)),
-    var(--retro-panel);
-  box-shadow: 5px 5px 0 var(--retro-shadow);
-  backdrop-filter: none;
-}
-
-.homeHero,
-.magicHero {
-  border: 2px solid rgba(156,255,210,.2);
-  background:
-    radial-gradient(circle at 80% 20%, rgba(131,181,255,.13), transparent 24rem),
-    linear-gradient(135deg, rgba(156,255,210,.07), transparent),
-    rgba(8, 13, 20, .84);
-  box-shadow: 5px 5px 0 var(--retro-shadow);
-}
-
-.homeStats div,
-.monographStats div,
-.metricsGrid div,
-.symbolGrid div,
-.magicModuleCard,
-.footerLink,
-.chapterSubsections span,
-.monoBlockTitle,
-.monoInlineFormula,
-.formulaBox,
-.runnerOutput,
-.browserRunner {
-  border: 1px solid rgba(156,255,210,.2);
-  border-radius: 0;
-  background:
-    linear-gradient(135deg, rgba(156,255,210,.06), rgba(131,181,255,.025)),
-    rgba(5, 10, 16, .68);
-  box-shadow: 2px 2px 0 var(--retro-shadow);
-}
-
-.relationGlyph,
-.magicStack {
-  border: 2px solid rgba(156,255,210,.22);
-  background:
-    radial-gradient(circle, rgba(156,255,210,.08), transparent 58%),
-    repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 10px),
-    rgba(5, 10, 16, .72);
-  box-shadow: 4px 4px 0 var(--retro-shadow);
-}
-
-.slideCard,
-.taskCard,
-.conceptCard {
-  border-width: 2px;
-  background:
-    linear-gradient(135deg, rgba(255,211,107,.08), transparent 32%),
-    repeating-linear-gradient(0deg, rgba(255,255,255,.024) 0 1px, transparent 1px 8px),
-    rgba(9, 15, 22, .92);
-}
-
-.slideCard code,
-.formulaBox,
-.finalEquation,
-.monoFormula code,
-.codeBlock code {
-  font-family: 'IBM Plex Sans', monospace;
-}
-
-.carouselViewport {
-  border-radius: 0;
-  box-shadow: 5px 5px 0 var(--retro-shadow);
-}
-
-.carouselArrow {
-  border: 2px solid var(--retro-line);
-  border-radius: 0;
-  background: rgba(5, 10, 16, .92);
-  box-shadow: 3px 3px 0 var(--retro-shadow);
-}
-
-.dot {
-  border-radius: 0;
-}
-
-.dot.active {
-  border-radius: 0;
-  background: var(--retro-gold);
-}
-
-.labGrid,
-.matterGrid,
-.brainGrid,
-.electronGrid,
-.dnaGrid,
-.magicBrainGrid {
-  grid-template-columns: 286px minmax(0, 1fr);
-}
-
-.controlPanel,
-.matterControls,
-.brainControls,
-.electronControls,
-.dnaControls,
-.magicBrainControls {
-  border-radius: 0;
-  padding-top: 44px;
-}
-
-.controlPanel::before,
-.matterControls::before,
-.brainControls::before,
-.electronControls::before,
-.dnaControls::before,
-.magicBrainControls::before {
-  content: '8/16 BIT CONTROL';
-  border-bottom: 2px solid rgba(156,255,210,.24);
-  background:
-    linear-gradient(90deg, rgba(156,255,210,.24), rgba(255,211,107,.12)),
-    #07101a;
-}
-
-.controlPanel label,
-.matterControls label,
-.brainControls label,
-.electronControls label,
-.dnaControls label,
-.magicBrainControls label {
-  border-radius: 0;
-  background: rgba(3, 8, 13, .7);
-}
-
-.pixelRange,
-.magicBrainControls input[type='text'],
-.magicBrainControls input:not([type]) {
-  border-radius: 0;
-}
-
-.pixelRange::-webkit-slider-thumb,
-.pixelRange::-moz-range-thumb {
-  border-radius: 0;
-}
-
-.phaseButtons {
-  border-radius: 0;
-}
-
-.phaseButtons button,
-.phaseButtons button.active {
-  border-radius: 0;
-}
-
-.universePanel,
-.matterStage,
-.brainStage,
-.electronStage,
-.dnaStage,
-.magicBrainStage,
-.waveStage {
-  border: 2px solid rgba(131,181,255,.24);
-  border-radius: 0;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(156,255,210,.06), transparent 52%),
-    repeating-linear-gradient(0deg, rgba(255,255,255,.026) 0 1px, transparent 1px 6px),
-    rgba(4, 8, 13, .86);
-  box-shadow: 5px 5px 0 var(--retro-shadow);
-}
-
-.universeSvg,
-.matterSvg,
-.brainSvg,
-.electronSvg,
-.dnaSvg,
-.magicBrainSvg,
-.waveSvg {
-  image-rendering: pixelated;
-}
-
-.metricsGrid {
-  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-}
-
-.metricsGrid div {
-  border-radius: 0;
-}
-
-.metricsGrid strong,
-.homeStats strong,
-.monographStats strong,
-.centerReadout strong {
-  color: var(--retro-gold);
-  font-family: 'IBM Plex Sans', monospace;
-}
-
-.codeBlock,
-.runnerOutput {
-  border: 2px solid rgba(156,255,210,.18);
-  border-radius: 0;
-  background:
-    linear-gradient(rgba(156,255,210,.035) 1px, transparent 1px),
-    #05090f;
-  background-size: 100% 18px;
-}
-
-.codeBlock code {
-  color: #dfffe9;
-}
-
-.browserRunner {
-  border-width: 2px;
-}
-
-.monographPage {
-  width: min(1440px, calc(100% - 32px));
-}
-
-.monographAside {
-  top: 76px;
-}
-
-.chapterTab {
-  border-radius: 0;
-  box-shadow: 2px 2px 0 var(--retro-shadow);
-}
-
-.chapterTab.active {
-  background: var(--retro-lime);
-  color: #07100d;
-}
-
-.chapterSwitcher {
-  border: 1px solid rgba(156,255,210,.16);
-  border-radius: 0;
-}
-
-.monoHeading2 {
-  color: var(--retro-lime);
-}
-
-.monoFormula pre,
-.monoFormula figcaption {
-  border-radius: 0;
-}
-
-.appFooter {
-  border-radius: 0;
-}
-
-.footerInner {
-  border-width: 2px;
-}
-
-.footerIntro h2 {
-  color: var(--retro-lime);
-}
-
-.footerLink {
-  min-height: 112px;
-}
-
-.footerLink b {
-  border-radius: 0;
-  color: var(--retro-gold);
-}
-
-@media (max-width: 1180px) {
-  .topbar { grid-template-columns: 1fr; }
-  .tabs { justify-self: start; width: 100%; }
-  .monographHero { grid-template-columns: 1fr; }
-  .monographStats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@media (max-width: 960px) {
-  .topbar { position: sticky; }
-  .footerInner { grid-template-columns: 1fr; }
-  .labGrid,
-  .matterGrid,
-  .brainGrid,
-  .electronGrid,
-  .dnaGrid,
-  .magicBrainGrid {
-    grid-template-columns: 1fr;
-  }
-  .monographLayout { grid-template-columns: 1fr; }
-  .monographAside {
-    position: static;
-    max-height: none;
-  }
-  .chapterTabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .symbolGrid { display: none; }
-  .monographAside h2:nth-of-type(3) { display: none; }
-}
-
-@media (max-width: 560px) {
-  .page,
-  .monographPage {
-    width: min(100% - 20px, 1400px);
-    padding-top: 16px;
-  }
-  .topbar { padding: 10px; }
-  .brand small { display: none; }
-  .tab { min-width: 104px; padding: 8px; }
-  .appFooter {
-    width: min(100% - 20px, 1400px);
-    padding-bottom: 18px;
-  }
-  .visualizerTabs {
-    width: 100%;
-  }
-  .visualizerTab {
-    flex: 1 1 42%;
-  }
-  .controlPanel,
-  .matterControls,
-  .brainControls,
-  .electronControls,
-  .dnaControls,
-  .magicBrainControls {
-    padding: 38px 10px 10px;
-    border-radius: 0;
-    box-shadow: 3px 3px 0 var(--retro-shadow);
-  }
-  .controlPanel label,
-  .matterControls label,
-  .brainControls label,
-  .electronControls label,
-  .dnaControls label,
-  .magicBrainControls label {
-    padding: 5px;
-  }
-  .phaseButtons {
-    grid-template-columns: 1fr;
-  }
-  .universePanel,
-  .matterStage,
-  .brainStage,
-  .electronStage,
-  .dnaStage,
-  .magicBrainStage,
-  .waveStage {
-    min-height: 62vh;
-    border-radius: 0;
-    box-shadow: 3px 3px 0 var(--retro-shadow);
-  }
-  .universeSvg,
-  .matterSvg,
-  .brainSvg,
-  .electronSvg,
-  .dnaSvg,
-  .magicBrainSvg {
-    height: 56vh;
-  }
-  .metricsGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .footerInner { padding: 14px; }
-  .footerLinks { grid-template-columns: 1fr; }
-  .footerLink { min-height: auto; }
-  .footerMeta {
-    align-items: stretch;
-  }
-  .footerMeta span {
-    width: 100%;
-  }
-  .monographHero,
-  .monographPaper,
-  .monographAside {
-    border-radius: 0;
-    padding: 14px;
-  }
-  .monographStats { grid-template-columns: 1fr 1fr 1fr; }
-  .chapterTabs { grid-template-columns: 1fr; }
-  .chapterSwitcher {
-    grid-template-columns: 1fr 1fr;
-  }
-  .chapterSwitcher div {
-    grid-column: 1 / -1;
-    order: -1;
-  }
-  .monoParagraph,
-  .monoListItem {
-    font-size: 16px;
-    line-height: 1.7;
-  }
-  .monoFormula code { font-size: 16px; }
-}
-
 /* Unified visualizer UX layer */
 .visualizerDeck {
   display: grid;
@@ -2705,7 +2033,7 @@ p {
 
 .visualizerModeReadout span,
 .visualizerModeReadout small {
-  font-family: 'IBM Plex Sans', monospace;
+  font-family: var(--mono);
 }
 
 .visualizerModeReadout span {
@@ -2852,7 +2180,7 @@ p {
   border: 1px solid rgba(255,211,107,.34);
   background: rgba(5, 10, 16, .78);
   color: var(--retro-gold);
-  font: 700 10px/1 'IBM Plex Sans', monospace;
+  font: 700 10px/1 var(--mono);
   letter-spacing: .16em;
   pointer-events: none;
 }
@@ -3044,7 +2372,7 @@ p {
   min-height: 30px;
   padding-right: 100px;
   color: var(--retro-lime);
-  font-family: 'IBM Plex Sans', monospace;
+  font-family: var(--mono);
   text-transform: uppercase;
   letter-spacing: .1em;
 }
@@ -3121,7 +2449,7 @@ p {
   z-index: 1;
   margin: 0 0 5px;
   color: var(--retro-gold);
-  font-family: 'IBM Plex Sans', monospace;
+  font-family: var(--mono);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .1em;
@@ -3243,7 +2571,7 @@ p {
   border-bottom: 2px solid rgba(156,255,210,.3);
   background: rgba(156,255,210,.07);
   color: var(--retro-lime);
-  font-family: 'IBM Plex Sans', monospace;
+  font-family: var(--mono);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .1em;
@@ -3254,7 +2582,7 @@ p {
   padding: 12px 14px;
   border-bottom: 1px solid rgba(228,233,240,.09);
   color: rgba(238,241,245,.84);
-  font-family: 'STIX Two Text', serif;
+  font-family: var(--display);
   font-size: 15px;
   line-height: 1.55;
   vertical-align: top;
@@ -3277,33 +2605,13 @@ p {
   border-radius: 0;
   background: rgba(5, 9, 14, .92);
   color: var(--retro-lime);
-  font-family: 'IBM Plex Sans', monospace;
+  font-family: var(--mono);
   font-size: 13px;
   box-shadow: 2px 2px 0 var(--retro-shadow);
 }
 .chapterSelect:focus-visible {
   outline: none;
   box-shadow: var(--focus);
-}
-
-/* --- Unified visualizer deck tabs: label on its own row --- */
-.visualizerDeck .visualizerTab::before {
-  display: none;
-}
-.visualizerDeck .visualizerTab small {
-  grid-area: label;
-  display: block;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: inherit;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .04em;
-}
-.visualizerDeck .visualizerTab.active small {
-  color: #07100d;
 }
 
 /* --- Tablet: monograph reading order (content first) --- */

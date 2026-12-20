@@ -1,0 +1,302 @@
+@import './styles.css' layer(uwt);
+
+@font-face{font-family:Manrope;src:url(./fonts/manrope-latin.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(./fonts/manrope-cyrillic.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Unbounded;src:url(./fonts/unbounded-latin.woff2) format('woff2');font-weight:200 900;font-display:swap}
+@font-face{font-family:Unbounded;src:url(./fonts/unbounded-cyrillic.woff2) format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+:root{
+  --ink:#030b12;--panel:rgba(8,24,34,.72);--panel-strong:#091923;--line:#b3eaff25;--line-strong:#b3eaff50;
+  --paper:#f0faff;--muted:#a0bbcb;--cyan:#6be5ff;--amber:#ff974d;--blue:var(--cyan);--green:var(--cyan);
+  --display:Unbounded,Manrope,sans-serif;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace;
+  --pixel-bg:var(--ink);--pixel-panel:var(--panel);--pixel-panel-soft:var(--panel);--pixel-line:var(--line-strong);
+  --pixel-lime:var(--cyan);--pixel-cyan:var(--cyan);--pixel-amber:var(--amber);--pixel-line-dim:var(--line);
+  --retro-lime:var(--cyan);--retro-gold:var(--amber);--retro-shadow:transparent;
+  --gutter:clamp(20px,5vw,108px);--bar:78px;color-scheme:dark;scroll-padding-top:var(--bar)
+}
+body{background:radial-gradient(ellipse at 62% 16%,#0c2834aa,transparent 54%),var(--ink);color:var(--paper);font:500 16px/1.6 Manrope,Arial,sans-serif}
+.appShell{overflow-x:clip;background:none}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.045em;line-height:1.17;font-weight:460}
+h1{font-size:clamp(28px,4vw,64px)}
+h2{font-size:clamp(22px,2vw,40px)}
+p{color:var(--muted)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+input{accent-color:var(--cyan)}
+button{color:inherit}
+button,summary,a{touch-action:manipulation}
+summary{cursor:pointer}
+.atlasBar,.atlasTools,.orbitLinks,.atlasBar :is(button,a),.entryLinks,.entryLinks a,.galaxyControls,.galaxyControls :is(label,button),.operator,.operator button,.atlasSource{
+  display:flex;align-items:center
+}
+.atlasBar{
+  position:sticky;top:0;z-index:12;justify-content:space-between;padding:0 var(--gutter);height:var(--bar);
+  border-bottom:1px solid var(--line);background:#030b12c7;backdrop-filter:blur(24px);font-size:14px
+}
+.atlasBar :is(a,button),.galaxyControls button,.operator button,.phaseSwitch button{
+  border:0;background:none;min-height:42px;padding:0;gap:.5em;transition:color .2s,background-color .2s
+}
+.atlasBar button svg,.backScience svg,.galaxyControls svg,.gesture svg,.operator svg{width:17px;height:17px;stroke-width:1.7}
+.atlasWordmark{font:550 23px/1 var(--display);letter-spacing:-.04em}
+.atlasWordmark svg{width:40px;color:var(--cyan);filter:drop-shadow(0 0 7px #6be5ff42)}
+.atlasTools{gap:22px}
+.atlasTools .backScience{color:#c5dce9;font-size:14px;margin-right:8px}
+.orbitLinks{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(18px,3vw,54px);color:var(--muted);font-weight:600}
+.orbitLinks a{position:relative;height:var(--bar)}
+.atlasBar :is(button,a):hover,.orbitDrawer a[aria-current],.orbitLinks a[aria-current]{color:var(--cyan)}
+.orbitLinks [aria-current]:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--cyan);box-shadow:0 0 13px var(--cyan)}
+.orbitDrawer{position:absolute;right:var(--gutter);top:100%;width:min(calc(100vw - 2 * var(--gutter)),300px);max-height:calc(100dvh - var(--bar));overflow:auto;padding:12px 22px;background:#06151ff7;border:1px solid var(--line-strong);box-shadow:0 14px 42px #0006;overscroll-behavior:contain}
+.orbitDrawer a+a{border-top:1px solid var(--line)}
+.portalBar .moreAtlas{display:none}
+.atlasSource{gap:12px;justify-content:space-between;flex-wrap:wrap;padding:28px var(--gutter);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.atlasSource a{color:var(--cyan)}
+
+/* The star disc and its controls share one unframed field of view. */
+.page.homePage{width:100%;max-width:none;padding:0 0 70px;margin:0}
+.observatory{
+  position:relative;isolation:isolate;display:flex;align-items:center;padding:5% var(--gutter) 7%;
+  min-height:max(640px,calc(100svh - var(--bar)));overflow:clip;
+  background:radial-gradient(ellipse at 71% 45%,#13506373,transparent 45%),radial-gradient(ellipse at 95% 92%,#f5803320,transparent 26%),linear-gradient(110deg,#030b12 25%,#05121b 72%,#031016)
+}
+.observatory:after{content:'';position:absolute;inset:auto var(--gutter) 0;height:1px;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}
+.stellarField{position:absolute;z-index:-1;inset:0 -4% 5% 33%;isolation:isolate}
+.stellarField:before{content:'';position:absolute;pointer-events:none;inset:0;background:radial-gradient(ellipse at center,#90faff2b 1%,transparent 34%)}
+.stellarField canvas,.matterView{width:100%;height:100%;touch-action:none;cursor:grab;display:block;outline-offset:-4px}
+.stellarField canvas{mask-image:radial-gradient(ellipse at center,#000 60%,transparent 85%)}
+.stellarField canvas:active,.matterView:active{cursor:grabbing}
+.stellarField p{position:absolute;left:37%;right:18%;top:45%}
+.axisScale,.gesture,.eyeline,.telemetry,.viewportHelp{position:absolute;pointer-events:none;display:flex;align-items:center;gap:10px;color:#a9ccd8;font:500 12px/1.45 var(--mono);letter-spacing:.06em}
+.axisScale{right:12%;top:8%}
+.axisScale i{width:66px;height:9px;border-bottom:1px solid #6be5ff9e;background:repeating-linear-gradient(90deg,#6be5ff96 0 1px,transparent 1px 9px)}
+.gesture{bottom:10%;right:13%;color:#bbd1de}
+.manifest{width:min(42%,750px);pointer-events:none}
+.eyeline{position:relative;text-transform:uppercase;color:var(--cyan);font-size:clamp(11px,1vw,15px);letter-spacing:.17em}
+.eyeline i{width:25px;height:1px;background:var(--amber);box-shadow:0 0 7px var(--amber)}
+.manifest h1{margin:.3em 0;font-size:clamp(49px,5.52vw,120px);line-height:1.07;letter-spacing:-.063em;font-weight:450}
+.manifest h1 em{color:var(--cyan);font-style:normal}
+.manifest p{max-width:455px;width:97%;font-size:clamp(15px,1.18vw,20px);line-height:1.62;color:#c0d3df}
+.entryLinks{flex-wrap:wrap;gap:8px 27px;pointer-events:auto;margin-top:32px}
+.entryLinks a{font-weight:650;font-size:15px;min-height:49px;gap:10px}
+.entryLinks svg{width:18px;height:18px}
+.entryLinks a:first-child{background:var(--cyan);color:#03151e;padding:0 21px;border-radius:100px;box-shadow:0 0 32px #41ccff21}
+.entryLinks a:first-child:hover{background:#b5f7ff}
+.entryLinks a+a{color:#c7e4ed}
+.entryLinks a+a:hover{color:var(--cyan)}
+.galaxyControls{position:absolute;right:var(--gutter);bottom:4%;gap:20px}
+.galaxyControls button,.operator button{color:#cee5f0;font-size:14px;padding:0 4px}
+.galaxyControls button:hover,.operator button:hover{color:var(--amber)}
+.galaxyControls label{gap:12px;color:var(--cyan);font:12px var(--mono)}
+.galaxyControls input{width:100px}
+.slideCarousel{margin:64px auto 0;width:min(1170px,90vw)}
+.slideCard{padding:clamp(35px,5vw,78px) clamp(80px,8vw,120px);background:linear-gradient(110deg,#0b2635,#05111c);border-radius:20px}
+.slideCard h2{font-size:clamp(24px,3vw,42px)}
+.slideCard p,.slideInsight{font:500 clamp(15px,1.15vw,18px)/1.7 Manrope,sans-serif}
+.slideCard code{font:16px/1.5 var(--mono);overflow-wrap:anywhere;max-width:100%}
+.kicker,.slideIndex,.carouselCount{font:12px/1.45 var(--mono);color:var(--cyan);letter-spacing:.08em}
+.carouselFoot{flex-wrap:wrap}
+.carouselDots .dot{background:var(--line-strong);border-radius:100%}
+.carouselDots .dot.active{background:var(--amber)}
+
+/* A common instrument strip and a single, responsive working area. */
+.labPage{width:min(1720px,92vw);max-width:none;padding:0 0 52px}
+.visualizerDeck{display:flex;align-items:center;gap:clamp(14px,4vw,90px);margin:18px 0 28px;border-bottom:1px solid var(--line)}
+.visualizerDeck h1{font-size:clamp(19px,2.1vw,34px)}
+.visualizerTabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;gap:0;flex:1;width:100%;margin:0;padding:0;border:none;box-shadow:none;background:none}
+.visualizerTab{padding:12px 3px;min-height:66px;display:flex;align-items:center;justify-content:center;gap:4px;flex-direction:column;background:none;color:var(--muted);box-shadow:none;border:0;border-radius:0;position:relative}
+.visualizerTab:before{display:none}
+.visualizerTab :is(span,b){display:none}
+.visualizerTab small{color:inherit;font-family:Manrope,sans-serif;font-size:clamp(12px,1.05vw,16px);letter-spacing:0;font-weight:650;white-space:nowrap;text-transform:none}
+.visualizerTab:hover,.visualizerTab.active{color:var(--cyan);background:radial-gradient(ellipse at 50% 100%,#6be5ff21,transparent 72%);box-shadow:none}
+.visualizerTab.active:after{position:absolute;content:'';bottom:-1px;height:2px;left:9%;right:9%;background:var(--cyan);box-shadow:0 0 9px var(--cyan)}
+.atomLab,.visualizerGrid{display:grid;gap:3%;grid-template-columns:minmax(0,1fr) clamp(310px,25vw,410px);align-items:start}
+.chamber{position:relative;min-width:0;isolation:isolate;height:clamp(496px,calc(100svh - 228px),860px);background:radial-gradient(ellipse at center,#14394d77,transparent 70%)}
+.chamber:before{content:'';pointer-events:none;position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,#88deff0a 1px,transparent 1px),linear-gradient(#88deff0a 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse,#000 38%,transparent 85%)}
+.telemetry{top:15px;left:0;color:var(--cyan)}
+.telemetry:before{content:'';width:7px;height:7px;border-radius:100%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
+.viewportHelp{bottom:16px;left:0;right:0;justify-content:center;letter-spacing:0;text-align:center}
+.visualizerPanelMount,.visualizerShell,.visualizerStage,.visualizerControls,.materialPanel{min-width:0}
+.visualizerControls,.materialPanel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(123deg,#102d3e90,transparent),#05111bd1;box-shadow:none;padding:clamp(15px,1.55vw,25px);font-size:14px}
+.materialPanel h2{font-size:clamp(21px,1.87vw,32px)}
+.materialPanel p{font-size:14px;line-height:1.52}
+.phaseSwitch,.phaseButtons{display:flex;flex-wrap:wrap;gap:5px}
+.phaseSwitch button,.phaseButtons button{flex:1 0 auto;padding:0 9px;border-radius:7px;border:1px solid var(--line);color:var(--muted);font-weight:650;font-size:13px;box-shadow:none;background:#081727}
+.phaseSwitch [aria-pressed=true],.phaseButtons button.active,.phaseButtons button:hover,.phaseSwitch button:hover{border-color:#6be5ff7d;color:var(--cyan);background:#6be5ff13}
+.thermal,.contactHeading,.gauges div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;margin-top:19px}
+.thermal output,.contactHeading strong,.gauges dd,.metricsGrid strong,.visualizerControls label>strong{font:500 15px/1.4 var(--mono);color:var(--cyan);margin:0}
+.thermal output{color:var(--amber)}
+.pixelRange{display:block;width:100%;height:18px;background:transparent;border:none;cursor:pointer;padding:0;margin:5px 0;box-shadow:none;appearance:none;--range-color:var(--cyan)}
+.thermal .pixelRange{--range-color:var(--amber)}
+.pixelRange::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--range-color) var(--range-value),#284152 var(--range-value))}
+.pixelRange::-moz-range-track{height:3px;background:linear-gradient(90deg,var(--range-color) var(--range-value),#284152 var(--range-value))}
+.pixelRange::-webkit-slider-thumb{appearance:none;width:13px;height:13px;margin-top:-5px;border-radius:50%;background:var(--range-color);box-shadow:0 0 12px color-mix(in srgb,var(--range-color) 52%,transparent);border:0}
+.pixelRange::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--range-color);border:0}
+.operator{justify-content:space-between;gap:4px;flex-wrap:wrap;margin-top:4px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.operator button{font-size:13px;gap:6px;min-width:30px;justify-content:center}
+.contactTrace{display:block;width:100%;height:58px;color:var(--cyan);margin:10px 0}
+.gauges{margin:0 0 14px}
+.gauges div{margin:6px 0;flex-wrap:nowrap}
+.gauges dt{color:var(--muted);font-size:13px}
+.materialPanel details{padding-top:12px;border-top:1px solid var(--line)}
+.materialPanel summary{color:var(--cyan);font-size:13px}
+.visualizerShell,.embeddedVisualizer{border:0;margin:0;padding:0;box-shadow:none;background:none}
+.visualizerHeader{margin:0;display:grid;grid-template-columns:.9fr 1.2fr;align-items:center;gap:30px;background:none;border:0;padding:0;box-shadow:none}
+.visualizerHeader h2{font-size:clamp(19px,2vw,31px)}
+.visualizerHeader .kicker{display:none}
+.visualizerHeader p:last-child{font-size:14px;line-height:1.5;color:var(--muted)}
+.visualizerControls{grid-column:2;grid-row:1;position:relative;top:0;max-height:none;overflow:visible;gap:12px}
+.visualizerControls label{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px;letter-spacing:0;background:none;color:var(--paper);padding:0 0 7px;border:none;gap:3px}
+.visualizerControls label>span{font-size:12px;line-height:1.42;color:var(--muted)}
+.visualizerControls label>strong{padding:0;border:0;background:none}
+.visualizerStage{display:flex;flex-direction:column;grid-column:1;grid-row:1;gap:18px;padding:0;min-height:0;position:sticky;top:calc(var(--bar) + 12px);background:none;border:0;box-shadow:none}
+.visualizerStage:before,.visualizerStage:after{display:none}
+.visualizerStage>svg{display:block;max-width:100%;width:100%;height:clamp(380px,53svh,680px);background:radial-gradient(ellipse at 50% 55%,#15385575,transparent 66%);border:0;filter:none}
+.visualizerStage .universeSvg{touch-action:none}
+.centerReadout{margin:0;gap:8px;display:flex;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14px;padding:0}
+.centerReadout small{color:var(--muted);font-size:12px}
+.centerReadout strong{font:600 15px var(--mono);color:var(--amber)}
+.metricsGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:6px;margin:0;width:100%}
+.metricsGrid div{background:#0e273566;box-shadow:none;border:1px solid var(--line);border-radius:9px;padding:11px;min-height:0}
+.metricsGrid small,.metricsGrid div span{font:500 12px/1.43 Manrope,sans-serif;color:var(--muted);letter-spacing:0;text-transform:none}
+.metricsGrid small{white-space:normal;overflow-wrap:anywhere;min-height:2.8em}
+.metricsGrid strong{font-size:18px;overflow-wrap:anywhere}
+.formulaBox{display:block;margin:0;font:13px/1.5 var(--mono);border:1px solid #ff974d35;background:#ff974d0a;color:var(--amber);padding:10px;border-radius:8px;overflow-wrap:anywhere}
+.wavePrimaryPanel,.waveAuxPanel{background:none;box-shadow:none;border-color:var(--line);border-radius:12px}
+.wavePrimaryPanel:before,.waveAuxPanel:before{display:none}
+.wavePanelHeader,.waveChartTitle{color:var(--cyan);font:500 12px/1.35 var(--mono);letter-spacing:.02em}
+.wavePanelHeader strong,.wavePanelHeader span,.wavePanelHeader small{color:var(--muted);font-family:Manrope,sans-serif}
+.waveOrbitalSvg,.waveMomentumSvg,.waveDensitySvg{background:none;border:none}
+.nodeLabel,.magicNeuronLabel,.neuronLabel{opacity:0;pointer-events:none}
+.nodeLabel.active,.nodeButton:hover .nodeLabel,.magicNeuronGroup:hover .magicNeuronLabel,.neuronGroup:hover .neuronLabel{opacity:1}
+.relationLine.centered,.magicSynapse.active,.synapse.active{stroke:var(--amber)}
+.relationLine.stable,.magicSynapse.stable,.synapse.stable{stroke:var(--cyan)}
+.relationLine{stroke-width:.12}
+.nodeDot.stable,.neuron.active{stroke:var(--cyan);fill:#1b90bd}
+.nodeDot.center,.neuron.center,.magicNeuron.center{fill:#ff974d}
+.glass,.footerInner,.taskWorkspace{box-shadow:none;border-color:var(--line);background:var(--panel)}
+.appFooter{background:#040d16;border-top:1px solid var(--line);color:var(--muted)}
+.page :is(a,summary):hover{color:var(--cyan)}
+@media(max-width:1100px){
+  :root{--gutter:3.5vw;--bar:68px}
+  .orbitLinks{gap:22px}
+  .atlasTools{gap:15px}
+  .atlasBar:not(.portalBar) .backScience{display:none}
+  .entryLinks{gap:6px 14px}
+  .entryLinks a{font-size:14px}
+  .entryLinks a:first-child{padding:0 15px}
+  .manifest p{font-size:15px}
+  .visualizerDeck{display:block;margin:22px 0}
+  .visualizerDeck h1{font-size:24px}
+  .visualizerTab{min-height:53px}
+  .visualizerTab small{font-size:13px}
+  .labPage{width:93vw}
+}
+@media(max-width:800px){
+  :root{--bar:62px;--gutter:5vw}
+  .orbitLinks{display:none}
+  .atlasBar .backScience,.portalBar .moreAtlas{display:flex}
+  .observatory{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0 0 48px}
+  .stellarField{position:relative;inset:auto;order:1;height:clamp(255px,65vw,478px);margin-top:8px}
+  .gesture{bottom:2%;right:var(--gutter);font-size:10px}
+  .axisScale{top:3%;right:var(--gutter);font-size:10px}
+  .axisScale i{width:36px}
+  .galaxyControls{position:relative;inset:auto;order:2;justify-content:center;gap:18px;margin:10px 0 25px}
+  .manifest{width:auto;order:3;margin:0 var(--gutter)}
+  .manifest h1{font-size:clamp(35px,8.6vw,65px);letter-spacing:-.052em;line-height:1.13}
+  .manifest h1 br:first-child{display:none}
+  .manifest h1 em{color:var(--cyan)}
+  .manifest p{max-width:530px}
+  .entryLinks{margin-top:21px}
+  .slideCarousel{margin-top:38px}
+  .slideCard{padding:26px 22px 70px}
+  .carouselArrow{top:auto;bottom:14px;transform:none;width:42px;height:42px}
+  .carouselArrow:hover{transform:none}
+  .carouselHint{display:none}
+  .labPage{width:90vw}
+  .visualizerTabs{grid-template-columns:repeat(8,minmax(0,1fr));margin:14px 0 0}
+  .visualizerTab{grid-column:span 2}
+  .visualizerTab:nth-child(5){grid-column:2/span 2}
+  .visualizerTab{min-height:42px;padding:7px 0}
+  .visualizerTab small{font-size:clamp(11px,2.9vw,14px)}
+  .visualizerDeck{margin:21px 0 10px}
+  .atomLab,.visualizerGrid{grid-template-columns:100%;gap:18px}
+  .chamber{height:clamp(330px,93vw,510px)}
+  .telemetry,.viewportHelp{font-size:11px}
+  .telemetry{top:6px}
+  .viewportHelp{bottom:0}
+  .visualizerHeader{display:block}
+  .visualizerHeader h2{margin:9px 0 5px}
+  .visualizerHeader p:last-child{margin:4px 0}
+  .visualizerControls,.visualizerStage{grid-column:1;grid-row:auto;position:relative;top:auto}
+  .visualizerStage{order:-1;gap:8px}
+  .visualizerStage>svg{height:clamp(280px,86vw,510px)}
+  .waveViewport,.waveAuxGrid{display:grid;grid-template-columns:100%;gap:14px}
+  .metricsGrid{grid-template-columns:repeat(auto-fit,minmax(106px,1fr))}
+  .metricsGrid div span{display:none}
+  .metricsGrid div{padding:8px}
+  .operator button{min-height:44px}
+}
+@media(max-width:480px){
+  .atlasTools,.galaxyControls{gap:12px}
+  .atlasWordmark{font-size:18px}
+  .atlasWordmark svg{width:30px}
+  .atlasTools .backScience{font-size:12px;margin-right:0}
+  .atlasTools .backScience svg{width:14px}
+  .atlasTools button svg{width:16px}
+  .manifest h1 br:first-child{display:initial}
+  .manifest h1{font-size:10.2vw}
+  .entryLinks{gap:6px 18px}
+  .entryLinks a{font-size:13px;min-height:44px}
+  .galaxyControls input{width:75px}
+
+  .atlasSource{font-size:11px}
+}
+@media(max-width:363px){
+  .atlasTools{gap:8px}
+  .atlasTools .backScience{font-size:11px}
+  .atlasTools button svg{width:14px}
+  .entryLinks,.galaxyControls{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition-duration:0s!important}
+}
+.sweep,.sweep button,.sweep label{display:flex;gap:16px;align-items:center}
+.sweep{width:100%;padding:0 0 8px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.sweep button{border:1px solid #6be5ff5c;border-radius:9px;min-height:42px;justify-content:center;width:95px;gap:7px;background:#6be5ff0d;color:var(--cyan)}
+.sweep button svg{height:16px;width:16px}
+.sweep button:hover,.sweep button[aria-pressed=true]{color:var(--amber);border-color:#ff914455;background:#ff914412}
+.sweep output{display:inline-block;min-width:3.1em;color:var(--cyan);font:14px/1 var(--mono)}
+.sweep label{flex:1;min-width:0}
+.sweep input{flex:1;min-width:0;height:36px}
+.visualizerControls:before,.visualizerControls:after,.phaseButtons button:before{display:none}
+.visualizerControls label,.phaseButtons button{font-family:Manrope,sans-serif;text-transform:none}
+.visualizerControls input:not([type=range]){width:100%;min-width:0;padding:8px;border:1px solid var(--line-strong);border-radius:6px;background:var(--ink);color:var(--cyan)}
+.visualizerControls .formulaBox{font-size:13px}
+.visualizerShell .visualizerHeader{margin-bottom:22px}
+.nodeDot.stable{fill:url(#stableGlow)}
+.nodeDot.center{fill:url(#centerGlow);filter:drop-shadow(0 0 2px #ff9144)}
+.nodeLabel.active{fill:#ffdda1}
+.relationLine.centered{stroke-width:.17}
+.waveOrbitalSvg{max-height:clamp(325px,50svh,610px)}
+.magicBrainCode summary{font:14px/1.5 var(--mono);color:var(--cyan)}
+@media(max-width:480px){
+  .sweep,.sweep label{gap:8px;font-size:12px}
+  .sweep button{width:80px}
+  .sweep output{font-size:12px}
+}
+.wavePanelHeader{padding:0;grid-template-columns:auto 1fr;text-transform:none}
+.wavePanelHeader span{display:none}
+.wavePanelHeader small{justify-self:end;font-size:11px}
+.waveViewport{grid-template-rows:auto auto}
+.waveOrbitalSvg{height:clamp(279px,41svh,560px);min-height:0}
+.magicModuleGrid{grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr))}
+.magicModuleCard h3,.magicModuleCard p,.page h1,.page h2{overflow-wrap:anywhere}
+.magicStack span{transform:translate(-50%,-50%) rotate(calc(var(--i) * 51deg)) translateX(min(24vw,108px)) rotate(calc(var(--i) * -51deg))}
+.synapse,.magicSynapse{filter:none;stroke-width:.14;stroke-opacity:.45}
+.magicSynapse.active{stroke-opacity:.28}
+.synapse[data-center=true],.magicSynapse[data-center=true]{stroke-opacity:.92;stroke-width:.24}
+.neuron.active{fill:url(#neuronGlow);filter:drop-shadow(0 0 2px #6be5ff)}
+.magicNeuron.active{filter:drop-shadow(0 0 1.5px #6be5ff)}
+.neuron.center,.magicNeuron.center{stroke:#ffe6ca;filter:drop-shadow(0 0 2px #ff8233)}
+.sweep:has([aria-pressed=true])~svg [data-center=true].active{stroke-dasharray:6 2;animation:impulse .8s linear infinite}
+@keyframes impulse{to{stroke-dashoffset:-16}}

@@ -1,3 +1,5 @@
+import { useLang } from '../i18n/language'
+import { PhaseSweep } from './PhaseSweep'
 import { useMemo, useState } from 'react'
 import { RangeControl } from './RangeControl'
 
@@ -43,6 +45,7 @@ function project(point: Point3D) {
 }
 
 export function DnaModelSimulation({ embedded = false }: { embedded?: boolean }) {
+  const ru=useLang().lang==='ru'
   const [length, setLength] = useState(28)
   const [twist, setTwist] = useState(48)
   const [damage, setDamage] = useState<Damage>('none')
@@ -105,27 +108,28 @@ export function DnaModelSimulation({ embedded = false }: { embedded?: boolean })
     <section className={embedded ? 'dnaLab embeddedVisualizer visualizerShell' : 'dnaLab visualizerShell'}>
       <div className="sectionHeader compact visualizerHeader">
         <p className="kicker">Модель ДНК</p>
-        <h2>Двойная спираль как 3D-сеть отношений</h2>
-        <p>Нуклеотиды — части, пары оснований — отношения, комплементарность — правило устойчивости, распределённый центр — локальная область описания структуры.</p>
+        <h2>{ru?'Двойная спираль':'Double helix'}</h2>
+        <p>{ru?'Вращайте модель, чтобы увидеть пространственные связи между двумя цепочками.':'Rotate the model to see the spatial links between the two strands.'}</p>
       </div>
 
       <div className="visualizerGrid dnaGrid">
         <div className="dnaControls glass visualizerControls">
-          <label>Длина <strong>{length}</strong><span>Количество пар оснований в видимом фрагменте.</span><RangeControl min={8} max={64} value={length} onChange={setLength} /></label>
-          <label>Скручивание <strong>{twist}</strong><span>Фаза двойной спирали; меняет геометрию, но не правило парности.</span><RangeControl min={0} max={100} value={twist} onChange={setTwist} /></label>
-          <label>Центр <strong>{activeFocus + 1}</strong><span>Позиция, вокруг которой распределяется локальный центр описания.</span><RangeControl min={0} max={Math.max(0, length - 1)} value={activeFocus} onChange={setFocus} /></label>
-          <label>Распределение центра <strong>{centerSpread}</strong><span>Чем выше значение, тем больше пар оснований участвуют в центре модели.</span><RangeControl min={1} max={32} value={centerSpread} onChange={setCenterSpread} /></label>
-          <label>Вращение X <strong>{rotation.x}°</strong><span>Поворачивает спираль в 3D-пространстве вокруг оси X.</span><RangeControl min={-180} max={180} value={rotation.x} onChange={(x) => setRotation((r) => ({ ...r, x }))} /></label>
-          <label>Вращение Y <strong>{rotation.y}°</strong><span>Поворачивает модель вокруг оси Y и раскрывает глубину спирали.</span><RangeControl min={-180} max={180} value={rotation.y} onChange={(y) => setRotation((r) => ({ ...r, y }))} /></label>
-          <label>Вращение Z <strong>{rotation.z}°</strong><span>Поворачивает экранную проекцию вокруг оси Z.</span><RangeControl min={-180} max={180} value={rotation.z} onChange={(z) => setRotation((r) => ({ ...r, z }))} /></label>
-          <label>Повреждение<span>Норма сохраняет связи, мутация меняет основание, разрыв удаляет водородные связи.</span></label>
+          <label>{ru?'Длина':'Length'} <strong>{length}</strong><span>{ru?'Количество пар оснований в видимом фрагменте.':'Visible length of the helix.'}</span><RangeControl min={8} max={64} value={length} onChange={setLength} /></label>
+          <label>{ru?'Скручивание':'Twist'} <strong>{twist}</strong><span>{ru?'Фаза двойной спирали; меняет геометрию, но не правило парности.':'Change the geometric twist.'}</span><RangeControl min={0} max={100} value={twist} onChange={setTwist} /></label>
+          <label>{ru?'Центр':'Centre'} <strong>{activeFocus + 1}</strong><span>{ru?'Позиция, вокруг которой распределяется локальный центр описания.':'Select a position along the chain.'}</span><RangeControl min={0} max={Math.max(0, length - 1)} value={activeFocus} onChange={setFocus} /></label>
+          <label>{ru?'Распределение центра':'Centre spread'} <strong>{centerSpread}</strong><span>{ru?'Чем выше значение, тем больше пар оснований участвуют в центре модели.':'Adjust the highlighted region.'}</span><RangeControl min={1} max={32} value={centerSpread} onChange={setCenterSpread} /></label>
+          <label>{ru?'Вращение X':'Rotate X'} <strong>{rotation.x}°</strong><span>{ru?'Поворачивает спираль в 3D-пространстве вокруг оси X.':'Rotate around X.'}</span><RangeControl min={-180} max={180} value={rotation.x} onChange={(x) => setRotation((r) => ({ ...r, x }))} /></label>
+          <label>{ru?'Вращение Y':'Rotate Y'} <strong>{rotation.y}°</strong><span>{ru?'Поворачивает модель вокруг оси Y и раскрывает глубину спирали.':'Rotate around Y.'}</span><RangeControl min={-180} max={180} value={rotation.y} onChange={(y) => setRotation((r) => ({ ...r, y }))} /></label>
+          <label>{ru?'Вращение Z':'Rotate Z'} <strong>{rotation.z}°</strong><span>{ru?'Поворачивает экранную проекцию вокруг оси Z.':'Rotate around Z.'}</span><RangeControl min={-180} max={180} value={rotation.z} onChange={(z) => setRotation((r) => ({ ...r, z }))} /></label>
+          <label>{ru?'Повреждение':'State'} <span>{ru?'Норма сохраняет связи, мутация меняет основание, разрыв удаляет водородные связи.':'Select the diagram state.'}</span></label>
           <div className="phaseButtons">
-            {(['none', 'mutation', 'break'] as Damage[]).map((item) => <button key={item} type="button" className={damage === item ? 'active' : ''} onClick={() => setDamage(item)}>{damageLabels[item]}</button>)}
+            {(['none', 'mutation', 'break'] as Damage[]).map((item) => <button key={item} type="button" className={damage === item ? 'active' : ''} onClick={() => setDamage(item)}>{ru?damageLabels[item]:item}</button>)}
           </div>
-          <div className="formulaBox">A↔T, G↔C · 3D-центр = распределённая локальность</div>
+          <div className="formulaBox">{ru?'A↔T, G↔C · 3D-центр = распределённая локальность':'A↔T, G↔C · 3D centre'}</div>
         </div>
 
         <div className="dnaStage visualizerStage">
+          <PhaseSweep labels={['Камера Y', 'Camera Y']} value={rotation.y} change={y=>setRotation(r=>({...r,y}))} min={-180} max={180} step={2} />
           <svg viewBox="0 0 100 100" className="dnaSvg" role="img" aria-label="3D-модель двойной спирали ДНК">
             <defs>
               <linearGradient id="dnaBackbone" x1="0" x2="1"><stop offset="0" stopColor="#2f80ed" /><stop offset="1" stopColor="#7ee0b8" /></linearGradient>
@@ -146,14 +150,14 @@ export function DnaModelSimulation({ embedded = false }: { embedded?: boolean })
             <circle cx="50" cy="50" r="2.2" className="dnaDistributedCenter" />
           </svg>
           <div className="metricsGrid matterMetrics">
-            <div title="Количество пар оснований."><small>Длина</small><strong>{length}</strong><span>пары оснований</span></div>
-            <div title="Сохранившиеся водородные связи."><small>Связи</small><strong>{hydrogenBonds}</strong><span>H-bonds</span></div>
-            <div title="GC-пары дают повышенную устойчивость."><small>GC-пары</small><strong>{gcPairs}</strong><span>сильные пары</span></div>
-            <div title="Индекс сохранности структуры."><small>Устойчивость</small><strong>{stability}%</strong><span>целостность</span></div>
-            <div title="Мутации в выбранном фрагменте."><small>Мутации</small><strong>{mutationCount}</strong><span>изменение кода</span></div>
-            <div title="Оценка информационной ёмкости участка."><small>Информация</small><strong>{information.toFixed(1)}</strong><span>кодовая мера</span></div>
-            <div title="Текущий режим повреждения."><small>Состояние</small><strong>{damageLabels[damage]}</strong><span>режим</span></div>
-            <div title="Распределённость локального центра."><small>3D-центр</small><strong>{centerSpread}</strong><span>радиус описания</span></div>
+            <div title={ru?'Количество пар оснований.':'Length · Base pairs'}><small>{ru?'Длина':'Length'}</small><strong>{length}</strong><span>{ru?'пары оснований':'Base pairs'}</span></div>
+            <div title={ru?'Сохранившиеся водородные связи.':'Bonds · H-bonds'}><small>{ru?'Связи':'Bonds'}</small><strong>{hydrogenBonds}</strong><span>H-bonds</span></div>
+            <div title={ru?'GC-пары дают повышенную устойчивость.':'GC pairs · Pairs'}><small>{ru?'GC-пары':'GC pairs'}</small><strong>{gcPairs}</strong><span>{ru?'сильные пары':'Pairs'}</span></div>
+            <div title={ru?'Индекс сохранности структуры.':'Stability · Integrity'}><small>{ru?'Устойчивость':'Stability'}</small><strong>{stability}%</strong><span>{ru?'целостность':'Integrity'}</span></div>
+            <div title={ru?'Мутации в выбранном фрагменте.':'Mutations · Code changes'}><small>{ru?'Мутации':'Mutations'}</small><strong>{mutationCount}</strong><span>{ru?'изменение кода':'Code changes'}</span></div>
+            <div title={ru?'Оценка информационной ёмкости участка.':'Information · Code metric'}><small>{ru?'Информация':'Information'}</small><strong>{information.toFixed(1)}</strong><span>{ru?'кодовая мера':'Code metric'}</span></div>
+            <div title={ru?'Текущий режим повреждения.':'State · Mode'}><small>{ru?'Состояние':'State'}</small><strong>{ru?damageLabels[damage]:damage}</strong><span>{ru?'режим':'Mode'}</span></div>
+            <div title={ru?'Распределённость локального центра.':'3D centre · Local radius'}><small>{ru?'3D-центр':'3D centre'}</small><strong>{centerSpread}</strong><span>{ru?'радиус описания':'Local radius'}</span></div>
           </div>
         </div>
       </div>

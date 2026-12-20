@@ -6,7 +6,7 @@ import { loc, useLang, type Lang, type Localized } from './i18n/language'
 import { ui } from './i18n/strings'
 
 const HomeSlides = lazy(() => import('./components/HomeSlides').then((module) => ({ default: module.HomeSlides })))
-const ExamplesLab = lazy(() => import('./components/ExamplesLab').then((module) => ({ default: module.ExamplesLab })))
+const ExamplesLab = lazy(() => import('./components/FullLab').then((module) => ({ default: module.FullLab })))
 const GraphAtlasPage = lazy(() => import('./components/GraphAtlasPage').then((module) => ({ default: module.GraphAtlasPage })))
 const ActBalansisPage = lazy(() => import('./components/ActBalansisPage').then((module) => ({ default: module.ActBalansisPage })))
 const ActUwtBridgePage = lazy(() => import('./components/ActUwtBridgePage').then((module) => ({ default: module.ActUwtBridgePage })))
