@@ -12,10 +12,11 @@ const vite = await createServer({
   server: { middlewareMode: true, watch: null, hmr: false },
   optimizeDeps: { noDiscovery: true },
 })
-const { tabMetadata, tabPaths, navigationTabs, tabFromPath, jsonLd, siteUrl } = await (async () => {
+const { tabMetadata, tabPaths, navigationTabs, tabFromPath, jsonLd, siteUrl, reading } = await (async () => {
   try {
     return {
       ...await vite.ssrLoadModule('/src/data/navigation.ts'),
+      ...await vite.ssrLoadModule('/src/data/reading.ts'),
       ...await vite.ssrLoadModule('/src/data/seo.ts'),
     }
   } finally {
@@ -119,10 +120,16 @@ for (const route of routes) {
   const theory = route.id === 'monograph'
     ? '<p><a href="https://github.com/AndrewHakmi/UWT/tree/main/theory">Материалы монографии на GitHub</a></p>'
     : ''
+  const guide = reading[route.id]
+  const sections = guide.sections.map(({ heading, paragraphs }) =>
+    `<section><h3>${escapeHtml(heading)}</h3>${paragraphs.map(text => `<p>${escapeHtml(text)}</p>`).join('')}</section>`,
+  ).join('')
   const intro = `<main class="atlasIntro">
     <h1>${title}</h1>
     <p>${description}</p>
     <p>${escapeHtml(route.introduction)}</p>
+    <h2>${escapeHtml(guide.title)}</h2>
+    ${sections}
     ${theory}
     <nav aria-label="Разделы UWT">${links}</nav>
     <a href="https://science.xteam.pro/uwt/">Новая Реальность</a>

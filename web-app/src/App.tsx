@@ -5,6 +5,7 @@ import { navigateToTab, tabFromPath, tabMetadata, tabPaths, type Tab } from './d
 import { useLang } from './i18n/language'
 import { siteUrl, ogImage, jsonLd } from './data/seo'
 import { ui } from './i18n/strings'
+import { reading } from './data/reading'
 
 const HomeSlides = lazy(() => import('./components/HomeSlides').then((module) => ({ default: module.HomeSlides })))
 const ExamplesLab = lazy(() => import('./components/FullLab').then((module) => ({ default: module.FullLab })))
@@ -114,6 +115,17 @@ export default function App() {
           {active === 'donate' && <DonationPage />}
           {active === 'monograph' && <MonographPage />}
         </Suspense>
+        {lang === 'ru' && (
+          <details key={active} className="atlasIntro">
+            <summary>{reading[active].title}</summary>
+            {reading[active].sections.map(({ heading, paragraphs }) => (
+              <section key={heading}>
+                <h2>{heading}</h2>
+                {paragraphs.map(text => <p key={text}>{text}</p>)}
+              </section>
+            ))}
+          </details>
+        )}
       </main>
       <AppFooter />
     </div>
