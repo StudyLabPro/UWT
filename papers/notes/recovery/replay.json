@@ -1,0 +1,94 @@
+{
+  "action": "replay",
+  "balansis": "1.3.0.dev0",
+  "machine": "x86_64",
+  "numpy": "1.26.4",
+  "protocol": 1,
+  "python": "3.12.14",
+  "summary": {
+    "max_error_ns": 138289,
+    "median_loss": 0.004067591486946099,
+    "pairs": 20160,
+    "per_block": [
+      {
+        "block": 0,
+        "loss": 0.003481576729277789,
+        "max_error_ns": 7746,
+        "permuted_loss": 0.8108686051826663,
+        "violations": 0
+      },
+      {
+        "block": 1,
+        "loss": 0.003232433909032497,
+        "max_error_ns": 6802,
+        "permuted_loss": 0.8065778640328506,
+        "violations": 0
+      },
+      {
+        "block": 2,
+        "loss": 0.001286690823803937,
+        "max_error_ns": 2618,
+        "permuted_loss": 0.8167052629641421,
+        "violations": 0
+      },
+      {
+        "block": 3,
+        "loss": 0.001843643066079368,
+        "max_error_ns": 4241,
+        "permuted_loss": 0.7777518155068401,
+        "violations": 0
+      },
+      {
+        "block": 4,
+        "loss": 0.003464789679055237,
+        "max_error_ns": 4499,
+        "permuted_loss": 0.767879213837675,
+        "violations": 0
+      },
+      {
+        "block": 5,
+        "loss": 0.004871770705059733,
+        "max_error_ns": 2972,
+        "permuted_loss": 0.8076768371736803,
+        "violations": 0
+      },
+      {
+        "block": 6,
+        "loss": 0.004700678471238623,
+        "max_error_ns": 5766,
+        "permuted_loss": 0.8028537885413378,
+        "violations": 0
+      },
+      {
+        "block": 7,
+        "loss": 0.004653606244614409,
+        "max_error_ns": 3213,
+        "permuted_loss": 0.8155696709923466,
+        "violations": 0
+      },
+      {
+        "block": 8,
+        "loss": 0.05902154505219311,
+        "max_error_ns": 138289,
+        "permuted_loss": 0.8636353815199821,
+        "violations": 0
+      },
+      {
+        "block": 9,
+        "loss": 0.056721513980450236,
+        "max_error_ns": 119586,
+        "permuted_loss": 0.798352986971969,
+        "violations": 0
+      }
+    ],
+    "permuted_median": 0.8071273506032655,
+    "rtt_ns_p50_p95_p99": [
+      11400.5,
+      14413.8,
+      20179.83000000002
+    ],
+    "timing_pass": true,
+    "violations": 0
+  },
+  "system": "Linux"
+}
