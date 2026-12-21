@@ -11,13 +11,13 @@ export type TabMeta = {
 
 export const tabPaths: Record<Tab, string> = {
   home: '/',
-  examples: '/examples',
-  act: '/act',
-  bridge: '/bridge',
-  magicbrain: '/magicbrain',
-  graph: '/graph',
-  donate: '/donate',
-  monograph: '/monograph',
+  examples: '/examples/',
+  act: '/act/',
+  bridge: '/bridge/',
+  magicbrain: '/magicbrain/',
+  graph: '/graph/',
+  donate: '/donate/',
+  monograph: '/monograph/',
 }
 
 export const tabMetadata: Record<Tab, TabMeta> = {
@@ -120,7 +120,7 @@ export const tabMetadata: Record<Tab, TabMeta> = {
 }
 
 export function tabFromPath(pathname: string): Tab {
-  const normalizedPath = pathname.replace(/\/+$/, '') || '/'
+  const normalizedPath = pathname.replace(/\/+$/, '') + '/'
   const matchedEntry = Object.entries(tabPaths).find(([, path]) => path === normalizedPath)
 
   return matchedEntry ? (matchedEntry[0] as Tab) : 'home'
@@ -140,8 +140,15 @@ export const navigationTabs: { id: Tab; label: Localized; caption: Localized }[]
 /** Client-side SPA navigation: push a new path and let App's popstate listener re-render + re-apply SEO. */
 export function navigateToTab(tab: Tab) {
   const nextPath = tabPaths[tab]
-  if (window.location.pathname !== nextPath || window.location.search) {
-    window.history.pushState({}, '', nextPath)
+  const { pathname, search } = window.location
+  if (pathname !== nextPath) {
+    const lang = new URLSearchParams(search).get('lang')
+    // Normalising a legacy URL keeps its entire query. On another page,
+    // model and donation status belong to the previous route.
+    const query = tabFromPath(pathname) === tab
+      ? search
+      : lang === 'en' || lang === 'ru' ? '?lang=' + lang : ''
+    window.history.pushState({}, '', nextPath + query)
     window.dispatchEvent(new PopStateEvent('popstate'))
   }
   window.scrollTo({ top: 0, behavior: 'smooth' })

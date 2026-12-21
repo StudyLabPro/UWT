@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react'
-import { navigateToTab, type Tab } from '../data/navigation'
+import { navigateToTab, tabPaths, type Tab } from '../data/navigation'
 import { loc, useLang, type Localized } from '../i18n/language'
 import { CredibilityBadge } from './CredibilityBadge'
 
@@ -246,7 +246,7 @@ export function ActUwtBridgePage() {
 
       <nav className="bridgeRelated" aria-label={t(loc('Связанные разделы', 'Related sections'))}>
         {relatedLinks.map((link) => (
-          <a key={link.tab} href={`/${link.tab === 'act' ? 'act' : link.tab}`} className="bridgeRelatedLink glass" onClick={(event) => handleNav(event, link.tab)}>
+          <a key={link.tab} href={tabPaths[link.tab]} className="bridgeRelatedLink glass" onClick={(event) => handleNav(event, link.tab)}>
             <strong>{t(link.label)}</strong>
             <span>{t(link.caption)}</span>
             <b aria-hidden="true">→</b>

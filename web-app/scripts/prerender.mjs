@@ -25,13 +25,13 @@ const { tabMetadata, tabPaths, navigationTabs, tabFromPath, jsonLd, siteUrl } = 
 
 const introductions = {
   '/': 'У одной частицы нет соседей. Две частицы образуют одну пару, а три уже образуют три пары. В модели UWT изменения расстояний между парами дают меру времени. Вопрос о том, описывает ли такая модель физический мир, остаётся открытым.',
-  '/examples': 'В модели вещества близкие пары частиц считаются контактами. При нагреве можно проследить, как меняется их число. В остальных шести моделях можно исследовать отношения, волны, электроны, ДНК, нейроны и память MagicBrain. Для управления моделями нужен JavaScript.',
-  '/act': 'Попробуй посчитать (10¹⁶ + 1) − 10¹⁶. Точный ответ равен единице. В обычной арифметике float64 первая сумма округляется до 10¹⁶, поэтому после вычитания остаётся ноль. Компенсированное сложение отдельно учитывает потерянную часть.',
-  '/bridge': 'В модели UWT для каждой пары частиц можно вычислить изменение расстояния. Если сложить множество таких величин, мелкие слагаемые легко потерять при округлении. Balansis помогает оценить вклад таких потерь в результат.',
-  '/magicbrain': 'В симуляции одни связи активны в данный момент, другие считаются устойчивыми по правилам модели. Сравнение двух групп помогает исследовать идею памяти в сети. Этот опыт не измеряет память человека.',
-  '/graph': 'Balansis помогает учитывать ошибки округления. UWT описывает отношения между частями системы. MagicBrain моделирует сеть нейронов, а ANU исследует, как агенты действуют вместе.',
-  '/donate': 'На странице поддержки можно выбрать сумму от 1 доллара США. Оплата проходит через Stripe Checkout. Чтобы открыть форму, включи JavaScript и обнови страницу.',
-  '/monograph': 'Монография начинается с вопросов о сознании и материи. Далее автор вводит понятия части и отношения, разбирает метрику и время, а затем исследует механические модели. Для чтения глав с формулами в атласе нужен JavaScript.',
+  '/examples/': 'В модели вещества близкие пары частиц считаются контактами. При нагреве можно проследить, как меняется их число. В остальных шести моделях можно исследовать отношения, волны, электроны, ДНК, нейроны и память MagicBrain. Для управления моделями нужен JavaScript.',
+  '/act/': 'Попробуй посчитать (10¹⁶ + 1) − 10¹⁶. Точный ответ равен единице. В обычной арифметике float64 первая сумма округляется до 10¹⁶, поэтому после вычитания остаётся ноль. Компенсированное сложение отдельно учитывает потерянную часть.',
+  '/bridge/': 'В модели UWT для каждой пары частиц можно вычислить изменение расстояния. Если сложить множество таких величин, мелкие слагаемые легко потерять при округлении. Balansis помогает оценить вклад таких потерь в результат.',
+  '/magicbrain/': 'В симуляции одни связи активны в данный момент, другие считаются устойчивыми по правилам модели. Сравнение двух групп помогает исследовать идею памяти в сети. Этот опыт не измеряет память человека.',
+  '/graph/': 'Balansis помогает учитывать ошибки округления. UWT описывает отношения между частями системы. MagicBrain моделирует сеть нейронов, а ANU исследует, как агенты действуют вместе.',
+  '/donate/': 'На странице поддержки можно выбрать сумму от 1 доллара США. Оплата проходит через Stripe Checkout. Чтобы открыть форму, включи JavaScript и обнови страницу.',
+  '/monograph/': 'Монография начинается с вопросов о сознании и материи. Далее автор вводит понятия части и отношения, разбирает метрику и время, а затем исследует механические модели. Для чтения глав с формулами в атласе нужен JavaScript.',
 }
 const routes = Object.entries(introductions).map(([path, introduction]) => {
   const id = tabFromPath(path)
@@ -79,6 +79,12 @@ function checkFiles(directory, prefix = '') {
 checkFiles(distDir)
 
 const template = readFileSync(join(distDir, 'index.html'), 'utf8')
+const sitemap = readFileSync(join(distDir, 'sitemap.xml'), 'utf8')
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1])
+const expected = [...routes.map(route => siteUrl + route.path), siteUrl + '/ecosystem.html']
+if (urls.length !== expected.length || expected.some(url => !urls.includes(url))) {
+  throw new Error('The sitemap must list each public canonical URL exactly once')
+}
 
 for (const route of routes) {
   const canonical = `${siteUrl}${route.path}`
@@ -108,7 +114,7 @@ for (const route of routes) {
   const links = routes.map(item => {
     const current = item.id === route.id ? ' aria-current="page"' : ''
     const label = navigationTabs.find(tab => tab.id === item.id).label.ru
-    return `<a href="${item.path}"${current}>${escapeHtml(label)}</a>`
+    return `<a href="${siteUrl}${item.path}"${current}>${escapeHtml(label)}</a>`
   }).join(' ')
   const theory = route.id === 'monograph'
     ? '<p><a href="https://github.com/AndrewHakmi/UWT/tree/main/theory">Материалы монографии на GitHub</a></p>'
@@ -126,7 +132,7 @@ for (const route of routes) {
   const outDir = join(distDir, route.path.slice(1))
   mkdirSync(outDir, { recursive: true })
   writeFileSync(join(outDir, 'index.html'), html)
-  console.log(`prerendered ${route.path} -> dist${route.path}/index.html`)
+  console.log(`prerendered ${route.path} -> dist${route.path}index.html`)
 }
 
 checkFiles(distDir)

@@ -309,7 +309,7 @@ summary{cursor:pointer}
 
 /* Standalone reader and support routes. */
 .atlasBar .mobileDonate{display:none}
-.orbitLinks a[href="/donate"],.atlasBar .mobileDonate{color:var(--amber)}
+.orbitLinks a[href="/donate/"],.atlasBar .mobileDonate{color:var(--amber)}
 .footerInner>*{min-width:0;overflow-wrap:anywhere}
 .footerInner .codeBlock{max-width:100%;white-space:pre-wrap}
 @media(max-width:960px){

@@ -63,12 +63,14 @@
   .bar{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
   .brand{font-weight:700}.brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;letter-spacing:.5px}
   .tabs{display:flex;gap:6px}.tabs button{all:unset;cursor:pointer;padding:8px 15px;font-size:.86rem;color:var(--muted);border-radius:10px;font-weight:600}
+  .tabs button:focus-visible,.toggle button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .tabs button[aria-selected="true"]{color:var(--ink);background:rgba(122,162,255,.16);box-shadow:0 0 0 1px var(--line) inset}
   .toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.toggle button{all:unset;cursor:pointer;padding:7px 13px;font-size:.78rem;color:var(--muted)}
   .toggle button[aria-pressed="true"]{color:var(--ink);background:rgba(122,162,255,.16)}
   .eq{margin-left:auto;font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--muted);padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);white-space:nowrap}.eq b{color:var(--good)}
   .wrap{max-width:1120px;margin:0 auto;padding:24px 20px 80px}
   .hero{padding:20px 4px 6px}
+  .hero h2{font-size:clamp(1.2rem,2.5vw,2rem);margin:.1em 0;line-height:1.15}
   .hero h1{font-size:clamp(1.5rem,3.2vw,2.4rem);margin:.1em 0;line-height:1.08;background:linear-gradient(90deg,var(--l0),var(--l3) 55%,var(--l5));-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero p{color:var(--muted);max-width:66ch;margin:.5em 0;font-size:1rem}.hint{color:var(--muted);font-size:.78rem;margin:6px 2px 0}
   .axis{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.82rem;margin:14px 2px 2px}.axis .dot{width:8px;height:8px;border-radius:50%;background:var(--l6);box-shadow:var(--glow)}.axis .dot.b{background:var(--l0)}
@@ -118,10 +120,10 @@
 <body>
 <header>
   <div class="bar">
-    <div class="brand">Новая&nbsp;Реальность <small>ЕДИНОЕ ЦЕЛОЕ, ПОЗНАЮЩЕЕ СЕБЯ</small></div>
-    <div class="tabs" role="tablist">
-      <button id="tab-vert" role="tab" aria-selected="true">Идеи</button>
-      <button id="tab-infra" role="tab" aria-selected="false">Граф проектов</button>
+    <div class="brand"><a href="https://science.xteam.pro/" target="_top" aria-label="Новая Реальность · главная страница портала">Новая Реальность</a> <small>ЕДИНОЕ ЦЕЛОЕ, ПОЗНАЮЩЕЕ СЕБЯ</small></div>
+    <div class="tabs" role="tablist" aria-label="Вид карты">
+      <button id="tab-vert" role="tab" aria-controls="pane-vert" aria-selected="true">Идеи</button>
+      <button id="tab-infra" role="tab" aria-controls="pane-infra" aria-selected="false">Граф проектов</button>
     </div>
     <div class="toggle" id="subtoggle" role="group" aria-label="Вариант схемы">
       <button id="view-onto" aria-pressed="true">От целого к частям</button>
@@ -131,10 +133,14 @@
   </div>
 </header>
 
-<div class="wrap">
+<main class="wrap">
+  <div class="hero">
+    <h1>Карта исследований UWT</h1>
+    <p id="map-summary">Balansis помогает учитывать ошибки округления. UWT описывает связи между частями системы. MagicBrain исследует память нейросетей, а ANU — совместные действия агентов.</p>
+  </div>
   <!-- VERTICAL -->
-  <section id="pane-vert">
-    <div class="hero"><h1 id="h1">От целого к частям</h1><p id="lead">Идея симбиоза объединяет UWT, Balansis, MagicBrain и ANU.</p>
+  <section id="pane-vert" role="tabpanel" aria-labelledby="tab-vert">
+    <div class="hero"><h2 id="ideas-heading">От целого к частям</h2><p id="lead">Идея симбиоза объединяет UWT, Balansis, MagicBrain и ANU.</p>
       <div class="axis"><span class="dot b"></span> Бытие &nbsp;→&nbsp; <span class="dot"></span> Самопознание</div>
       <div class="hint">Философская интерпретация и исследовательские гипотезы</div>
       <div class="hint">Коснись слоя или наведи на него курсор, чтобы узнать больше.</div></div>
@@ -147,23 +153,23 @@
   </section>
 
   <!-- INFRA -->
-  <section id="pane-infra" class="hidden">
-    <div class="hero"><h1 id="ig-title">Связи проектов</h1>
+  <section id="pane-infra" role="tabpanel" aria-labelledby="tab-infra" class="hidden">
+    <div class="hero"><h2 id="ig-title">Связи проектов</h2>
       <p id="ig-lead"></p>
       <div class="hint">Дважды нажми на узел с пунктирной рамкой, чтобы открыть проект. Наведи курсор на узел, чтобы увидеть его связи.</div></div>
     <div class="crumbs" id="crumbs"></div>
     <div class="graphwrap">
-      <svg class="graph" id="graph" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid meet"></svg>
+      <svg class="graph" id="graph" role="img" aria-labelledby="ig-title" aria-describedby="ig-lead map-summary graph-note" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid meet"></svg>
       <div class="legend" id="legend"></div>
       <div class="panel" id="panel"></div>
     </div>
-    <div class="uwtnote">Размер узла показывает число входящих связей в этой схеме. Координаты узлов подбирает алгоритм укладки графа.</div>
+    <div class="uwtnote" id="graph-note">Размер узла показывает число входящих связей в этой схеме. Координаты узлов подбирает алгоритм укладки графа.</div>
   </section>
   <div class="foot">
     <span class="tag">Новая Реальность · UWT</span>
     <span><a href="/" target="_top">← Атлас ТЕЦ</a></span>
   </div>
-</div>
+</main>
 
 <script>
 const ONTO=[
@@ -182,8 +188,8 @@ function renderVert(d){[...vert.querySelectorAll('.layer')].forEach(n=>n.remove(
   d.forEach(L=>{const el=document.createElement('div');el.className='layer';el.style.setProperty('--c',`var(${L.c})`);
     el.innerHTML=`<span class="node" style="background:var(${L.c})"></span><div class="card" tabindex="0"><div class="row"><span class="badge" style="background:var(${L.c})">${L.badge}</span><span class="title">${L.title}</span><span class="proj">· ${L.proj}</span></div><p class="essence">${L.essence}</p><div class="meta"><div class="kv"><span class="k">вопрос</span><span class="eqmini"><b>${L.role}</b></span></div><div class="kv"><span class="k">область</span><span>${L.law}</span></div><div class="kv"><span class="k">связь</span><span class="seam">${L.seam}</span></div><div class="chips">${L.tech.map(chip).join('')}</div></div></div>`;
     const c=el.querySelector('.card');c.addEventListener('mouseenter',()=>c.classList.add('open'));c.addEventListener('mouseleave',()=>c.classList.remove('open'));c.addEventListener('focus',()=>c.classList.add('open'));c.addEventListener('blur',()=>c.classList.remove('open'));c.addEventListener('click',()=>c.classList.toggle('open'));vert.appendChild(el);});}
-const bO=document.getElementById('view-onto'),bF=document.getElementById('view-func'),h1=document.getElementById('h1'),lead=document.getElementById('lead');
-function setVertView(v){const o=v==='onto';bO.setAttribute('aria-pressed',o);bF.setAttribute('aria-pressed',!o);h1.textContent=o?'От целого к частям':'От измерения к решению';lead.innerHTML=LEAD[v];renderVert(o?ONTO:FUNC);}
+const bO=document.getElementById('view-onto'),bF=document.getElementById('view-func'),ideasHeading=document.getElementById('ideas-heading'),lead=document.getElementById('lead');
+function setVertView(v){const o=v==='onto';bO.setAttribute('aria-pressed',o);bF.setAttribute('aria-pressed',!o);ideasHeading.textContent=o?'От целого к частям':'От измерения к решению';lead.innerHTML=LEAD[v];renderVert(o?ONTO:FUNC);}
 bO.onclick=()=>setVertView('onto');bF.onclick=()=>setVertView('func');
 
 /* ===================== GRAPH DATA ===================== */

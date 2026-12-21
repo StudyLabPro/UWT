@@ -19,7 +19,7 @@ export function jsonLd(tab: Tab, lang: Lang) {
       '@type': 'ListItem',
       position: 1,
       name: pickLang(loc('Главная', 'Home')),
-      item: siteUrl,
+      item: `${siteUrl}/`,
     },
   ]
   if (tab !== 'home') {
@@ -63,7 +63,7 @@ export function jsonLd(tab: Tab, lang: Lang) {
     '@id': `${siteUrl}/#website`,
     name: 'Unified Whole Theory',
     alternateName: ['UWT', 'Теория Единого Целого', 'ТЕЦ'],
-    url: siteUrl,
+    url: `${siteUrl}/`,
     inLanguage,
     description: pickLang(tabMetadata.home.description),
     publisher: {
@@ -75,7 +75,7 @@ export function jsonLd(tab: Tab, lang: Lang) {
     '@type': 'Organization',
     '@id': `${siteUrl}/#organization`,
     name: 'UWT Project',
-    url: siteUrl,
+    url: `${siteUrl}/`,
     logo: `${siteUrl}/favicon.svg`,
     sameAs: ['https://github.com/AndrewHakmi/UWT'],
   }
@@ -97,7 +97,7 @@ export function jsonLd(tab: Tab, lang: Lang) {
           '@type': 'WebApplication',
           '@id': `${siteUrl}/#webapp`,
           name: 'Unified Whole Theory Explorer',
-          url: siteUrl,
+          url: `${siteUrl}/`,
           applicationCategory: 'EducationalApplication',
           operatingSystem: 'Any',
           inLanguage,
@@ -118,7 +118,7 @@ export function jsonLd(tab: Tab, lang: Lang) {
             '@type': 'ListItem',
             position: index + 1,
             name: pickLang(navItem.label),
-            item: tabPaths[navItem.id] === '/' ? siteUrl : `${siteUrl}${tabPaths[navItem.id]}`,
+            item: `${siteUrl}${tabPaths[navItem.id]}`,
           })),
         },
       ],

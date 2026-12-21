@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { AppFooter } from './components/AppFooter'
 import { TopNavigation } from './components/TopNavigation'
-import { tabFromPath, tabMetadata, tabPaths, type Tab } from './data/navigation'
+import { navigateToTab, tabFromPath, tabMetadata, tabPaths, type Tab } from './data/navigation'
 import { useLang } from './i18n/language'
 import { siteUrl, ogImage, jsonLd } from './data/seo'
 import { ui } from './i18n/strings'
@@ -99,23 +99,10 @@ export default function App() {
     return () => window.removeEventListener('popstate', applySeo)
   }, [lang, t])
 
-  const handleTabChange = (tab: Tab) => {
-    setActive(tab)
-
-    const nextPath = tabPaths[tab]
-    if (window.location.pathname !== nextPath || window.location.search) {
-      window.history.pushState({}, '', nextPath)
-      const event = new PopStateEvent('popstate')
-      window.dispatchEvent(event)
-    }
-
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   return (
     <div className="appShell">
       <div className="cosmicNoise" />
-      <TopNavigation active={active} onChange={handleTabChange} />
+      <TopNavigation active={active} onChange={navigateToTab} />
       <main>
         <Suspense fallback={<div className="page pageLoader glass">{t(ui.loader)}</div>}>
           {active === 'home' && <HomeSlides />}
