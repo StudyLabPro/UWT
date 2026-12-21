@@ -28,7 +28,7 @@ export function TopNavigation({ active, onChange }: { active: Tab; onChange?: (t
     href={href(item.id)}
     onClick={e=>handleTabClick(e,item.id)}
     aria-current={active===item.id?'page':undefined}>
-      {item.id==='examples'?(lang==='ru'?'Симуляции':'Simulations'):t(item.label)}
+      {t(item.label)}
     </a>
   const returnPath=(portal?'':'https://science.xteam.pro')+(lang==='ru'?'/uwt/':'/en/uwt/')
   return <header className={'atlasBar'+(portal?' portalBar':'')}>
@@ -42,7 +42,7 @@ export function TopNavigation({ active, onChange }: { active: Tab; onChange?: (t
     <nav className="orbitLinks" aria-label={lang==='ru'?'Разделы':'Sections'}>{primary.map(renderLink)}</nav>
     <div className="atlasTools">
       {!portal&&<a className="mobileDonate" href={href('donate')} onClick={e=>handleTabClick(e,'donate')}>{lang==='ru'?'Поддержать':'Support'}</a>}
-      <a className="backScience" href={returnPath}>Magic Science <ArrowUpRight/></a>
+      <a className="backScience" href={returnPath}>{lang==='ru'?'Новая Реальность':'New Reality'} <ArrowUpRight/></a>
       <button aria-label={lang==='ru'?'Switch to English':'Переключить на русский'} onClick={toggleLang}><Globe2/>{lang==='ru'?'EN':'RU'}</button>
       <button className="moreAtlas" aria-label={lang==='ru'?'Меню':'Menu'} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X/>:<Menu/>}</button>
     </div>
@@ -50,7 +50,7 @@ export function TopNavigation({ active, onChange }: { active: Tab; onChange?: (t
       {primary.map(renderLink)}
       {!portal&&others.map(renderLink)}
       {portal&&<a href={href('home')+'#theory'} onClick={()=>setOpen(false)}>{lang==='ru'?'Теория':'Theory'}</a>}
-      <a href={returnPath}>Magic Science <ArrowUpRight/></a>
+      <a href={returnPath}>{lang==='ru'?'Новая Реальность':'New Reality'} <ArrowUpRight/></a>
     </nav>}
   </header>
 }

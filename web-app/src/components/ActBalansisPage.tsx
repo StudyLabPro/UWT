@@ -105,13 +105,13 @@ export function ActBalansisPage() {
   return (
     <section className="page actPage">
       <div className="sectionHeader narrow">
-        <p className="kicker">{t(loc('Вкладка 3 · АКТ и Balansis', 'Tab 3 · ACT and Balansis'))}</p>
+        <p className="kicker">{t(loc('АКТ и Balansis', 'ACT and Balansis'))}</p>
         <h1>{t(loc('Абсолютно Компенсационная Теория', 'Absolute Compensation Theory'))}</h1>
         <p>
           {t(
             loc(
-              'АКТ делает численную потерю видимой: результат и компенсация существуют рядом, а не прячутся в округлении.',
-              'ACT makes numerical loss visible: the result and the compensation exist side by side, instead of hiding inside rounding.',
+              'При сложении чисел разного масштаба можно потерять маленькое слагаемое. Поправка помогает учесть его в результате.',
+              'When you add numbers of very different sizes, rounding may lose a small term. A correction helps retain its contribution.',
             ),
           )}
         </p>
@@ -137,20 +137,20 @@ export function ActBalansisPage() {
         <div className="sectionHeader compact">
           <p className="kicker">{t(loc('Живой пример · катастрофическое сокращение', 'Live example · catastrophic cancellation'))}</p>
           <h2 id="compensation-lab-title">
-            {t(loc('Подвиньте масштаб — и точность исчезнет', 'Move the scale — and precision disappears'))}
+            {t(loc('При каком масштабе пропадёт единица?', 'At what scale does the one disappear?'))}
           </h2>
           <p>
             {t(
               loc(
-                'N раз складывается тройка (масштаб, +1, −масштаб). В точной арифметике масштаб всегда полностью сокращается, и сумма должна остаться равна N. Ползунки управляют порядком величины масштаба и числом повторений N — так растёт накопленная ошибка.',
-                'A triple (scale, +1, −scale) is summed N times. In exact arithmetic the scale always cancels completely, so the sum should stay equal to N. The sliders control the order of magnitude of the scale and the repeat count N — this is how accumulated error grows.',
+                'Прибавь к числу единицу и вычти исходное число. После N повторов точная сумма равна N. Измени масштаб и сравни результаты двух способов сложения.',
+                'Add one to a number, then subtract the original number. After N repetitions the exact sum is N. Change the scale and compare both summation methods.',
               ),
             )}
           </p>
         </div>
 
         <pre className="codeBlock compLabFormula">
-          <code>{`for step in 1..N:\n    sum += 10^${scaleExp}\n    sum += 1\n    sum += -10^${scaleExp}\n# ожидаемо: sum == N`}</code>
+          <code>{`for step in 1..N:\n    sum += 10^${scaleExp}\n    sum += 1\n    sum += -10^${scaleExp}\n# sum == N`}</code>
         </pre>
 
         <div className="compLabControls">
@@ -175,7 +175,7 @@ export function ActBalansisPage() {
 
         <div className="compLabColumns">
           <article className="compColumn compColumnNaive">
-            <h3>{t(loc('float64 naive', 'float64 naive'))}</h3>
+            <h3>{t(loc('Обычное сложение', 'Plain float64 sum'))}</h3>
             <p className="compColumnHint">{t(loc('Обычное последовательное сложение: sum += x', 'Plain sequential addition: sum += x'))}</p>
             <div className="compStat">
               <span>{t(loc('Ожидаемое значение', 'Expected value'))}</span>

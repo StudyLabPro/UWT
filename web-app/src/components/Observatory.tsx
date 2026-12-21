@@ -91,13 +91,13 @@ export function Observatory() {
       {failed?<p>{ru?'Для объёмной галактики нужен WebGL 2. Остальные модели доступны в атласе.':'The galaxy needs WebGL 2. Explore the other models in the atlas.'}</p>:
         <>
           <span className="axisScale"><i/>X₀ ∙ {count.toLocaleString(ru?'ru':'en')} {ru?'точек':'points'}</span>
-          <span className="gesture"><Move/>{ru?'Вращайте диск':'Drag to orbit'}</span>
+          <span className="gesture"><Move/>{ru?'Поверни диск':'Drag to orbit'}</span>
         </>}
     </div>
     <div className="manifest">
       <span className="eyeline"><i/> Unified Whole Theory</span>
       <h1>{ru?<>Теория <br/>Единого <br/><em>Целого</em></>:<>Unified <br/>Whole <br/><em>Theory</em></>}</h1>
-      <p>{ru?'Что изменится во всей системе, если сдвинуть одну частицу? Исследуйте гипотезу о том, как из отношений возникают пространство и время.':'How does the whole system change when one particle moves? Explore the hypothesis that space and time arise from relations.'}</p>
+      <p>{ru?'Что изменится, если сдвинуть одну частицу? Исследуй гипотезу UWT о том, как из отношений между частями целого возникают пространство и время.':'What changes when one particle moves? Explore the UWT hypothesis that space and time arise from relations between parts of a whole.'}</p>
       <div className="entryLinks">
         <a href={lab+'?model=matter'+(ru?'':'&lang=en')}>{ru?'Исследовать вещество':'Explore matter'}<ArrowUpRight/></a>
         <a href="#theory">{ru?'К теории':'The theory'}<ArrowDown/></a>

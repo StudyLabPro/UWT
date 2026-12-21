@@ -37,7 +37,7 @@ if train_loop is not None:
     except TypeError:
         train_loop(brain, text, stoi, ${steps})
 
-print("MagicBrain TextBrain создан")
+print("MagicBrain TextBrain ready")
 print("genome:", genome)
 print("vocab_size:", vocab_size)
 print("class:", type(brain).__name__)
@@ -46,7 +46,7 @@ if sample_text is not None:
     try:
         print("sample:", sample_text(brain, seed="UWT", n_tokens=24, temperature=0.8))
     except Exception as error:
-        print("sample недоступен:", error)
+        print("sample unavailable:", error)
 `
 }
 
@@ -105,23 +105,23 @@ export function MagicBrainSimulation({ embedded = false, runner: Run }: { embedd
       <div className="sectionHeader compact visualizerHeader">
         <p className="kicker">MagicBrain · MetaBrain</p>
         <h2>{ru?'Память MagicBrain':'MagicBrain memory'}</h2>
-        <p>{ru?'Выберите узел, запустите модель и сравните активные и устойчивые связи при разной пластичности.':'Select a node, press Play and compare active and stable links as plasticity changes.'}</p>
+        <p>{ru?'Выбери узел и нажми «Пуск». Меняй пластичность и сравнивай число активных и устойчивых связей.':'Select a node, press Play and compare active and stable links as plasticity changes.'}</p>
       </div>
 
       <div className="visualizerGrid magicBrainGrid">
         <div className="magicBrainControls glass visualizerControls">
-          <label>Genome <span>{ru?'Base-4 строка MagicBrain, управляющая топологией и связностью.':'Base-4 string controlling topology.'}</span><input value={genome} onChange={(e) => setGenome(e.target.value)} /></label>
-          <label>{ru?'Нейроны':'Neurons'} <strong>{neurons}</strong><span>{ru?'Размер видимой SNN-сети.':'Size of the spiking network.'}</span><RangeControl min={16} max={128} value={neurons} onChange={setNeurons} /></label>
-          <label>{ru?'Активность':'Activity'} <strong>{activity}%</strong><span>{ru?'Доля активных спайковых узлов.':'Excitation in the spiking network.'}</span><RangeControl min={0} max={100} value={activity} onChange={setActivity} /></label>
-          <label>{ru?'Пластичность':'Plasticity'} <strong>{plasticity}%</strong><span>{ru?'Усиление устойчивых синаптических структур.':'Changes link strength.'}</span><RangeControl min={0} max={100} value={plasticity} onChange={setPlasticity} /></label>
-          <label>{ru?'Центр':'Centre'} <strong>N{activeCenter + 1}</strong><span>{ru?'Локальный центр описания UWT.':'Select a neuron to inspect its connections.'}</span><RangeControl min={0} max={Math.max(0, neurons - 1)} value={activeCenter} onChange={setViewCenter} /></label>
-          <label>{ru?'Шаги обучения':'Training steps'} <strong>{steps}</strong><span>{ru?'Параметр для запуска TextBrain-примера.':'Parameter for the TextBrain example.'}</span><RangeControl min={10} max={1000} value={steps} onChange={setSteps} /></label>
-          <div className="formulaBox">MagicBrain = genome → SNN → stable memory</div>
+          <label>{ru?'Код сети':'Genome'} <span>{ru?'Последовательность цифр от 0 до 3 задаёт структуру сети.':'A sequence of digits from 0 to 3 sets the network structure.'}</span><input value={genome} onChange={(e) => setGenome(e.target.value)} /></label>
+          <label>{ru?'Нейроны':'Neurons'} <strong>{neurons}</strong><span>{ru?'Число нейронов в импульсной сети.':'Size of the spiking network.'}</span><RangeControl min={16} max={128} value={neurons} onChange={setNeurons} /></label>
+          <label>{ru?'Активность':'Activity'} <strong>{activity}%</strong><span>{ru?'Уровень возбуждения нейронов.':'Excitation in the spiking network.'}</span><RangeControl min={0} max={100} value={activity} onChange={setActivity} /></label>
+          <label>{ru?'Пластичность':'Plasticity'} <strong>{plasticity}%</strong><span>{ru?'Меняет силу связей.':'Changes link strength.'}</span><RangeControl min={0} max={100} value={plasticity} onChange={setPlasticity} /></label>
+          <label>{ru?'Центр':'Centre'} <strong>N{activeCenter + 1}</strong><span>{ru?'Выбери нейрон, чтобы изучить его связи.':'Select a neuron to inspect its connections.'}</span><RangeControl min={0} max={Math.max(0, neurons - 1)} value={activeCenter} onChange={setViewCenter} /></label>
+          <label>{ru?'Шаги обучения':'Training steps'} <strong>{steps}</strong><span>{ru?'Меняет число шагов в примере кода Python.':'Sets the number of steps in the Python example.'}</span><RangeControl min={10} max={1000} value={steps} onChange={setSteps} /></label>
+          <div className="formulaBox">{ru?'Код сети → нейроны → устойчивые связи':'Network code → neurons → stable links'}</div>
         </div>
 
         <div className="magicBrainStage visualizerStage">
           <PhaseSweep labels={['Активность', 'Activity']} value={activity} change={setActivity} />
-          <svg viewBox="0 0 100 100" className="magicBrainSvg" role="img" aria-label="MagicBrain SNN визуализация">
+          <svg viewBox="0 0 100 100" className="magicBrainSvg" role="img" aria-label={ru?'Импульсная сеть MagicBrain':'MagicBrain spiking network'}>
             <defs>
               <radialGradient id="magicNeuronGlow"><stop offset="0" stopColor="#f4f1e8" /><stop offset="0.48" stopColor="#7ee0b8" /><stop offset="1" stopColor="#2f80ed" /></radialGradient>
             </defs>
@@ -135,14 +135,14 @@ export function MagicBrainSimulation({ embedded = false, runner: Run }: { embedd
           </svg>
 
           <div className="metricsGrid matterMetrics">
-            <div><small>Genome</small><strong>{safeGenome.length}</strong><span>{ru?'base-4 символов':'Base-4 digits'}</span></div>
+            <div><small>{ru?'Код сети':'Genome'}</small><strong>{safeGenome.length}</strong><span>{ru?'цифры от 0 до 3':'Base-4 digits'}</span></div>
             <div><small>{ru?'Нейроны':'Neurons'}</small><strong>{neurons}</strong><span>{ru?'части Aᵢ':'Parts Aᵢ'}</span></div>
             <div><small>{ru?'Синапсы':'Synapses'}</small><strong>{graph.links.length}</strong><span>{ru?'отношения R':'Relations R'}</span></div>
             <div><small>{ru?'Активные':'Active'}</small><strong>{activeLinks}</strong><span>{ru?'спайковые связи':'Active links'}</span></div>
             <div><small>{ru?'Память':'Memory'}</small><strong>{stableLinks}</strong><span>{ru?'устойчивые связи':'Stable links'}</span></div>
-            <div><small>Stab</small><strong>{memoryStability}%</strong><span>{ru?'устойчивость':'Stability'}</span></div>
-            <div><small>Sparsity</small><strong>{sparsity}%</strong><span>{ru?'активация':'Activation'}</span></div>
-            <div><small>Energy</small><strong>{relationEnergy.toFixed(1)}</strong><span>{ru?'∑ весов':'Weight sum'}</span></div>
+            <div><small>{ru?'Доля устойчивых связей':'Stable links (%)'}</small><strong>{memoryStability}%</strong><span>{ru?'устойчивость':'Stability'}</span></div>
+            <div><small>{ru?'Активные нейроны':'Active neurons'}</small><strong>{sparsity}%</strong><span>{ru?'активация':'Activation'}</span></div>
+            <div><small>{ru?'Сумма весов':'Weight sum'}</small><strong>{relationEnergy.toFixed(1)}</strong><span>{ru?'всех связей':'All links'}</span></div>
           </div>
         </div>
       </div>

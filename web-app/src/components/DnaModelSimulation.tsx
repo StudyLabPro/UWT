@@ -107,30 +107,30 @@ export function DnaModelSimulation({ embedded = false }: { embedded?: boolean })
   return (
     <section className={embedded ? 'dnaLab embeddedVisualizer visualizerShell' : 'dnaLab visualizerShell'}>
       <div className="sectionHeader compact visualizerHeader">
-        <p className="kicker">Модель ДНК</p>
+        <p className="kicker">{ru?'Модель ДНК':'DNA model'}</p>
         <h2>{ru?'Двойная спираль':'Double helix'}</h2>
-        <p>{ru?'Вращайте модель, чтобы увидеть пространственные связи между двумя цепочками.':'Rotate the model to see the spatial links between the two strands.'}</p>
+        <p>{ru?'Поверни модель и рассмотри связи между двумя цепочками.':'Rotate the model to see how the two strands connect.'}</p>
       </div>
 
       <div className="visualizerGrid dnaGrid">
         <div className="dnaControls glass visualizerControls">
-          <label>{ru?'Длина':'Length'} <strong>{length}</strong><span>{ru?'Количество пар оснований в видимом фрагменте.':'Visible length of the helix.'}</span><RangeControl min={8} max={64} value={length} onChange={setLength} /></label>
-          <label>{ru?'Скручивание':'Twist'} <strong>{twist}</strong><span>{ru?'Фаза двойной спирали; меняет геометрию, но не правило парности.':'Change the geometric twist.'}</span><RangeControl min={0} max={100} value={twist} onChange={setTwist} /></label>
-          <label>{ru?'Центр':'Centre'} <strong>{activeFocus + 1}</strong><span>{ru?'Позиция, вокруг которой распределяется локальный центр описания.':'Select a position along the chain.'}</span><RangeControl min={0} max={Math.max(0, length - 1)} value={activeFocus} onChange={setFocus} /></label>
-          <label>{ru?'Распределение центра':'Centre spread'} <strong>{centerSpread}</strong><span>{ru?'Чем выше значение, тем больше пар оснований участвуют в центре модели.':'Adjust the highlighted region.'}</span><RangeControl min={1} max={32} value={centerSpread} onChange={setCenterSpread} /></label>
+          <label>{ru?'Длина':'Length'} <strong>{length}</strong><span>{ru?'Число пар оснований на экране.':'Number of base pairs in view.'}</span><RangeControl min={8} max={64} value={length} onChange={setLength} /></label>
+          <label>{ru?'Скручивание':'Twist'} <strong>{twist}</strong><span>{ru?'Поворачивает спираль и меняет последовательность в модели.':'Rotates the helix and changes the model sequence.'}</span><RangeControl min={0} max={100} value={twist} onChange={setTwist} /></label>
+          <label>{ru?'Центр':'Centre'} <strong>{activeFocus + 1}</strong><span>{ru?'Выбери пару в центре поля зрения.':'Select a position along the chain.'}</span><RangeControl min={0} max={Math.max(0, length - 1)} value={activeFocus} onChange={setFocus} /></label>
+          <label>{ru?'Область обзора':'Centre spread'} <strong>{centerSpread}</strong><span>{ru?'Чем шире область, тем сильнее соседние пары влияют на положение центра.':'A wider region gives neighbouring pairs more influence on the centre.'}</span><RangeControl min={1} max={32} value={centerSpread} onChange={setCenterSpread} /></label>
           <label>{ru?'Вращение X':'Rotate X'} <strong>{rotation.x}°</strong><span>{ru?'Поворачивает спираль в 3D-пространстве вокруг оси X.':'Rotate around X.'}</span><RangeControl min={-180} max={180} value={rotation.x} onChange={(x) => setRotation((r) => ({ ...r, x }))} /></label>
           <label>{ru?'Вращение Y':'Rotate Y'} <strong>{rotation.y}°</strong><span>{ru?'Поворачивает модель вокруг оси Y и раскрывает глубину спирали.':'Rotate around Y.'}</span><RangeControl min={-180} max={180} value={rotation.y} onChange={(y) => setRotation((r) => ({ ...r, y }))} /></label>
           <label>{ru?'Вращение Z':'Rotate Z'} <strong>{rotation.z}°</strong><span>{ru?'Поворачивает экранную проекцию вокруг оси Z.':'Rotate around Z.'}</span><RangeControl min={-180} max={180} value={rotation.z} onChange={(z) => setRotation((r) => ({ ...r, z }))} /></label>
-          <label>{ru?'Повреждение':'State'} <span>{ru?'Норма сохраняет связи, мутация меняет основание, разрыв удаляет водородные связи.':'Select the diagram state.'}</span></label>
+          <label>{ru?'Повреждение':'State'} <span>{ru?'Сравни исходную спираль с двумя условными видами повреждения.':'Compare the original helix with two forms of simulated damage.'}</span></label>
           <div className="phaseButtons">
             {(['none', 'mutation', 'break'] as Damage[]).map((item) => <button key={item} type="button" className={damage === item ? 'active' : ''} onClick={() => setDamage(item)}>{ru?damageLabels[item]:item}</button>)}
           </div>
-          <div className="formulaBox">{ru?'A↔T, G↔C · 3D-центр = распределённая локальность':'A↔T, G↔C · 3D centre'}</div>
+          <div className="formulaBox">{ru?'Пары оснований · A↔T, G↔C':'Base pairs · A↔T, G↔C'}</div>
         </div>
 
         <div className="dnaStage visualizerStage">
           <PhaseSweep labels={['Камера Y', 'Camera Y']} value={rotation.y} change={y=>setRotation(r=>({...r,y}))} min={-180} max={180} step={2} />
-          <svg viewBox="0 0 100 100" className="dnaSvg" role="img" aria-label="3D-модель двойной спирали ДНК">
+          <svg viewBox="0 0 100 100" className="dnaSvg" role="img" aria-label={ru?'Двойная спираль ДНК':'DNA double helix'}>
             <defs>
               <linearGradient id="dnaBackbone" x1="0" x2="1"><stop offset="0" stopColor="#2f80ed" /><stop offset="1" stopColor="#7ee0b8" /></linearGradient>
             </defs>
@@ -151,9 +151,9 @@ export function DnaModelSimulation({ embedded = false }: { embedded?: boolean })
           </svg>
           <div className="metricsGrid matterMetrics">
             <div title={ru?'Количество пар оснований.':'Length · Base pairs'}><small>{ru?'Длина':'Length'}</small><strong>{length}</strong><span>{ru?'пары оснований':'Base pairs'}</span></div>
-            <div title={ru?'Сохранившиеся водородные связи.':'Bonds · H-bonds'}><small>{ru?'Связи':'Bonds'}</small><strong>{hydrogenBonds}</strong><span>H-bonds</span></div>
+            <div title={ru?'Число соединённых пар на схеме.':'Connected pairs in the diagram.'}><small>{ru?'Связи':'Bonds'}</small><strong>{hydrogenBonds}</strong><span>{ru?'пар на схеме':'Connected pairs'}</span></div>
             <div title={ru?'GC-пары дают повышенную устойчивость.':'GC pairs · Pairs'}><small>{ru?'GC-пары':'GC pairs'}</small><strong>{gcPairs}</strong><span>{ru?'сильные пары':'Pairs'}</span></div>
-            <div title={ru?'Индекс сохранности структуры.':'Stability · Integrity'}><small>{ru?'Устойчивость':'Stability'}</small><strong>{stability}%</strong><span>{ru?'целостность':'Integrity'}</span></div>
+            <div title={ru?'Условный индекс в баллах.':'Model score in points.'}><small>{ru?'Устойчивость':'Stability'}</small><strong>{stability}</strong><span>{ru?'баллы модели':'Model score'}</span></div>
             <div title={ru?'Мутации в выбранном фрагменте.':'Mutations · Code changes'}><small>{ru?'Мутации':'Mutations'}</small><strong>{mutationCount}</strong><span>{ru?'изменение кода':'Code changes'}</span></div>
             <div title={ru?'Оценка информационной ёмкости участка.':'Information · Code metric'}><small>{ru?'Информация':'Information'}</small><strong>{information.toFixed(1)}</strong><span>{ru?'кодовая мера':'Code metric'}</span></div>
             <div title={ru?'Текущий режим повреждения.':'State · Mode'}><small>{ru?'Состояние':'State'}</small><strong>{ru?damageLabels[damage]:damage}</strong><span>{ru?'режим':'Mode'}</span></div>

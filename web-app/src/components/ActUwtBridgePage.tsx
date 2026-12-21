@@ -154,13 +154,13 @@ export function ActUwtBridgePage() {
   return (
     <section className="page bridgePage">
       <div className="sectionHeader">
-        <p className="kicker">{t(loc('Вкладка 4 · связь АКТ + UWT', 'Tab 4 · the ACT + UWT bridge'))}</p>
-        <h1>{t(loc('UWT даёт смысл отношений, ACT даёт честность вычислений', 'UWT gives relations their meaning, ACT gives computation its honesty'))}</h1>
+        <p className="kicker">{t(loc('АКТ и UWT', 'ACT and UWT'))}</p>
+        <h1>{t(loc('Как Balansis помогает считать связи в UWT', 'How Balansis helps compute UWT relations'))}</h1>
         <p>
           {t(
             loc(
-              'Реляционная теория создаёт модель мира как сеть изменений. Компенсационная теория помогает считать эту модель без скрытой потери численного смысла. Ниже — не новый механизм, а карта уже введённых на сайте понятий: как один и тот же язык отношений звучит в UWT, в арифметике ACT/Balansis и в когнитивной платформе MagicBrain.',
-              'Relational theory builds a model of the world as a network of changes. Compensation theory lets us compute that model without silently losing numerical meaning. What follows is not a new mechanism — it is a map of concepts already introduced elsewhere on this site: how the same language of relations sounds in UWT, in ACT/Balansis arithmetic, and in the MagicBrain cognitive platform.',
+              'В UWT мы исследуем, как меняются связи между частями системы. Balansis помогает учитывать ошибки округления в расчётах. В модели MagicBrain можно проследить, какие связи остаются устойчивыми.',
+              'UWT explores changes in relations between parts of a system. Balansis helps account for rounding errors in these calculations. In the MagicBrain model you can follow the links that remain stable.',
             ),
           )}
         </p>
@@ -179,7 +179,7 @@ export function ActUwtBridgePage() {
       <section className="bridgeCorrespondence glass">
         <div className="sectionHeader compact">
           <p className="kicker">{t(loc('Таблица соответствий', 'Correspondence table'))}</p>
-          <h2>{t(loc('Один язык, три этажа реализации', 'One language, three floors of implementation'))}</h2>
+          <h2>{t(loc('Связи в трёх проектах', 'Connections across three projects'))}</h2>
           <p>
             {t(
               loc(

@@ -30,7 +30,7 @@ export function DonationPage() {
     setError('')
 
     if (!isValidAmount(amount)) {
-      setError('Введите сумму от 1 USD: целое число или два знака после точки.')
+      setError('Укажи сумму от 1 USD. После запятой можно ввести до двух цифр.')
       return
     }
 
@@ -69,8 +69,7 @@ export function DonationPage() {
           <p className="kicker">UWT · открытый исследовательский атлас</p>
           <h1>Поддержать Теорию Единого Целого</h1>
           <p>
-            Донат помогает развивать цифровой атлас UWT: визуализации, моделирование, монографию,
-            браузерные эксперименты и аккуратную исследовательскую инфраструктуру вокруг проекта.
+            Твоя поддержка помогает создавать модели для атласа, проводить вычислительные эксперименты и готовить монографию к публикации.
           </p>
 
           {donationStatus === 'success' && (
@@ -159,7 +158,7 @@ export function DonationPage() {
             <textarea
               maxLength={280}
               name="message"
-              placeholder="Например: на визуализатор реляционных моделей"
+              placeholder="Например, на новые симуляции"
               rows={4}
               value={message}
               onChange={(event) => setMessage(event.target.value)}
@@ -177,8 +176,8 @@ export function DonationPage() {
           </button>
         </form>
 
-        <aside className="donationAside glass" aria-label="Куда пойдёт донат">
-          <h2>Куда идёт вклад</h2>
+        <aside className="donationAside glass" aria-label="На что пойдёт поддержка">
+          <h2>Что ты поддерживаешь</h2>
           <div>
             <strong>01 · Визуализация</strong>
             <span>Интерактивные модели отношений, устойчивости, материи, мозга и волновой функции.</span>

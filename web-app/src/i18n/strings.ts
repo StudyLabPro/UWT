@@ -22,11 +22,11 @@ export const ui = {
   },
   loader: loc('Загрузка раздела…', 'Loading section…'),
   footer: {
-    kicker: loc('Open research · GitHub', 'Open research · GitHub'),
-    title: loc('UWT открыт для чтения, проверки и форков', 'UWT is open to read, verify, and fork'),
+    kicker: loc('Открытое исследование · GitHub', 'Open research · GitHub'),
+    title: loc('Исходный код и материалы UWT', 'UWT source code and research'),
     intro: loc(
-      'Вся публичная часть проекта собрана в GitHub: фронтенд, модельные эксперименты, теория и лицензирование. Ссылки открываются в новой вкладке, чтобы не сбивать текущую навигацию по атласу.',
-      'The entire public side of the project lives on GitHub: the frontend, modeling experiments, theory, and licensing. Links open in a new tab so they do not disrupt navigation through the atlas.',
+      'На GitHub можно изучить код атласа, повторить расчёты и прочитать монографию. Ссылки открываются в новой вкладке.',
+      'Explore the atlas code, repeat the calculations and read the monograph on GitHub. Links open in a new tab.',
     ),
     linksAriaLabel: loc('Ссылки UWT на GitHub', 'UWT links on GitHub'),
     contactsKicker: loc('Контакты и цитирование', 'Contact & citation'),
@@ -70,17 +70,17 @@ export const footerGithubLinks: { label: Localized; description: Localized; href
     href: 'https://github.com/AndrewHakmi/UWT',
   },
   {
-    label: loc('Web app', 'Web app'),
-    description: loc('React/Vite фронтенд этого цифрового атласа.', 'The React/Vite frontend behind this digital atlas.'),
+    label: loc('Атлас', 'Web app'),
+    description: loc('Код интерфейса на React и Vite.', 'The React/Vite frontend behind this digital atlas.'),
     href: 'https://github.com/AndrewHakmi/UWT/tree/main/web-app',
   },
   {
-    label: loc('Modeling', 'Modeling'),
+    label: loc('Модели', 'Models'),
     description: loc('Вычислительные модели, тесты и эксперименты.', 'Computational models, tests, and experiments.'),
     href: 'https://github.com/AndrewHakmi/UWT/tree/main/modeling',
   },
   {
-    label: loc('Theory', 'Theory'),
+    label: loc('Теория', 'Theory'),
     description: loc('Монография, LaTeX-источники и PDF-сборки.', 'The monograph, LaTeX sources, and PDF builds.'),
     href: 'https://github.com/AndrewHakmi/UWT/tree/main/theory',
   },
