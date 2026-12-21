@@ -65,7 +65,7 @@ export function HomeSlides() {
             <p className="kicker">{ru?'Путешествие по теории':'Explore the theory'}</p>
             <h2>{ru?'От частей к целому':'From parts to the whole'}</h2>
           </div>
-          <p className="carouselHint">{ru?'Листайте стрелками или свайпом':'Swipe or use the arrow keys'}</p>
+          <p className="carouselHint">{ru?'Листай стрелками или смахни вбок':'Swipe or use the arrow keys'}</p>
         </div>
 
         <div className="carouselStage">
@@ -109,7 +109,7 @@ export function HomeSlides() {
                 key={item.id}
                 className={i === index ? 'dot active' : 'dot'}
                 onClick={() => goTo(i)}
-                aria-label={`Слайд ${i + 1} из ${total}: ${t(item.eyebrow)}`}
+                aria-label={ru?`Слайд ${i + 1} из ${total}. ${t(item.eyebrow)}`:`Slide ${i + 1} of ${total}. ${t(item.eyebrow)}`}
                 title={t(item.title)}
               />
             ))}

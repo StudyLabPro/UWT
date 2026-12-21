@@ -70,17 +70,17 @@ export function ElectronInteractionSimulation({ embedded = false }: { embedded?:
   return (
     <section className={embedded ? 'electronLab embeddedVisualizer visualizerShell' : 'electronLab visualizerShell'}>
       <div className="sectionHeader compact visualizerHeader">
-        <p className="kicker">Визуализация электронов</p>
+        <p className="kicker">{ru?'Модель взаимодействий':'Interaction model'}</p>
         <h2>{ru?'Электронное облако':'Electron cloud'}</h2>
-        <p>{ru?'Измените силу поля и запустите движение. Сравните расстояния между электронами в трёх условных средах.':'Change the field strength and press Play. Compare electron distances in three model environments.'}</p>
+        <p>{ru?'Измени силу поля и нажми «Пуск». Сравни расстояния между электронами в трёх режимах.':'Adjust the field strength and press Play. Compare distances between electrons in all three modes.'}</p>
       </div>
 
       <div className="visualizerGrid electronGrid">
         <div className="electronControls glass visualizerControls">
-          <label>{ru?'Электроны':'Electrons'} <strong>{electronsCount}</strong><span>{ru?'Количество заряженных частей; больше электронов — больше парных кулоновских отношений.':'Number of charged particles.'}</span><RangeControl min={1} max={64} value={electronsCount} onChange={setElectronsCount} /></label>
+          <label>{ru?'Электроны':'Electrons'} <strong>{electronsCount}</strong><span>{ru?'Число заряженных частиц в модели.':'Number of charged particles.'}</span><RangeControl min={1} max={64} value={electronsCount} onChange={setElectronsCount} /></label>
           <label>{ru?'Сила поля':'Field strength'} <strong>{fieldStrength}</strong><span>{ru?'Внешнее поле смещает электронное облако и меняет распределение расстояний.':'Strength of the applied field.'}</span><RangeControl min={0} max={100} value={fieldStrength} onChange={setFieldStrength} /></label>
-          <label>{ru?'Время состояния':'Phase'} <strong>{time}</strong><span>{ru?'Поворачивает фазу движения электронов; меняются расстояния и энергия взаимодействий.':'Changes electron positions and distances.'}</span><RangeControl min={0} max={100} value={time} onChange={setTime} /></label>
-          <label>{ru?'Режим среды':'Environment'} <span>{ru?'Атом удерживает электроны, проводник ослабляет связь, плазма делает систему свободной и энергичной.':'Compare confinement in each setting.'}</span></label>
+          <label>{ru?'Фаза':'Phase'} <strong>{time}</strong><span>{ru?'Меняет положение электронов и расстояния между ними.':'Changes electron positions and distances.'}</span><RangeControl min={0} max={100} value={time} onChange={setTime} /></label>
+          <label>{ru?'Режим среды':'Environment'} <span>{ru?'Сравни, как сильно каждый режим ограничивает движение электронов.':'Compare confinement in each setting.'}</span></label>
           <div className="phaseButtons">
             {(['atom', 'conductor', 'plasma'] as Regime[]).map((item) => <button key={item} type="button" className={regime === item ? 'active' : ''} onClick={() => setRegime(item)}>{ru?regimeLabels[item]:item}</button>)}
           </div>
@@ -89,7 +89,7 @@ export function ElectronInteractionSimulation({ embedded = false }: { embedded?:
 
         <div className="electronStage visualizerStage">
           <PhaseSweep labels={['Фаза', 'Phase']} value={time} change={setTime} />
-          <svg viewBox="0 0 100 100" className="electronSvg" role="img" aria-label="Взаимодействия электронов">
+          <svg viewBox="0 0 100 100" className="electronSvg" role="img" aria-label={ru?'Взаимодействия электронов':'Electron interactions'}>
             <defs>
               <radialGradient id="electronGlow"><stop offset="0" stopColor="#f4f1e8" /><stop offset="0.42" stopColor="#2f80ed" /><stop offset="1" stopColor="#7ee0b8" /></radialGradient>
               <radialGradient id="nucleusGlow"><stop offset="0" stopColor="#ffb347" /><stop offset="1" stopColor="#ff6b6b" /></radialGradient>
@@ -104,11 +104,11 @@ export function ElectronInteractionSimulation({ embedded = false }: { embedded?:
             {electrons.map((electron) => <g key={electron.id}><circle cx={electron.x} cy={electron.y} r="2.35" className={electron.spin > 0 ? 'electron up' : 'electron down'} /><text x={electron.x + 2.1} y={electron.y - 1.8} className="electronSpin">{electron.spin > 0 ? '↑' : '↓'}</text></g>)}
           </svg>
           <div className="metricsGrid matterMetrics">
-            <div title={ru?'Количество электронов в системе.':'Electrons · Charged particles'}><small>{ru?'Электроны':'Electrons'}</small><strong>{electronsCount}</strong><span>{ru?'заряженные части':'Charged particles'}</span></div>
-            <div title={ru?'Количество видимых парных взаимодействий.':'Interactions · Visible pairs'}><small>{ru?'Взаимодействия':'Interactions'}</small><strong>{interactions.length}</strong><span>{ru?'парные отношения':'Visible pairs'}</span></div>
-            <div title={ru?'Среднее расстояние между взаимодействующими электронами.':'Mean r · Separation'}><small>{ru?'Среднее r':'Mean r'}</small><strong>{meanDistance.toFixed(1)}</strong><span>{ru?'дистанция связей':'Separation'}</span></div>
-            <div title={ru?'Суммарная кулоновская энергия отталкивания в модели.':'Repulsion score · ∑1/r²'}><small>{ru?'Энергия отталкивания':'Repulsion score'}</small><strong>{repulsionEnergy.toFixed(2)}</strong><span>∑1/r²</span></div>
-            <div title={ru?'Пары электронов с противоположным спином в близкой области.':'Spin pairs · ↑↓ pairs'}><small>{ru?'Спин-пары':'Spin pairs'}</small><strong>{paired}</strong><span>{ru?'↑↓ структуры':'↑↓ pairs'}</span></div>
+            <div title={ru?'Количество электронов в системе.':'Electrons · Charged particles'}><small>{ru?'Электроны':'Electrons'}</small><strong>{electronsCount}</strong><span>{ru?'заряженные частицы':'Charged particles'}</span></div>
+            <div title={ru?'Количество видимых парных взаимодействий.':'Interactions · Visible pairs'}><small>{ru?'Взаимодействия':'Interactions'}</small><strong>{interactions.length}</strong><span>{ru?'видимые пары':'Visible pairs'}</span></div>
+            <div title={ru?'Среднее расстояние между взаимодействующими электронами.':'Mean r · Separation'}><small>{ru?'Среднее r':'Mean r'}</small><strong>{meanDistance.toFixed(1)}</strong><span>{ru?'между частицами':'Separation'}</span></div>
+            <div title={ru?'Сумма сил отталкивания для видимых пар в условных единицах.':'Repulsion score · ∑1/r²'}><small>{ru?'Отталкивание':'Repulsion score'}</small><strong>{repulsionEnergy.toFixed(2)}</strong><span>∑1/r²</span></div>
+            <div title={ru?'Пары электронов с противоположным спином в близкой области.':'Spin pairs · ↑↓ pairs'}><small>{ru?'Пары спинов':'Spin pairs'}</small><strong>{paired}</strong><span>{ru?'↑↓ структуры':'↑↓ pairs'}</span></div>
             <div title={ru?'Насколько электронное облако сохраняет устойчивую форму.':'Orbital stability · Shell retention'}><small>{ru?'Орбитальная устойчивость':'Orbital stability'}</small><strong>{orbitalStability}%</strong><span>{ru?'сохранение оболочки':'Shell retention'}</span></div>
             <div title={ru?'Внешнее поле, которое сдвигает облако.':'Field · Cloud displacement'}><small>{ru?'Поле':'Field'}</small><strong>{fieldStrength}</strong><span>{ru?'смещение облака':'Cloud displacement'}</span></div>
             <div title={ru?'Текущий режим среды.':'Mode · Environment'}><small>{ru?'Режим':'Mode'}</small><strong>{ru?regimeLabels[regime]:regime}</strong><span>{ru?'тип поведения':'Environment'}</span></div>

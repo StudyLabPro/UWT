@@ -41,7 +41,7 @@ export function TopNavigation({ active, onChange }: { active: Tab; onChange?: (t
     </a>
     <nav className="orbitLinks" aria-label={lang==='ru'?'Разделы':'Sections'}>{primary.map(renderLink)}</nav>
     <div className="atlasTools">
-      <a className="backScience" href={returnPath}>Magic Science <ArrowUpRight/></a>
+      <a className="backScience" href={returnPath}>{lang==='ru'?'Новая Реальность':'New Reality'} <ArrowUpRight/></a>
       <button aria-label={lang==='ru'?'Switch to English':'Переключить на русский'} onClick={toggleLang}><Globe2/>{lang==='ru'?'EN':'RU'}</button>
       <button className="moreAtlas" aria-label={lang==='ru'?'Меню':'Menu'} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X/>:<Menu/>}</button>
     </div>
@@ -49,7 +49,7 @@ export function TopNavigation({ active, onChange }: { active: Tab; onChange?: (t
       {primary.map(renderLink)}
       {!portal&&others.map(renderLink)}
       {portal&&<a href={href('home')+'#theory'} onClick={()=>setOpen(false)}>{lang==='ru'?'Теория':'Theory'}</a>}
-      <a href={returnPath}>Magic Science <ArrowUpRight/></a>
+      <a href={returnPath}>{lang==='ru'?'Новая Реальность':'New Reality'} <ArrowUpRight/></a>
     </nav>}
   </header>
 }
