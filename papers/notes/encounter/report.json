@@ -1,0 +1,202 @@
+{
+  "encounters": {
+    "apparent_crossing": {
+      "apparent_only": true,
+      "screen": {
+        "all_times": false,
+        "centres_m": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "clearance_m": -0.75,
+        "contact": true,
+        "distance_m": 0.0,
+        "midpoint_m": [
+          0.0,
+          0.0
+        ],
+        "time_s": 4.0
+      },
+      "space": {
+        "all_times": false,
+        "centres_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.0
+          ]
+        ],
+        "clearance_m": 1.25,
+        "contact": false,
+        "distance_m": 2.0,
+        "midpoint_m": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "time_s": 4.0
+      }
+    },
+    "groups": {
+      "apparent": {
+        "all_times": 0,
+        "apparent_only": 256,
+        "contact": 0,
+        "pairs": 256
+      },
+      "arbitrary": {
+        "all_times": 0,
+        "apparent_only": 20,
+        "contact": 2,
+        "pairs": 256
+      },
+      "intersecting": {
+        "all_times": 0,
+        "apparent_only": 0,
+        "contact": 256,
+        "pairs": 256
+      },
+      "parallel": {
+        "all_times": 256,
+        "apparent_only": 0,
+        "contact": 128,
+        "pairs": 256
+      }
+    },
+    "lower_second_by_2m": {
+      "apparent_only": false,
+      "screen": {
+        "all_times": false,
+        "centres_m": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "clearance_m": -0.75,
+        "contact": true,
+        "distance_m": 0.0,
+        "midpoint_m": [
+          0.0,
+          0.0
+        ],
+        "time_s": 4.0
+      },
+      "space": {
+        "all_times": false,
+        "centres_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "clearance_m": -0.75,
+        "contact": true,
+        "distance_m": 0.0,
+        "midpoint_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "time_s": 4.0
+      }
+    },
+    "max_abs_difference": {
+      "frame": {
+        "centres_m": 3.61755070343861e-12,
+        "clearance_m": 0.0,
+        "distance_m": 0.0,
+        "midpoint_m": 7.030820370346191e-12,
+        "time_s": 1.1324274851176597e-13
+      },
+      "rational": {
+        "centres_m": 1.3322676295501878e-15,
+        "clearance_m": 1.7763568394002505e-15,
+        "distance_m": 1.7763568394002505e-15,
+        "midpoint_m": 8.881784197001252e-16,
+        "time_s": 0.0
+      }
+    }
+  },
+  "kind": "preliminary",
+  "queries": {
+    "improved_at_2cm": true,
+    "masks_per_bound": 812,
+    "means_by_bound_cm": {
+      "0": {
+        "directed_ambiguous": 0.0,
+        "directed_error_m": 1.5641565765654915e-15,
+        "none_ambiguous": 1.0,
+        "none_error_m": 0.007237297019657039,
+        "random_ambiguous": 0.08866995073891626,
+        "random_error_m": 0.00042546770818381916
+      },
+      "10": {
+        "directed_ambiguous": 0.7766009852216749,
+        "directed_error_m": 0.005113594481987368,
+        "none_ambiguous": 1.0,
+        "none_error_m": 0.007237297019657039,
+        "random_ambiguous": 0.8081280788177341,
+        "random_error_m": 0.0055683634516262995
+      },
+      "2": {
+        "directed_ambiguous": 0.34433497536945806,
+        "directed_error_m": 0.0017965967907837901,
+        "none_ambiguous": 1.0,
+        "none_error_m": 0.007237297019657039,
+        "random_ambiguous": 0.6258620689655173,
+        "random_error_m": 0.003734862124363279
+      }
+    },
+    "omitted_collinear": [
+      [
+        "WALL1a",
+        "WALL1b",
+        "WALL1c"
+      ],
+      [
+        "WALL1a",
+        "WALL1b",
+        "WALL1d"
+      ],
+      [
+        "WALL1a",
+        "WALL1c",
+        "WALL1d"
+      ],
+      [
+        "WALL1b",
+        "WALL1c",
+        "WALL1d"
+      ]
+    ]
+  },
+  "seed": 2026122203,
+  "sha256": {
+    "encounters.csv.gz": "36bfa4b6639d31ac23586b0c5370e3c1ab4bd8b858ccf26571571bc064601f87",
+    "queries.csv.gz": "a92240d911dddbc046dc22a4671aa877842f65512d698f546c2e25ceadef11bd"
+  },
+  "source": "10.5281/zenodo.5996710",
+  "survey_sha256": "819e7653814e83ddd065d2ea0c195645908ad459e3c3ed1174df979f68688696"
+}
