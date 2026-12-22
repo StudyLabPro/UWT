@@ -1,0 +1,5022 @@
+{
+  "ambiguity": {
+    "anchors": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        4.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        3.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        5.0
+      ]
+    ],
+    "extra_anchor": [
+      2.0,
+      1.0,
+      1.0
+    ],
+    "fit": {
+      "max_m": 7.0,
+      "min_m": 3.0,
+      "predicted_m": {
+        "mds_midpoint": 5.0091740336375965,
+        "mds_path": 7.663625587627244,
+        "projection": 5.0,
+        "triangle": 5.196152422706632
+      },
+      "rank": 2,
+      "visible_rms_m": 2.5639502485114184e-16
+    },
+    "maps": [
+      {
+        "extra_range_m": 1.4142135623730951,
+        "ranges_m": [
+          2.449489742783178,
+          3.7416573867739413,
+          3.0,
+          3.0
+        ],
+        "tag": [
+          1.0,
+          1.0,
+          2.0
+        ]
+      },
+      {
+        "extra_range_m": 3.1622776601683795,
+        "ranges_m": [
+          2.449489742783178,
+          3.7416573867739413,
+          3.0,
+          7.0
+        ],
+        "tag": [
+          1.0,
+          1.0,
+          -2.0
+        ]
+      }
+    ]
+  },
+  "input_manifest_sha256": "f47308539c6d0ae9434defdebdf99232131e735789e6ab0fa52d89fd21fecee5",
+  "measurement": {
+    "captures": [
+      {
+        "file": "data_ScenarioA2_25062021_v10.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.17950389833946367,
+              "mds_path": 0.35272089535365714,
+              "no_map": 1.3399999999999999,
+              "projection": 0.09930760058156984,
+              "triangle": 0.18000000000000016
+            },
+            "assignments": 24,
+            "infeasible_assignments": 19,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3104961016605365,
+              "mds_path": 3.8427208953536574,
+              "no_map": 4.83,
+              "projection": 3.3906923994184304,
+              "triangle": 3.31
+            },
+            "target_m": 3.49,
+            "tied": 5,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.18075391191191947,
+              "mds_path": 0.7147824854325582,
+              "no_map": 1.52,
+              "projection": 0.27889607814761774,
+              "triangle": 0.18000000000000016
+            },
+            "assignments": 24,
+            "infeasible_assignments": 19,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 3.4907539119119195,
+              "mds_path": 4.024782485432558,
+              "no_map": 4.83,
+              "projection": 3.588896078147618,
+              "triangle": 3.49
+            },
+            "target_m": 3.31,
+            "tied": 5,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.2539588799948804,
+              "mds_path": 2.410764967269502,
+              "no_map": 1.4900000000000002,
+              "projection": 0.376432210943598,
+              "triangle": 0.2539273948136582
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 5.233958879994881,
+              "mds_path": 7.390764967269503,
+              "no_map": 3.49,
+              "projection": 5.3564322109435984,
+              "triangle": 5.233927394813659
+            },
+            "target_m": 4.98,
+            "tied": 2,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.32896223148731885,
+              "mds_path": 2.5607797202106557,
+              "no_map": 1.3399999999999999,
+              "projection": 0.5264322109435975,
+              "triangle": 0.3289273948136575
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 5.158962231487319,
+              "mds_path": 7.390779720210656,
+              "no_map": 3.49,
+              "projection": 5.356432210943598,
+              "triangle": 5.158927394813658
+            },
+            "target_m": 4.83,
+            "tied": 2,
+            "visible_rms_m": 3.6259732146947156e-16
+          }
+        ],
+        "samples": 3980,
+        "scenario": "A2"
+      },
+      {
+        "file": "data_ScenarioA2_25062021_v11.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.17953391174766464,
+              "mds_path": 0.35165930365714004,
+              "no_map": 1.3399999999999999,
+              "projection": 0.1167200335345493,
+              "triangle": 0.18000000000000016
+            },
+            "assignments": 24,
+            "infeasible_assignments": 19,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3104660882523356,
+              "mds_path": 3.8416593036571403,
+              "no_map": 4.83,
+              "projection": 3.373279966465451,
+              "triangle": 3.31
+            },
+            "target_m": 3.49,
+            "tied": 5,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.18068841788328927,
+              "mds_path": 0.7137329376872432,
+              "no_map": 1.52,
+              "projection": 0.2624498379160749,
+              "triangle": 0.18000000000000016
+            },
+            "assignments": 24,
+            "infeasible_assignments": 19,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 3.4906884178832893,
+              "mds_path": 4.023732937687243,
+              "no_map": 4.83,
+              "projection": 3.572449837916075,
+              "triangle": 3.49
+            },
+            "target_m": 3.31,
+            "tied": 5,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.16395887999488057,
+              "mds_path": 2.3207649672695023,
+              "no_map": 1.58,
+              "projection": 0.28643221094359816,
+              "triangle": 0.16392739481365837
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 5.233958879994881,
+              "mds_path": 7.390764967269503,
+              "no_map": 3.49,
+              "projection": 5.3564322109435984,
+              "triangle": 5.233927394813659
+            },
+            "target_m": 5.07,
+            "tied": 2,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.2839643114850121,
+              "mds_path": 2.560781143417321,
+              "no_map": 1.3399999999999999,
+              "projection": 0.5264322109435966,
+              "triangle": 0.2839273948136576
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 5.113964311485012,
+              "mds_path": 7.390781143417321,
+              "no_map": 3.49,
+              "projection": 5.356432210943597,
+              "triangle": 5.113927394813658
+            },
+            "target_m": 4.83,
+            "tied": 2,
+            "visible_rms_m": 2.5639502485114184e-16
+          }
+        ],
+        "samples": 6912,
+        "scenario": "A2"
+      },
+      {
+        "file": "data_ScenarioA2_25062021_v12.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.17953676295360443,
+              "mds_path": 0.3515427953874455,
+              "no_map": 1.3399999999999999,
+              "projection": 0.11867961142971284,
+              "triangle": 0.18000000000000016
+            },
+            "assignments": 24,
+            "infeasible_assignments": 19,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.310463237046396,
+              "mds_path": 3.8415427953874457,
+              "no_map": 4.83,
+              "projection": 3.3713203885702874,
+              "triangle": 3.31
+            },
+            "target_m": 3.49,
+            "tied": 5,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.18068220831011583,
+              "mds_path": 0.7136108544670381,
+              "no_map": 1.52,
+              "projection": 0.26059956795201966,
+              "triangle": 0.18000000000000016
+            },
+            "assignments": 24,
+            "infeasible_assignments": 19,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 3.490682208310116,
+              "mds_path": 4.023610854467038,
+              "no_map": 4.83,
+              "projection": 3.5705995679520197,
+              "triangle": 3.49
+            },
+            "target_m": 3.31,
+            "tied": 5,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.15395887999488078,
+              "mds_path": 2.3107649672695025,
+              "no_map": 1.5899999999999999,
+              "projection": 0.2764322109435984,
+              "triangle": 0.15392739481365858
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 5.233958879994881,
+              "mds_path": 7.390764967269503,
+              "no_map": 3.49,
+              "projection": 5.3564322109435984,
+              "triangle": 5.233927394813659
+            },
+            "target_m": 5.08,
+            "tied": 2,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.2789645471064812,
+              "mds_path": 2.5607809411857936,
+              "no_map": 1.3399999999999999,
+              "projection": 0.5264322109435966,
+              "triangle": 0.2789273948136586
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 5.108964547106481,
+              "mds_path": 7.390780941185794,
+              "no_map": 3.49,
+              "projection": 5.356432210943597,
+              "triangle": 5.108927394813659
+            },
+            "target_m": 4.83,
+            "tied": 2,
+            "visible_rms_m": 2.5639502485114184e-16
+          }
+        ],
+        "samples": 7188,
+        "scenario": "A2"
+      },
+      {
+        "file": "data_ScenarioA2_25062021_v2.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.16896159174311132,
+              "mds_path": 0.3646343509226213,
+              "no_map": 1.1800000000000002,
+              "projection": 0.07792105052980025,
+              "triangle": 0.16999999999999993
+            },
+            "assignments": 24,
+            "infeasible_assignments": 19,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3110384082568887,
+              "mds_path": 3.8446343509226213,
+              "no_map": 4.66,
+              "projection": 3.4020789494701997,
+              "triangle": 3.31
+            },
+            "target_m": 3.48,
+            "tied": 5,
+            "visible_rms_m": 5.127900497022837e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.17154072835799017,
+              "mds_path": 0.7059460993967517,
+              "no_map": 1.35,
+              "projection": 0.278696905389062,
+              "triangle": 0.16999999999999993
+            },
+            "assignments": 24,
+            "infeasible_assignments": 19,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 3.48154072835799,
+              "mds_path": 4.015946099396752,
+              "no_map": 4.66,
+              "projection": 3.588696905389062,
+              "triangle": 3.48
+            },
+            "target_m": 3.31,
+            "tied": 5,
+            "visible_rms_m": 5.733167046599011e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.52645693967475,
+              "mds_path": 2.72577548935569,
+              "no_map": 1.1800000000000002,
+              "projection": 0.7023571566863946,
+              "triangle": 0.5264273948136582
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 5.18645693967475,
+              "mds_path": 7.38577548935569,
+              "no_map": 3.48,
+              "projection": 5.362357156686395,
+              "triangle": 5.186427394813658
+            },
+            "target_m": 4.66,
+            "tied": 2,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.3964515391680541,
+              "mds_path": 2.465732786132701,
+              "no_map": 1.44,
+              "projection": 0.44235715668639575,
+              "triangle": 0.3964273948136583
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 5.316451539168054,
+              "mds_path": 7.385732786132701,
+              "no_map": 3.48,
+              "projection": 5.362357156686396,
+              "triangle": 5.316427394813658
+            },
+            "target_m": 4.92,
+            "tied": 2,
+            "visible_rms_m": 2.5639502485114184e-16
+          }
+        ],
+        "samples": 5948,
+        "scenario": "A2"
+      },
+      {
+        "file": "data_ScenarioA2_25062021_v3.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.1789739784236164,
+              "mds_path": 0.35453790905801785,
+              "no_map": 1.17,
+              "projection": 0.08980658694378318,
+              "triangle": 0.18000000000000016
+            },
+            "assignments": 24,
+            "infeasible_assignments": 19,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.311026021576384,
+              "mds_path": 3.844537909058018,
+              "no_map": 4.66,
+              "projection": 3.400193413056217,
+              "triangle": 3.31
+            },
+            "target_m": 3.49,
+            "tied": 5,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.18155317224130973,
+              "mds_path": 0.7159588547370617,
+              "no_map": 1.35,
+              "projection": 0.2878737274201746,
+              "triangle": 0.18000000000000016
+            },
+            "assignments": 24,
+            "infeasible_assignments": 19,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 3.49155317224131,
+              "mds_path": 4.025958854737062,
+              "no_map": 4.66,
+              "projection": 3.5978737274201746,
+              "triangle": 3.49
+            },
+            "target_m": 3.31,
+            "tied": 5,
+            "visible_rms_m": 7.251946429389431e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.5239611015521852,
+              "mds_path": 2.730776463624605,
+              "no_map": 1.17,
+              "projection": 0.6964322109435974,
+              "triangle": 0.5239273948136578
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 5.183961101552185,
+              "mds_path": 7.390776463624605,
+              "no_map": 3.49,
+              "projection": 5.356432210943598,
+              "triangle": 5.183927394813658
+            },
+            "target_m": 4.66,
+            "tied": 2,
+            "visible_rms_m": 3.6259732146947156e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.3889551862668359,
+              "mds_path": 2.460732061884219,
+              "no_map": 1.4399999999999995,
+              "projection": 0.42643221094359873,
+              "triangle": 0.388927394813658
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 5.318955186266836,
+              "mds_path": 7.3907320618842185,
+              "no_map": 3.49,
+              "projection": 5.3564322109435984,
+              "triangle": 5.318927394813658
+            },
+            "target_m": 4.93,
+            "tied": 2,
+            "visible_rms_m": 2.5639502485114184e-16
+          }
+        ],
+        "samples": 6600,
+        "scenario": "A2"
+      },
+      {
+        "file": "data_ScenarioA2_25062021_v4.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.17900869538312447,
+              "mds_path": 0.3542329349576927,
+              "no_map": 1.17,
+              "projection": 0.09549249603617094,
+              "triangle": 0.18000000000000016
+            },
+            "assignments": 24,
+            "infeasible_assignments": 19,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3109913046168757,
+              "mds_path": 3.844232934957693,
+              "no_map": 4.66,
+              "projection": 3.3945075039638293,
+              "triangle": 3.31
+            },
+            "target_m": 3.49,
+            "tied": 5,
+            "visible_rms_m": 2.5639502485114184e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.1814781032675703,
+              "mds_path": 0.7158237088544248,
+              "no_map": 1.35,
+              "projection": 0.2825007037906335,
+              "triangle": 0.18000000000000016
+            },
+            "assignments": 24,
+            "infeasible_assignments": 19,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 3.4914781032675704,
+              "mds_path": 4.025823708854425,
+              "no_map": 4.66,
+              "projection": 3.5925007037906336,
+              "triangle": 3.49
+            },
+            "target_m": 3.31,
+            "tied": 5,
+            "visible_rms_m": 7.251946429389431e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.5089617776599935,
+              "mds_path": 2.730778624430542,
+              "no_map": 1.17,
+              "projection": 0.6964322109435974,
+              "triangle": 0.5089273948136581
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 5.168961777659994,
+              "mds_path": 7.390778624430542,
+              "no_map": 3.49,
+              "projection": 5.356432210943598,
+              "triangle": 5.168927394813658
+            },
+            "target_m": 4.66,
+            "tied": 2,
+            "visible_rms_m": 5.127900497022837e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.35895518626683565,
+              "mds_path": 2.4307320618842185,
+              "no_map": 1.4699999999999998,
+              "projection": 0.3964322109435985,
+              "triangle": 0.35892739481365776
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 5.318955186266836,
+              "mds_path": 7.3907320618842185,
+              "no_map": 3.49,
+              "projection": 5.3564322109435984,
+              "triangle": 5.318927394813658
+            },
+            "target_m": 4.96,
+            "tied": 2,
+            "visible_rms_m": 2.5639502485114184e-16
+          }
+        ],
+        "samples": 7076,
+        "scenario": "A2"
+      },
+      {
+        "file": "data_ScenarioA2_25062021_v6.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.17901950824758694,
+              "mds_path": 0.35412662320193666,
+              "no_map": 1.17,
+              "projection": 0.09739759296475237,
+              "triangle": 0.18000000000000016
+            },
+            "assignments": 24,
+            "infeasible_assignments": 19,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3109804917524133,
+              "mds_path": 3.844126623201937,
+              "no_map": 4.66,
+              "projection": 3.392602407035248,
+              "triangle": 3.31
+            },
+            "target_m": 3.49,
+            "tied": 5,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.18145497948518585,
+              "mds_path": 0.7157685017303321,
+              "no_map": 1.35,
+              "projection": 0.2807006564862533,
+              "triangle": 0.18000000000000016
+            },
+            "assignments": 24,
+            "infeasible_assignments": 19,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 3.491454979485186,
+              "mds_path": 4.025768501730332,
+              "no_map": 4.66,
+              "projection": 3.5907006564862534,
+              "triangle": 3.49
+            },
+            "target_m": 3.31,
+            "tied": 5,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.5039620042456772,
+              "mds_path": 2.7307792071173527,
+              "no_map": 1.17,
+              "projection": 0.6964322109435983,
+              "triangle": 0.5039273948136582
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 5.163962004245677,
+              "mds_path": 7.390779207117353,
+              "no_map": 3.49,
+              "projection": 5.3564322109435984,
+              "triangle": 5.163927394813658
+            },
+            "target_m": 4.66,
+            "tied": 2,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.34895518626683586,
+              "mds_path": 2.4207320618842187,
+              "no_map": 1.4799999999999995,
+              "projection": 0.3864322109435987,
+              "triangle": 0.348927394813658
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 5.318955186266836,
+              "mds_path": 7.3907320618842185,
+              "no_map": 3.49,
+              "projection": 5.3564322109435984,
+              "triangle": 5.318927394813658
+            },
+            "target_m": 4.97,
+            "tied": 2,
+            "visible_rms_m": 2.5639502485114184e-16
+          }
+        ],
+        "samples": 4656,
+        "scenario": "A2"
+      },
+      {
+        "file": "data_ScenarioA4_02112021_v1.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.198315901485687,
+              "mds_path": 0.3278949767330399,
+              "no_map": 0.8200000000000003,
+              "projection": 0.06737670764921955,
+              "triangle": 0.20000000000000018
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.341684098514313,
+              "mds_path": 3.86789497673304,
+              "no_map": 4.36,
+              "projection": 3.4726232923507805,
+              "triangle": 3.34
+            },
+            "target_m": 3.54,
+            "tied": 1,
+            "visible_rms_m": 0.010541803555850401
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.20180207974595765,
+              "mds_path": 0.7383445343792685,
+              "no_map": 1.0200000000000005,
+              "projection": 0.045837345989141465,
+              "triangle": 0.20000000000000018
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 3.5418020797459575,
+              "mds_path": 4.078344534379268,
+              "no_map": 4.36,
+              "projection": 3.3858373459891413,
+              "triangle": 3.54
+            },
+            "target_m": 3.34,
+            "tied": 1,
+            "visible_rms_m": 0.028805648635632574
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 1.013107189417366,
+              "mds_path": 0.47875672777397904,
+              "no_map": 0.8200000000000003,
+              "projection": 1.3116165242026834,
+              "triangle": 1.0200000000000005
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 3.3468928105826343,
+              "mds_path": 3.8812432722260213,
+              "no_map": 3.54,
+              "projection": 3.048383475797317,
+              "triangle": 3.34
+            },
+            "target_m": 4.36,
+            "tied": 1,
+            "visible_rms_m": 0.006090902096792922
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.9740191121916797,
+              "mds_path": 0.6280129141159669,
+              "no_map": 1.0700000000000003,
+              "projection": 0.07676817148037252,
+              "triangle": 1.0700000000000003
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 3.6359808878083206,
+              "mds_path": 5.238012914115967,
+              "no_map": 3.54,
+              "projection": 4.533231828519628,
+              "triangle": 3.54
+            },
+            "target_m": 4.61,
+            "tied": 1,
+            "visible_rms_m": 0.0030731847361091242
+          }
+        ],
+        "samples": 4020,
+        "scenario": "A4"
+      },
+      {
+        "file": "data_ScenarioA4_02112021_v2.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.19835920928370765,
+              "mds_path": 0.32796564820961827,
+              "no_map": 0.8200000000000003,
+              "projection": 0.0692584051065066,
+              "triangle": 0.20000000000000018
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3416407907162924,
+              "mds_path": 3.8679656482096183,
+              "no_map": 4.36,
+              "projection": 3.4707415948934934,
+              "triangle": 3.34
+            },
+            "target_m": 3.54,
+            "tied": 1,
+            "visible_rms_m": 0.012657362170689575
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.2019304099954491,
+              "mds_path": 0.7385374392823714,
+              "no_map": 1.0200000000000005,
+              "projection": 0.04056772838109124,
+              "triangle": 0.20000000000000018
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 3.541930409995449,
+              "mds_path": 4.078537439282371,
+              "no_map": 4.36,
+              "projection": 3.380567728381091,
+              "triangle": 3.54
+            },
+            "target_m": 3.34,
+            "tied": 1,
+            "visible_rms_m": 0.024870964446953085
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 1.0128882819435274,
+              "mds_path": 0.47867263099538393,
+              "no_map": 0.8200000000000003,
+              "projection": 1.3174705509739058,
+              "triangle": 1.0200000000000005
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 3.347111718056473,
+              "mds_path": 3.8813273690046164,
+              "no_map": 3.54,
+              "projection": 3.0425294490260946,
+              "triangle": 3.34
+            },
+            "target_m": 4.36,
+            "tied": 1,
+            "visible_rms_m": 0.0019102684279256993
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.964019112191679,
+              "mds_path": 0.6380129141159676,
+              "no_map": 1.0599999999999996,
+              "projection": 0.06676817148037184,
+              "triangle": 1.0599999999999996
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 3.6359808878083206,
+              "mds_path": 5.238012914115967,
+              "no_map": 3.54,
+              "projection": 4.533231828519628,
+              "triangle": 3.54
+            },
+            "target_m": 4.6,
+            "tied": 1,
+            "visible_rms_m": 0.0030731847361091242
+          }
+        ],
+        "samples": 6956,
+        "scenario": "A4"
+      },
+      {
+        "file": "data_ScenarioA4_02112021_v3.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.2083159014856868,
+              "mds_path": 0.3178949767330401,
+              "no_map": 0.8100000000000005,
+              "projection": 0.07737670764921933,
+              "triangle": 0.20999999999999996
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.341684098514313,
+              "mds_path": 3.86789497673304,
+              "no_map": 4.36,
+              "projection": 3.4726232923507805,
+              "triangle": 3.34
+            },
+            "target_m": 3.55,
+            "tied": 1,
+            "visible_rms_m": 0.010541803555850401
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.211951910559653,
+              "mds_path": 0.7485704898937966,
+              "no_map": 1.0200000000000005,
+              "projection": 0.04952674828830306,
+              "triangle": 0.20999999999999996
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 3.551951910559653,
+              "mds_path": 4.0885704898937965,
+              "no_map": 4.36,
+              "projection": 3.389526748288303,
+              "triangle": 3.55
+            },
+            "target_m": 3.34,
+            "tied": 1,
+            "visible_rms_m": 0.024577945752234005
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.10029350152807126,
+              "mds_path": 2.9704495684262255,
+              "no_map": 0.8100000000000005,
+              "projection": 0.16348129647466614,
+              "triangle": 0.10019999999999829
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 4.460293501528072,
+              "mds_path": 7.330449568426226,
+              "no_map": 3.55,
+              "projection": 4.196518703525334,
+              "triangle": 4.460199999999999
+            },
+            "target_m": 4.36,
+            "tied": 1,
+            "visible_rms_m": 0.003175399327918333
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.9651344256856138,
+              "mds_path": 0.6380560748620745,
+              "no_map": 1.0600000000000005,
+              "projection": 0.0705413824661516,
+              "triangle": 1.0600000000000005
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 3.6448655743143865,
+              "mds_path": 5.248056074862075,
+              "no_map": 3.55,
+              "projection": 4.539458617533849,
+              "triangle": 3.55
+            },
+            "target_m": 4.61,
+            "tied": 1,
+            "visible_rms_m": 0.007004264109113548
+          }
+        ],
+        "samples": 7433,
+        "scenario": "A4"
+      },
+      {
+        "file": "data_ScenarioA4_02112021_v4.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.2084715853926462,
+              "mds_path": 0.31809358456598247,
+              "no_map": 0.7999999999999998,
+              "projection": 0.08354413229366031,
+              "triangle": 0.20999999999999996
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3415284146073536,
+              "mds_path": 3.8680935845659823,
+              "no_map": 4.35,
+              "projection": 3.4664558677063395,
+              "triangle": 3.34
+            },
+            "target_m": 3.55,
+            "tied": 1,
+            "visible_rms_m": 0.014159415009809861
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.21203576059191276,
+              "mds_path": 0.7486923800885661,
+              "no_map": 1.0099999999999998,
+              "projection": 0.046180863734825994,
+              "triangle": 0.20999999999999996
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 3.5520357605919126,
+              "mds_path": 4.088692380088566,
+              "no_map": 4.35,
+              "projection": 3.386180863734826,
+              "triangle": 3.55
+            },
+            "target_m": 3.34,
+            "tied": 1,
+            "visible_rms_m": 0.02318283535103335
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.11029350152807194,
+              "mds_path": 2.980449568426226,
+              "no_map": 0.7999999999999998,
+              "projection": 0.15348129647466546,
+              "triangle": 0.11019999999999897
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 4.460293501528072,
+              "mds_path": 7.330449568426226,
+              "no_map": 3.55,
+              "projection": 4.196518703525334,
+              "triangle": 4.460199999999999
+            },
+            "target_m": 4.35,
+            "tied": 1,
+            "visible_rms_m": 0.003175399327918333
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.9638173039136317,
+              "mds_path": 0.6380178165347266,
+              "no_map": 1.0600000000000005,
+              "projection": 0.06622653299223025,
+              "triangle": 1.0600000000000005
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 3.6461826960863686,
+              "mds_path": 5.248017816534727,
+              "no_map": 3.55,
+              "projection": 4.54377346700777,
+              "triangle": 3.55
+            },
+            "target_m": 4.61,
+            "tied": 1,
+            "visible_rms_m": 0.0063750382474102255
+          }
+        ],
+        "samples": 7936,
+        "scenario": "A4"
+      },
+      {
+        "file": "data_ScenarioB_02112021_v1.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.094746796545248,
+              "mds_path": 5.907219206106058,
+              "no_map": 0.7999999999999998,
+              "projection": 1.5686415612213906,
+              "triangle": 3.0888260364058073
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 6.674746796545248,
+              "mds_path": 9.487219206106058,
+              "no_map": 4.38,
+              "projection": 5.148641561221391,
+              "triangle": 6.668826036405807
+            },
+            "target_m": 3.58,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.2082381169368928,
+              "mds_path": 4.774897682533034,
+              "no_map": 1.04,
+              "projection": 1.9602246428864643,
+              "triangle": 3.2075713838274584
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.548238116936893,
+              "mds_path": 8.114897682533034,
+              "no_map": 4.38,
+              "projection": 5.300224642886464,
+              "triangle": 6.547571383827458
+            },
+            "target_m": 3.34,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.9903040515974615,
+              "mds_path": 5.229630820842568,
+              "no_map": 0.7999999999999998,
+              "projection": 1.883817467760232,
+              "triangle": 2.9900928933857776
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 7.370304051597461,
+              "mds_path": 9.609630820842568,
+              "no_map": 3.58,
+              "projection": 6.263817467760232,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.38,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.910499208966998,
+              "mds_path": 5.150555348174156,
+              "no_map": 0.8799999999999999,
+              "projection": 1.7513833858722947,
+              "triangle": 2.9100928933857775
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 7.370499208966998,
+              "mds_path": 9.610555348174156,
+              "no_map": 3.58,
+              "projection": 6.211383385872295,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.46,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          }
+        ],
+        "samples": 5372,
+        "scenario": "B"
+      },
+      {
+        "file": "data_ScenarioB_02112021_v2.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.0923595018494723,
+              "mds_path": 5.907276406888075,
+              "no_map": 0.7999999999999998,
+              "projection": 1.5666747231086715,
+              "triangle": 3.086326036405808
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 6.672359501849472,
+              "mds_path": 9.487276406888075,
+              "no_map": 4.38,
+              "projection": 5.146674723108672,
+              "triangle": 6.666326036405808
+            },
+            "target_m": 3.58,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.2057043990301537,
+              "mds_path": 4.764945944453466,
+              "no_map": 1.04,
+              "projection": 1.951962542211608,
+              "triangle": 3.205071383827458
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.5457043990301536,
+              "mds_path": 8.104945944453466,
+              "no_map": 4.38,
+              "projection": 5.291962542211608,
+              "triangle": 6.545071383827458
+            },
+            "target_m": 3.34,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.99032405122309,
+              "mds_path": 5.229745084992428,
+              "no_map": 0.7999999999999998,
+              "projection": 1.8772353874572207,
+              "triangle": 2.9900928933857776
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 7.37032405122309,
+              "mds_path": 9.609745084992428,
+              "no_map": 3.58,
+              "projection": 6.257235387457221,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.38,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.920499208966998,
+              "mds_path": 5.160555348174156,
+              "no_map": 0.8700000000000001,
+              "projection": 1.7613833858722945,
+              "triangle": 2.9200928933857773
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 7.370499208966998,
+              "mds_path": 9.610555348174156,
+              "no_map": 3.58,
+              "projection": 6.211383385872295,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.45,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          }
+        ],
+        "samples": 4566,
+        "scenario": "B"
+      },
+      {
+        "file": "data_ScenarioB_08062021_v1.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.074061501111437,
+              "mds_path": 5.887795580695492,
+              "no_map": 0.7800000000000002,
+              "projection": 1.5373099061244933,
+              "triangle": 3.0613260364058092
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 6.664061501111437,
+              "mds_path": 9.477795580695492,
+              "no_map": 4.37,
+              "projection": 5.127309906124493,
+              "triangle": 6.651326036405809
+            },
+            "target_m": 3.59,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.4192164066009934,
+              "mds_path": 5.555056274799345,
+              "no_map": 1.04,
+              "projection": 2.189691515783669,
+              "triangle": 3.418832138606618
+            },
+            "assignments": 24,
+            "infeasible_assignments": 12,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.749216406600993,
+              "mds_path": 8.885056274799345,
+              "no_map": 4.37,
+              "projection": 5.519691515783669,
+              "triangle": 6.748832138606618
+            },
+            "target_m": 3.33,
+            "tied": 12,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.990539188452984,
+              "mds_path": 5.230681810110924,
+              "no_map": 0.79,
+              "projection": 1.8240844486736298,
+              "triangle": 2.9900928933857776
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 7.370539188452984,
+              "mds_path": 9.610681810110924,
+              "no_map": 3.59,
+              "projection": 6.20408444867363,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.38,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.0005086871981668,
+              "mds_path": 5.240564592822968,
+              "no_map": 0.7800000000000002,
+              "projection": 1.8406051114983963,
+              "triangle": 3.0000928933857773
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 7.370508687198167,
+              "mds_path": 9.610564592822968,
+              "no_map": 3.59,
+              "projection": 6.2106051114983964,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.37,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          }
+        ],
+        "samples": 6464,
+        "scenario": "B"
+      },
+      {
+        "file": "data_ScenarioB_08062021_v2.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.074061501111437,
+              "mds_path": 5.887795580695492,
+              "no_map": 0.7800000000000002,
+              "projection": 1.5373099061244933,
+              "triangle": 3.0613260364058092
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 6.664061501111437,
+              "mds_path": 9.477795580695492,
+              "no_map": 4.37,
+              "projection": 5.127309906124493,
+              "triangle": 6.651326036405809
+            },
+            "target_m": 3.59,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.4192164066009934,
+              "mds_path": 5.555056274799345,
+              "no_map": 1.04,
+              "projection": 2.189691515783669,
+              "triangle": 3.418832138606618
+            },
+            "assignments": 24,
+            "infeasible_assignments": 12,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.749216406600993,
+              "mds_path": 8.885056274799345,
+              "no_map": 4.37,
+              "projection": 5.519691515783669,
+              "triangle": 6.748832138606618
+            },
+            "target_m": 3.33,
+            "tied": 12,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.990539188452984,
+              "mds_path": 5.230681810110924,
+              "no_map": 0.79,
+              "projection": 1.8240844486736298,
+              "triangle": 2.9900928933857776
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 7.370539188452984,
+              "mds_path": 9.610681810110924,
+              "no_map": 3.59,
+              "projection": 6.20408444867363,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.38,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.0005086871981668,
+              "mds_path": 5.240564592822968,
+              "no_map": 0.7800000000000002,
+              "projection": 1.8406051114983963,
+              "triangle": 3.0000928933857773
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 7.370508687198167,
+              "mds_path": 9.610564592822968,
+              "no_map": 3.59,
+              "projection": 6.2106051114983964,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.37,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          }
+        ],
+        "samples": 6624,
+        "scenario": "B"
+      },
+      {
+        "file": "data_ScenarioB_08062021_v3.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.1695025297161017,
+              "mds_path": 5.176474848483213,
+              "no_map": 0.7800000000000002,
+              "projection": 1.7901545819680482,
+              "triangle": 3.168832138606618
+            },
+            "assignments": 24,
+            "infeasible_assignments": 12,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 6.749502529716102,
+              "mds_path": 8.756474848483213,
+              "no_map": 4.36,
+              "projection": 5.370154581968048,
+              "triangle": 6.748832138606618
+            },
+            "target_m": 3.58,
+            "tied": 12,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.41920957514472,
+              "mds_path": 5.550137239438444,
+              "no_map": 1.0300000000000002,
+              "projection": 2.1809533165270096,
+              "triangle": 3.418832138606618
+            },
+            "assignments": 24,
+            "infeasible_assignments": 12,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.74920957514472,
+              "mds_path": 8.880137239438444,
+              "no_map": 4.36,
+              "projection": 5.51095331652701,
+              "triangle": 6.748832138606618
+            },
+            "target_m": 3.33,
+            "tied": 12,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.9905800984219963,
+              "mds_path": 5.225839711108001,
+              "no_map": 0.7999999999999998,
+              "projection": 1.8177822835604962,
+              "triangle": 2.9900928933857776
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 7.370580098421996,
+              "mds_path": 9.605839711108,
+              "no_map": 3.58,
+              "projection": 6.197782283560496,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.38,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.010516607846398,
+              "mds_path": 5.245604337282816,
+              "no_map": 0.7800000000000002,
+              "projection": 1.8508133288915483,
+              "triangle": 3.010092893385777
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 7.370516607846398,
+              "mds_path": 9.605604337282816,
+              "no_map": 3.58,
+              "projection": 6.210813328891549,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.36,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          }
+        ],
+        "samples": 9260,
+        "scenario": "B"
+      },
+      {
+        "file": "data_ScenarioB_22062021_v1.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.090087972032876,
+              "mds_path": 5.897440066557996,
+              "no_map": 0.7999999999999998,
+              "projection": 1.5593017521491834,
+              "triangle": 3.085071383827458
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 6.670087972032876,
+              "mds_path": 9.477440066557996,
+              "no_map": 4.38,
+              "projection": 5.1393017521491835,
+              "triangle": 6.665071383827458
+            },
+            "target_m": 3.58,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.21063872133894,
+              "mds_path": 4.755043877400606,
+              "no_map": 1.0499999999999998,
+              "projection": 1.9454554955446897,
+              "triangle": 3.210071383827458
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.54063872133894,
+              "mds_path": 8.085043877400606,
+              "no_map": 4.38,
+              "projection": 5.27545549554469,
+              "triangle": 6.540071383827458
+            },
+            "target_m": 3.33,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.9903817225313327,
+              "mds_path": 5.2250222289567665,
+              "no_map": 0.7999999999999998,
+              "projection": 1.863531743684752,
+              "triangle": 2.9900928933857776
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 7.370381722531333,
+              "mds_path": 9.605022228956766,
+              "no_map": 3.58,
+              "projection": 6.243531743684752,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.38,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.9405166078463987,
+              "mds_path": 5.175604337282817,
+              "no_map": 0.8499999999999996,
+              "projection": 1.7808133288915489,
+              "triangle": 2.9400928933857777
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 7.370516607846398,
+              "mds_path": 9.605604337282816,
+              "no_map": 3.58,
+              "projection": 6.210813328891549,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.43,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          }
+        ],
+        "samples": 6684,
+        "scenario": "B"
+      },
+      {
+        "file": "data_ScenarioB_22062021_v2.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.090087972032876,
+              "mds_path": 5.897440066557996,
+              "no_map": 0.7999999999999998,
+              "projection": 1.5593017521491834,
+              "triangle": 3.085071383827458
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 6.670087972032876,
+              "mds_path": 9.477440066557996,
+              "no_map": 4.38,
+              "projection": 5.1393017521491835,
+              "triangle": 6.665071383827458
+            },
+            "target_m": 3.58,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.21063872133894,
+              "mds_path": 4.755043877400606,
+              "no_map": 1.0499999999999998,
+              "projection": 1.9454554955446897,
+              "triangle": 3.210071383827458
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.54063872133894,
+              "mds_path": 8.085043877400606,
+              "no_map": 4.38,
+              "projection": 5.27545549554469,
+              "triangle": 6.540071383827458
+            },
+            "target_m": 3.33,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.9903817225313327,
+              "mds_path": 5.2250222289567665,
+              "no_map": 0.7999999999999998,
+              "projection": 1.863531743684752,
+              "triangle": 2.9900928933857776
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 7.370381722531333,
+              "mds_path": 9.605022228956766,
+              "no_map": 3.58,
+              "projection": 6.243531743684752,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.38,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.9405166078463987,
+              "mds_path": 5.175604337282817,
+              "no_map": 0.8499999999999996,
+              "projection": 1.7808133288915489,
+              "triangle": 2.9400928933857777
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 7.370516607846398,
+              "mds_path": 9.605604337282816,
+              "no_map": 3.58,
+              "projection": 6.210813328891549,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.43,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          }
+        ],
+        "samples": 6180,
+        "scenario": "B"
+      },
+      {
+        "file": "data_ScenarioB_22062021_v3.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.090087972032876,
+              "mds_path": 5.897440066557996,
+              "no_map": 0.7999999999999998,
+              "projection": 1.5593017521491834,
+              "triangle": 3.085071383827458
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 6.670087972032876,
+              "mds_path": 9.477440066557996,
+              "no_map": 4.38,
+              "projection": 5.1393017521491835,
+              "triangle": 6.665071383827458
+            },
+            "target_m": 3.58,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.21063872133894,
+              "mds_path": 4.755043877400606,
+              "no_map": 1.0499999999999998,
+              "projection": 1.9454554955446897,
+              "triangle": 3.210071383827458
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.54063872133894,
+              "mds_path": 8.085043877400606,
+              "no_map": 4.38,
+              "projection": 5.27545549554469,
+              "triangle": 6.540071383827458
+            },
+            "target_m": 3.33,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.9903817225313327,
+              "mds_path": 5.2250222289567665,
+              "no_map": 0.7999999999999998,
+              "projection": 1.863531743684752,
+              "triangle": 2.9900928933857776
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 7.370381722531333,
+              "mds_path": 9.605022228956766,
+              "no_map": 3.58,
+              "projection": 6.243531743684752,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.38,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.9405166078463987,
+              "mds_path": 5.175604337282817,
+              "no_map": 0.8499999999999996,
+              "projection": 1.7808133288915489,
+              "triangle": 2.9400928933857777
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 7.370516607846398,
+              "mds_path": 9.605604337282816,
+              "no_map": 3.58,
+              "projection": 6.210813328891549,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.43,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          }
+        ],
+        "samples": 6560,
+        "scenario": "B"
+      },
+      {
+        "file": "data_ScenarioB_25062021_v1.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.0855742680688465,
+              "mds_path": 5.887724879315352,
+              "no_map": 0.79,
+              "projection": 1.5478816755250442,
+              "triangle": 3.080071383827457
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 6.665574268068847,
+              "mds_path": 9.467724879315352,
+              "no_map": 4.37,
+              "projection": 5.127881675525044,
+              "triangle": 6.660071383827457
+            },
+            "target_m": 3.58,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.4292449184901206,
+              "mds_path": 5.56998014686253,
+              "no_map": 1.0500000000000003,
+              "projection": 2.1849643159435677,
+              "triangle": 3.428832138606618
+            },
+            "assignments": 24,
+            "infeasible_assignments": 12,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.74924491849012,
+              "mds_path": 8.88998014686253,
+              "no_map": 4.37,
+              "projection": 5.5049643159435675,
+              "triangle": 6.748832138606618
+            },
+            "target_m": 3.32,
+            "tied": 12,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.000475172293383,
+              "mds_path": 5.230419088421454,
+              "no_map": 0.79,
+              "projection": 1.8532963004655647,
+              "triangle": 3.0000928933857773
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 7.370475172293383,
+              "mds_path": 9.600419088421454,
+              "no_map": 3.58,
+              "projection": 6.223296300465565,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.37,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.9705662928822525,
+              "mds_path": 5.20077144509896,
+              "no_map": 0.8200000000000003,
+              "projection": 1.803709137392354,
+              "triangle": 2.970092893385777
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 7.370566292882253,
+              "mds_path": 9.60077144509896,
+              "no_map": 3.58,
+              "projection": 6.203709137392354,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.4,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          }
+        ],
+        "samples": 6356,
+        "scenario": "B"
+      },
+      {
+        "file": "data_ScenarioB_25062021_v3.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.0855742680688465,
+              "mds_path": 5.887724879315352,
+              "no_map": 0.79,
+              "projection": 1.5478816755250442,
+              "triangle": 3.080071383827457
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 6.665574268068847,
+              "mds_path": 9.467724879315352,
+              "no_map": 4.37,
+              "projection": 5.127881675525044,
+              "triangle": 6.660071383827457
+            },
+            "target_m": 3.58,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.4292449184901206,
+              "mds_path": 5.56998014686253,
+              "no_map": 1.0500000000000003,
+              "projection": 2.1849643159435677,
+              "triangle": 3.428832138606618
+            },
+            "assignments": 24,
+            "infeasible_assignments": 12,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.74924491849012,
+              "mds_path": 8.88998014686253,
+              "no_map": 4.37,
+              "projection": 5.5049643159435675,
+              "triangle": 6.748832138606618
+            },
+            "target_m": 3.32,
+            "tied": 12,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.000475172293383,
+              "mds_path": 5.230419088421454,
+              "no_map": 0.79,
+              "projection": 1.8532963004655647,
+              "triangle": 3.0000928933857773
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 7.370475172293383,
+              "mds_path": 9.600419088421454,
+              "no_map": 3.58,
+              "projection": 6.223296300465565,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.37,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.9705662928822525,
+              "mds_path": 5.20077144509896,
+              "no_map": 0.8200000000000003,
+              "projection": 1.803709137392354,
+              "triangle": 2.970092893385777
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 7.370566292882253,
+              "mds_path": 9.60077144509896,
+              "no_map": 3.58,
+              "projection": 6.203709137392354,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.4,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          }
+        ],
+        "samples": 6120,
+        "scenario": "B"
+      },
+      {
+        "file": "data_ScenarioB_25062021_v4.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.0855742680688465,
+              "mds_path": 5.887724879315352,
+              "no_map": 0.79,
+              "projection": 1.5478816755250442,
+              "triangle": 3.080071383827457
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 6.665574268068847,
+              "mds_path": 9.467724879315352,
+              "no_map": 4.37,
+              "projection": 5.127881675525044,
+              "triangle": 6.660071383827457
+            },
+            "target_m": 3.58,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.4292449184901206,
+              "mds_path": 5.56998014686253,
+              "no_map": 1.0500000000000003,
+              "projection": 2.1849643159435677,
+              "triangle": 3.428832138606618
+            },
+            "assignments": 24,
+            "infeasible_assignments": 12,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.74924491849012,
+              "mds_path": 8.88998014686253,
+              "no_map": 4.37,
+              "projection": 5.5049643159435675,
+              "triangle": 6.748832138606618
+            },
+            "target_m": 3.32,
+            "tied": 12,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.000475172293383,
+              "mds_path": 5.230419088421454,
+              "no_map": 0.79,
+              "projection": 1.8532963004655647,
+              "triangle": 3.0000928933857773
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 7.370475172293383,
+              "mds_path": 9.600419088421454,
+              "no_map": 3.58,
+              "projection": 6.223296300465565,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.37,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.9705662928822525,
+              "mds_path": 5.20077144509896,
+              "no_map": 0.8200000000000003,
+              "projection": 1.803709137392354,
+              "triangle": 2.970092893385777
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 7.370566292882253,
+              "mds_path": 9.60077144509896,
+              "no_map": 3.58,
+              "projection": 6.203709137392354,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.4,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          }
+        ],
+        "samples": 6068,
+        "scenario": "B"
+      },
+      {
+        "file": "data_ScenarioB_25062021_v5.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.085701609555162,
+              "mds_path": 5.887785139543142,
+              "no_map": 0.7800000000000002,
+              "projection": 1.5458457762107214,
+              "triangle": 3.0788260364058075
+            },
+            "assignments": 24,
+            "infeasible_assignments": 10,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 6.665701609555162,
+              "mds_path": 9.467785139543142,
+              "no_map": 4.36,
+              "projection": 5.1258457762107215,
+              "triangle": 6.658826036405808
+            },
+            "target_m": 3.58,
+            "tied": 14,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.429241374595962,
+              "mds_path": 5.570011781891981,
+              "no_map": 1.0400000000000005,
+              "projection": 2.185229173469365,
+              "triangle": 3.428832138606618
+            },
+            "assignments": 24,
+            "infeasible_assignments": 12,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.749241374595962,
+              "mds_path": 8.890011781891982,
+              "no_map": 4.36,
+              "projection": 5.505229173469365,
+              "triangle": 6.748832138606618
+            },
+            "target_m": 3.32,
+            "tied": 12,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.0104751722933827,
+              "mds_path": 5.240419088421453,
+              "no_map": 0.7800000000000002,
+              "projection": 1.8632963004655645,
+              "triangle": 3.010092893385777
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 7.370475172293383,
+              "mds_path": 9.600419088421454,
+              "no_map": 3.58,
+              "projection": 6.223296300465565,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.36,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.97059947720817,
+              "mds_path": 5.2008896141016105,
+              "no_map": 0.8200000000000003,
+              "projection": 1.797196234854976,
+              "triangle": 2.970092893385777
+            },
+            "assignments": 24,
+            "infeasible_assignments": 18,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 7.37059947720817,
+              "mds_path": 9.600889614101611,
+              "no_map": 3.58,
+              "projection": 6.197196234854976,
+              "triangle": 7.370092893385777
+            },
+            "target_m": 4.4,
+            "tied": 6,
+            "visible_rms_m": 0.0
+          }
+        ],
+        "samples": 6084,
+        "scenario": "B"
+      },
+      {
+        "file": "data_ScenarioC1_14062021_v10.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.1446571738846667,
+              "mds_path": 0.3821901089070998,
+              "no_map": 0.8599999999999999,
+              "projection": 0.27820462811565605,
+              "triangle": 0.1499999999999999
+            },
+            "assignments": 24,
+            "infeasible_assignments": 21,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3753428261153333,
+              "mds_path": 3.9021901089071,
+              "no_map": 4.38,
+              "projection": 3.241795371884344,
+              "triangle": 3.37
+            },
+            "target_m": 3.52,
+            "tied": 3,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.1786853972877687,
+              "mds_path": 5.3105656873179,
+              "no_map": 1.0099999999999998,
+              "projection": 4.47767273504879,
+              "triangle": 3.1639273948136584
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.548685397287769,
+              "mds_path": 8.6805656873179,
+              "no_map": 4.38,
+              "projection": 7.84767273504879,
+              "triangle": 6.5339273948136585
+            },
+            "target_m": 3.37,
+            "tied": 1,
+            "visible_rms_m": 7.691850745534255e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.946447095184971,
+              "mds_path": 3.055781932961427,
+              "no_map": 0.8599999999999999,
+              "projection": 1.029226744147545,
+              "triangle": 0.9464273948136581
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 5.326447095184971,
+              "mds_path": 7.435781932961427,
+              "no_map": 3.52,
+              "projection": 5.409226744147545,
+              "triangle": 5.326427394813658
+            },
+            "target_m": 4.38,
+            "tied": 2,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.8289556721659643,
+              "mds_path": 2.8207638103545944,
+              "no_map": 1.1700000000000004,
+              "projection": 1.5006485447129876,
+              "triangle": 0.8289273948136584
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 5.518955672165965,
+              "mds_path": 7.510763810354595,
+              "no_map": 3.52,
+              "projection": 6.190648544712988,
+              "triangle": 5.518927394813659
+            },
+            "target_m": 4.69,
+            "tied": 1,
+            "visible_rms_m": 5.733167046599011e-16
+          }
+        ],
+        "samples": 6224,
+        "scenario": "C1"
+      },
+      {
+        "file": "data_ScenarioC1_14062021_v3.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.1446728111362141,
+              "mds_path": 0.38187717490769924,
+              "no_map": 0.8700000000000001,
+              "projection": 0.28073948448360886,
+              "triangle": 0.1499999999999999
+            },
+            "assignments": 24,
+            "infeasible_assignments": 21,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3653271888637857,
+              "mds_path": 3.891877174907699,
+              "no_map": 4.38,
+              "projection": 3.229260515516391,
+              "triangle": 3.36
+            },
+            "target_m": 3.51,
+            "tied": 3,
+            "visible_rms_m": 5.733167046599011e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.1832590554321434,
+              "mds_path": 5.300558108074068,
+              "no_map": 1.02,
+              "projection": 4.3834564292634575,
+              "triangle": 3.1689273948136587
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.543259055432143,
+              "mds_path": 8.660558108074067,
+              "no_map": 4.38,
+              "projection": 7.743456429263457,
+              "triangle": 6.528927394813659
+            },
+            "target_m": 3.36,
+            "tied": 1,
+            "visible_rms_m": 5.733167046599011e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.951446510768533,
+              "mds_path": 3.045769742188127,
+              "no_map": 0.8700000000000001,
+              "projection": 1.0230628221260654,
+              "triangle": 0.9514273948136589
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 5.331446510768533,
+              "mds_path": 7.425769742188127,
+              "no_map": 3.51,
+              "projection": 5.403062822126065,
+              "triangle": 5.331427394813659
+            },
+            "target_m": 4.38,
+            "tied": 2,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.8439552291282393,
+              "mds_path": 2.8307578113715435,
+              "no_map": 1.1600000000000001,
+              "projection": 1.5131052185117362,
+              "triangle": 0.8439273948136581
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 5.513955229128239,
+              "mds_path": 7.500757811371543,
+              "no_map": 3.51,
+              "projection": 6.183105218511736,
+              "triangle": 5.513927394813658
+            },
+            "target_m": 4.67,
+            "tied": 1,
+            "visible_rms_m": 5.127900497022837e-16
+          }
+        ],
+        "samples": 6556,
+        "scenario": "C1"
+      },
+      {
+        "file": "data_ScenarioC1_14062021_v4.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.13468754538808314,
+              "mds_path": 0.39165235896271566,
+              "no_map": 0.8799999999999999,
+              "projection": 0.2724042502073094,
+              "triangle": 0.14000000000000012
+            },
+            "assignments": 24,
+            "infeasible_assignments": 21,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.365312454611917,
+              "mds_path": 3.8916523589627157,
+              "no_map": 4.38,
+              "projection": 3.2275957497926906,
+              "triangle": 3.36
+            },
+            "target_m": 3.5,
+            "tied": 3,
+            "visible_rms_m": 5.733167046599011e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.183145417112742,
+              "mds_path": 5.290552872025559,
+              "no_map": 1.02,
+              "projection": 4.330988002573877,
+              "triangle": 3.1689273948136587
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.543145417112742,
+              "mds_path": 8.650552872025559,
+              "no_map": 4.38,
+              "projection": 7.690988002573877,
+              "triangle": 6.528927394813659
+            },
+            "target_m": 3.36,
+            "tied": 1,
+            "visible_rms_m": 5.733167046599011e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.9539435205089637,
+              "mds_path": 3.0407671948531183,
+              "no_map": 0.8799999999999999,
+              "projection": 1.0272942536069491,
+              "triangle": 0.9539273948136584
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 5.333943520508964,
+              "mds_path": 7.420767194853118,
+              "no_map": 3.5,
+              "projection": 5.407294253606949,
+              "triangle": 5.333927394813658
+            },
+            "target_m": 4.38,
+            "tied": 2,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.8489501529766459,
+              "mds_path": 2.8307524593359616,
+              "no_map": 1.1600000000000001,
+              "projection": 1.4737051944037294,
+              "triangle": 0.848927394813658
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 5.508950152976646,
+              "mds_path": 7.490752459335962,
+              "no_map": 3.5,
+              "projection": 6.1337051944037295,
+              "triangle": 5.508927394813658
+            },
+            "target_m": 4.66,
+            "tied": 1,
+            "visible_rms_m": 2.5639502485114184e-16
+          }
+        ],
+        "samples": 6648,
+        "scenario": "C1"
+      },
+      {
+        "file": "data_ScenarioC1_14062021_v5.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.13468754538808314,
+              "mds_path": 0.39165235896271566,
+              "no_map": 0.8799999999999999,
+              "projection": 0.2724042502073094,
+              "triangle": 0.14000000000000012
+            },
+            "assignments": 24,
+            "infeasible_assignments": 21,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.365312454611917,
+              "mds_path": 3.8916523589627157,
+              "no_map": 4.38,
+              "projection": 3.2275957497926906,
+              "triangle": 3.36
+            },
+            "target_m": 3.5,
+            "tied": 3,
+            "visible_rms_m": 5.733167046599011e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.183145417112742,
+              "mds_path": 5.290552872025559,
+              "no_map": 1.02,
+              "projection": 4.330988002573877,
+              "triangle": 3.1689273948136587
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.543145417112742,
+              "mds_path": 8.650552872025559,
+              "no_map": 4.38,
+              "projection": 7.690988002573877,
+              "triangle": 6.528927394813659
+            },
+            "target_m": 3.36,
+            "tied": 1,
+            "visible_rms_m": 5.733167046599011e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.9539435205089637,
+              "mds_path": 3.0407671948531183,
+              "no_map": 0.8799999999999999,
+              "projection": 1.0272942536069491,
+              "triangle": 0.9539273948136584
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 5.333943520508964,
+              "mds_path": 7.420767194853118,
+              "no_map": 3.5,
+              "projection": 5.407294253606949,
+              "triangle": 5.333927394813658
+            },
+            "target_m": 4.38,
+            "tied": 2,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.8489501529766459,
+              "mds_path": 2.8307524593359616,
+              "no_map": 1.1600000000000001,
+              "projection": 1.4737051944037294,
+              "triangle": 0.848927394813658
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 5.508950152976646,
+              "mds_path": 7.490752459335962,
+              "no_map": 3.5,
+              "projection": 6.1337051944037295,
+              "triangle": 5.508927394813658
+            },
+            "target_m": 4.66,
+            "tied": 1,
+            "visible_rms_m": 2.5639502485114184e-16
+          }
+        ],
+        "samples": 6688,
+        "scenario": "C1"
+      },
+      {
+        "file": "data_ScenarioC1_14062021_v6.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.1446571738846667,
+              "mds_path": 0.3821901089070998,
+              "no_map": 0.8599999999999999,
+              "projection": 0.27820462811565605,
+              "triangle": 0.1499999999999999
+            },
+            "assignments": 24,
+            "infeasible_assignments": 21,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3753428261153333,
+              "mds_path": 3.9021901089071,
+              "no_map": 4.38,
+              "projection": 3.241795371884344,
+              "triangle": 3.37
+            },
+            "target_m": 3.52,
+            "tied": 3,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.1786853972877687,
+              "mds_path": 5.3105656873179,
+              "no_map": 1.0099999999999998,
+              "projection": 4.47767273504879,
+              "triangle": 3.1639273948136584
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.548685397287769,
+              "mds_path": 8.6805656873179,
+              "no_map": 4.38,
+              "projection": 7.84767273504879,
+              "triangle": 6.5339273948136585
+            },
+            "target_m": 3.37,
+            "tied": 1,
+            "visible_rms_m": 7.691850745534255e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.946447095184971,
+              "mds_path": 3.055781932961427,
+              "no_map": 0.8599999999999999,
+              "projection": 1.029226744147545,
+              "triangle": 0.9464273948136581
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 5.326447095184971,
+              "mds_path": 7.435781932961427,
+              "no_map": 3.52,
+              "projection": 5.409226744147545,
+              "triangle": 5.326427394813658
+            },
+            "target_m": 4.38,
+            "tied": 2,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.8289556721659643,
+              "mds_path": 2.8207638103545944,
+              "no_map": 1.1700000000000004,
+              "projection": 1.5006485447129876,
+              "triangle": 0.8289273948136584
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 5.518955672165965,
+              "mds_path": 7.510763810354595,
+              "no_map": 3.52,
+              "projection": 6.190648544712988,
+              "triangle": 5.518927394813659
+            },
+            "target_m": 4.69,
+            "tied": 1,
+            "visible_rms_m": 5.733167046599011e-16
+          }
+        ],
+        "samples": 5588,
+        "scenario": "C1"
+      },
+      {
+        "file": "data_ScenarioC1_14062021_v7.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.1446571738846667,
+              "mds_path": 0.3821901089070998,
+              "no_map": 0.8599999999999999,
+              "projection": 0.27820462811565605,
+              "triangle": 0.1499999999999999
+            },
+            "assignments": 24,
+            "infeasible_assignments": 21,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3753428261153333,
+              "mds_path": 3.9021901089071,
+              "no_map": 4.38,
+              "projection": 3.241795371884344,
+              "triangle": 3.37
+            },
+            "target_m": 3.52,
+            "tied": 3,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.1786853972877687,
+              "mds_path": 5.3105656873179,
+              "no_map": 1.0099999999999998,
+              "projection": 4.47767273504879,
+              "triangle": 3.1639273948136584
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.548685397287769,
+              "mds_path": 8.6805656873179,
+              "no_map": 4.38,
+              "projection": 7.84767273504879,
+              "triangle": 6.5339273948136585
+            },
+            "target_m": 3.37,
+            "tied": 1,
+            "visible_rms_m": 7.691850745534255e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.946447095184971,
+              "mds_path": 3.055781932961427,
+              "no_map": 0.8599999999999999,
+              "projection": 1.029226744147545,
+              "triangle": 0.9464273948136581
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 5.326447095184971,
+              "mds_path": 7.435781932961427,
+              "no_map": 3.52,
+              "projection": 5.409226744147545,
+              "triangle": 5.326427394813658
+            },
+            "target_m": 4.38,
+            "tied": 2,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.8289556721659643,
+              "mds_path": 2.8207638103545944,
+              "no_map": 1.1700000000000004,
+              "projection": 1.5006485447129876,
+              "triangle": 0.8289273948136584
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 5.518955672165965,
+              "mds_path": 7.510763810354595,
+              "no_map": 3.52,
+              "projection": 6.190648544712988,
+              "triangle": 5.518927394813659
+            },
+            "target_m": 4.69,
+            "tied": 1,
+            "visible_rms_m": 5.733167046599011e-16
+          }
+        ],
+        "samples": 5660,
+        "scenario": "C1"
+      },
+      {
+        "file": "data_ScenarioC1_14062021_v8.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.14464749281129397,
+              "mds_path": 0.38196956363008194,
+              "no_map": 0.8599999999999999,
+              "projection": 0.27987006496341227,
+              "triangle": 0.1499999999999999
+            },
+            "assignments": 24,
+            "infeasible_assignments": 21,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.375352507188706,
+              "mds_path": 3.901969563630082,
+              "no_map": 4.38,
+              "projection": 3.2401299350365877,
+              "triangle": 3.37
+            },
+            "target_m": 3.52,
+            "tied": 3,
+            "visible_rms_m": 5.127900497022837e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.173382704999965,
+              "mds_path": 5.300563632783297,
+              "no_map": 1.0099999999999998,
+              "projection": 4.425683064286232,
+              "triangle": 3.1589273948136576
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.543382704999965,
+              "mds_path": 8.670563632783297,
+              "no_map": 4.38,
+              "projection": 7.795683064286232,
+              "triangle": 6.528927394813658
+            },
+            "target_m": 3.37,
+            "tied": 1,
+            "visible_rms_m": 5.127900497022837e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.9514469145674687,
+              "mds_path": 3.055779239368662,
+              "no_map": 0.8599999999999999,
+              "projection": 1.029226744147545,
+              "triangle": 0.9514273948136589
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 5.3314469145674686,
+              "mds_path": 7.435779239368662,
+              "no_map": 3.52,
+              "projection": 5.409226744147545,
+              "triangle": 5.331427394813659
+            },
+            "target_m": 4.38,
+            "tied": 2,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.838955672165965,
+              "mds_path": 2.830763810354595,
+              "no_map": 1.1599999999999997,
+              "projection": 1.5106485447129883,
+              "triangle": 0.8389273948136591
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 5.518955672165965,
+              "mds_path": 7.510763810354595,
+              "no_map": 3.52,
+              "projection": 6.190648544712988,
+              "triangle": 5.518927394813659
+            },
+            "target_m": 4.68,
+            "tied": 1,
+            "visible_rms_m": 5.733167046599011e-16
+          }
+        ],
+        "samples": 5740,
+        "scenario": "C1"
+      },
+      {
+        "file": "data_ScenarioC1_14062021_v9.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.14461620076107584,
+              "mds_path": 0.3817741880115242,
+              "no_map": 0.8500000000000001,
+              "projection": 0.27987006496341227,
+              "triangle": 0.1499999999999999
+            },
+            "assignments": 24,
+            "infeasible_assignments": 21,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.375383799238924,
+              "mds_path": 3.901774188011524,
+              "no_map": 4.37,
+              "projection": 3.2401299350365877,
+              "triangle": 3.37
+            },
+            "target_m": 3.52,
+            "tied": 3,
+            "visible_rms_m": 5.127900497022837e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 3.17318645570466,
+              "mds_path": 5.300566140333356,
+              "no_map": 1.0,
+              "projection": 4.468663973137057,
+              "triangle": 3.1589273948136576
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 6.54318645570466,
+              "mds_path": 8.670566140333356,
+              "no_map": 4.37,
+              "projection": 7.8386639731370575,
+              "triangle": 6.528927394813658
+            },
+            "target_m": 3.37,
+            "tied": 1,
+            "visible_rms_m": 5.127900497022837e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.9614469145674684,
+              "mds_path": 3.065779239368662,
+              "no_map": 0.8500000000000001,
+              "projection": 1.0392267441475447,
+              "triangle": 0.9614273948136587
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 5.3314469145674686,
+              "mds_path": 7.435779239368662,
+              "no_map": 3.52,
+              "projection": 5.409226744147545,
+              "triangle": 5.331427394813659
+            },
+            "target_m": 4.37,
+            "tied": 2,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.8439553534438105,
+              "mds_path": 2.830760479535053,
+              "no_map": 1.1599999999999997,
+              "projection": 1.5106485447129874,
+              "triangle": 0.8439273948136581
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 5.52395535344381,
+              "mds_path": 7.510760479535053,
+              "no_map": 3.52,
+              "projection": 6.190648544712987,
+              "triangle": 5.523927394813658
+            },
+            "target_m": 4.68,
+            "tied": 1,
+            "visible_rms_m": 2.5639502485114184e-16
+          }
+        ],
+        "samples": 5776,
+        "scenario": "C1"
+      },
+      {
+        "file": "data_ScenarioC2_15062021_v10.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.17772676062094428,
+              "mds_path": 0.34709352177930075,
+              "no_map": 0.8500000000000005,
+              "projection": 0.02572227389171644,
+              "triangle": 0.17999999999999972
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3322732393790555,
+              "mds_path": 3.8570935217793005,
+              "no_map": 4.36,
+              "projection": 3.4842777261082833,
+              "triangle": 3.33
+            },
+            "target_m": 3.51,
+            "tied": 1,
+            "visible_rms_m": 0.010770412609161397
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.18164076911657911,
+              "mds_path": 0.7179832632123508,
+              "no_map": 1.0300000000000002,
+              "projection": 0.03132181392376632,
+              "triangle": 0.17999999999999972
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 3.511640769116579,
+              "mds_path": 4.047983263212351,
+              "no_map": 4.36,
+              "projection": 3.3613218139237664,
+              "triangle": 3.51
+            },
+            "target_m": 3.33,
+            "tied": 1,
+            "visible_rms_m": 0.007148589724232618
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.7905867787413516,
+              "mds_path": 0.849146861172132,
+              "no_map": 0.8500000000000005,
+              "projection": 0.001760587643919287,
+              "triangle": 0.8500000000000005
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 3.5694132212586487,
+              "mds_path": 5.209146861172132,
+              "no_map": 3.51,
+              "projection": 4.358239412356081,
+              "triangle": 3.51
+            },
+            "target_m": 4.36,
+            "tied": 1,
+            "visible_rms_m": 0.01719470263672313
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 1.073919387684561,
+              "mds_path": 0.5179231616327327,
+              "no_map": 1.1800000000000006,
+              "projection": 0.18022177622876878,
+              "triangle": 1.1700000000000013
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 3.6160806123154394,
+              "mds_path": 5.207923161632733,
+              "no_map": 3.51,
+              "projection": 4.509778223771232,
+              "triangle": 3.519999999999999
+            },
+            "target_m": 4.69,
+            "tied": 1,
+            "visible_rms_m": 0.004517465899303631
+          }
+        ],
+        "samples": 6024,
+        "scenario": "C2"
+      },
+      {
+        "file": "data_ScenarioC2_15062021_v2.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.198125985152505,
+              "mds_path": 0.32769055208545916,
+              "no_map": 0.8299999999999996,
+              "projection": 0.06059841188232307,
+              "triangle": 0.20000000000000018
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.321874014847495,
+              "mds_path": 3.847690552085459,
+              "no_map": 4.35,
+              "projection": 3.459401588117677,
+              "triangle": 3.32
+            },
+            "target_m": 3.52,
+            "tied": 1,
+            "visible_rms_m": 0.00560671517064111
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.20253935973892467,
+              "mds_path": 0.7392355817334191,
+              "no_map": 1.0299999999999998,
+              "projection": 0.011050574058530493,
+              "triangle": 0.20000000000000018
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 3.5225393597389245,
+              "mds_path": 4.059235581733419,
+              "no_map": 4.35,
+              "projection": 3.3310505740585303,
+              "triangle": 3.52
+            },
+            "target_m": 3.32,
+            "tied": 1,
+            "visible_rms_m": 0.02751759165140817
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.10032135162653244,
+              "mds_path": 2.960435106404651,
+              "no_map": 0.8299999999999996,
+              "projection": 0.2122055476269118,
+              "triangle": 0.10019999999999918
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 4.450321351626532,
+              "mds_path": 7.31043510640465,
+              "no_map": 3.52,
+              "projection": 4.137794452373088,
+              "triangle": 4.450199999999999
+            },
+            "target_m": 4.35,
+            "tied": 1,
+            "visible_rms_m": 0.010357977663844772
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.9846521986743895,
+              "mds_path": 0.6079775731789985,
+              "no_map": 1.0900000000000003,
+              "projection": 0.09448535404966929,
+              "triangle": 1.0800000000000005
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 3.625347801325611,
+              "mds_path": 5.217977573178999,
+              "no_map": 3.52,
+              "projection": 4.515514645950331,
+              "triangle": 3.53
+            },
+            "target_m": 4.61,
+            "tied": 1,
+            "visible_rms_m": 0.0029795706903550955
+          }
+        ],
+        "samples": 6560,
+        "scenario": "C2"
+      },
+      {
+        "file": "data_ScenarioC2_15062021_v4.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.1784011122771032,
+              "mds_path": 0.3479339247667137,
+              "no_map": 0.8200000000000003,
+              "projection": 0.04989803785623348,
+              "triangle": 0.17999999999999972
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3315988877228966,
+              "mds_path": 3.8579339247667135,
+              "no_map": 4.33,
+              "projection": 3.4601019621437663,
+              "triangle": 3.33
+            },
+            "target_m": 3.51,
+            "tied": 1,
+            "visible_rms_m": 0.006436938315317212
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.383854578225816,
+              "mds_path": 5.3212595742075095,
+              "no_map": 1.0,
+              "projection": 4.641861419580501,
+              "triangle": 2.3401999999999994
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 5.713854578225816,
+              "mds_path": 8.65125957420751,
+              "no_map": 4.33,
+              "projection": 7.971861419580501,
+              "triangle": 5.6701999999999995
+            },
+            "target_m": 3.33,
+            "tied": 1,
+            "visible_rms_m": 0.006193526333529437
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.7575100857322736,
+              "mds_path": 0.8790433736048913,
+              "no_map": 0.8200000000000003,
+              "projection": 0.04269580732634104,
+              "triangle": 0.8200000000000003
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 3.5724899142677264,
+              "mds_path": 5.209043373604891,
+              "no_map": 3.51,
+              "projection": 4.372695807326341,
+              "triangle": 3.51
+            },
+            "target_m": 4.33,
+            "tied": 1,
+            "visible_rms_m": 0.015157906217352357
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 1.028493439526029,
+              "mds_path": 0.5478038675777448,
+              "no_map": 1.1500000000000004,
+              "projection": 0.13723447651284104,
+              "triangle": 1.1250000000000009
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 3.631506560473971,
+              "mds_path": 5.207803867577745,
+              "no_map": 3.51,
+              "projection": 4.522765523487159,
+              "triangle": 3.5349999999999993
+            },
+            "target_m": 4.66,
+            "tied": 1,
+            "visible_rms_m": 0.006415703215212387
+          }
+        ],
+        "samples": 5700,
+        "scenario": "C2"
+      },
+      {
+        "file": "data_ScenarioC2_15062021_v5.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.1784011122771032,
+              "mds_path": 0.3479339247667137,
+              "no_map": 0.8200000000000003,
+              "projection": 0.04989803785623348,
+              "triangle": 0.17999999999999972
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3315988877228966,
+              "mds_path": 3.8579339247667135,
+              "no_map": 4.33,
+              "projection": 3.4601019621437663,
+              "triangle": 3.33
+            },
+            "target_m": 3.51,
+            "tied": 1,
+            "visible_rms_m": 0.006436938315317212
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.383854578225816,
+              "mds_path": 5.3212595742075095,
+              "no_map": 1.0,
+              "projection": 4.641861419580501,
+              "triangle": 2.3401999999999994
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 5.713854578225816,
+              "mds_path": 8.65125957420751,
+              "no_map": 4.33,
+              "projection": 7.971861419580501,
+              "triangle": 5.6701999999999995
+            },
+            "target_m": 3.33,
+            "tied": 1,
+            "visible_rms_m": 0.006193526333529437
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.7575100857322736,
+              "mds_path": 0.8790433736048913,
+              "no_map": 0.8200000000000003,
+              "projection": 0.04269580732634104,
+              "triangle": 0.8200000000000003
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 3.5724899142677264,
+              "mds_path": 5.209043373604891,
+              "no_map": 3.51,
+              "projection": 4.372695807326341,
+              "triangle": 3.51
+            },
+            "target_m": 4.33,
+            "tied": 1,
+            "visible_rms_m": 0.015157906217352357
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 1.028493439526029,
+              "mds_path": 0.5478038675777448,
+              "no_map": 1.1500000000000004,
+              "projection": 0.13723447651284104,
+              "triangle": 1.1250000000000009
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 3.631506560473971,
+              "mds_path": 5.207803867577745,
+              "no_map": 3.51,
+              "projection": 4.522765523487159,
+              "triangle": 3.5349999999999993
+            },
+            "target_m": 4.66,
+            "tied": 1,
+            "visible_rms_m": 0.006415703215212387
+          }
+        ],
+        "samples": 6080,
+        "scenario": "C2"
+      },
+      {
+        "file": "data_ScenarioC2_15062021_v6.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.18831079982487742,
+              "mds_path": 0.337786538869814,
+              "no_map": 0.81,
+              "projection": 0.05607086551865015,
+              "triangle": 0.18999999999999995
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3316892001751226,
+              "mds_path": 3.857786538869814,
+              "no_map": 4.33,
+              "projection": 3.46392913448135,
+              "triangle": 3.33
+            },
+            "target_m": 3.52,
+            "tied": 1,
+            "visible_rms_m": 0.0021452444719204213
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 1.5109161061533172,
+              "mds_path": 3.0447016788216033,
+              "no_map": 1.0,
+              "projection": 2.666255556850553,
+              "triangle": 1.3499999999999996
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 4.840916106153317,
+              "mds_path": 6.374701678821603,
+              "no_map": 4.33,
+              "projection": 5.996255556850553,
+              "triangle": 4.68
+            },
+            "target_m": 3.33,
+            "tied": 1,
+            "visible_rms_m": 0.0007622618361344862
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.7503233781109984,
+              "mds_path": 0.8891440365247965,
+              "no_map": 0.81,
+              "projection": 0.03948841746449716,
+              "triangle": 0.81
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 3.5796766218890017,
+              "mds_path": 5.2191440365247965,
+              "no_map": 3.52,
+              "projection": 4.369488417464497,
+              "triangle": 3.52
+            },
+            "target_m": 4.33,
+            "tied": 1,
+            "visible_rms_m": 0.020410338876702284
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 1.0434508015188877,
+              "mds_path": 0.5378520836603196,
+              "no_map": 1.1599999999999997,
+              "projection": 0.15104607834352368,
+              "triangle": 1.1400000000000001
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 3.636549198481112,
+              "mds_path": 5.217852083660319,
+              "no_map": 3.52,
+              "projection": 4.528953921656476,
+              "triangle": 3.5399999999999996
+            },
+            "target_m": 4.68,
+            "tied": 1,
+            "visible_rms_m": 0.002482432562852108
+          }
+        ],
+        "samples": 6212,
+        "scenario": "C2"
+      },
+      {
+        "file": "data_ScenarioC2_15062021_v7.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.19813085419074428,
+              "mds_path": 0.3275789427725555,
+              "no_map": 0.81,
+              "projection": 0.05959348332497827,
+              "triangle": 0.20000000000000018
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3218691458092557,
+              "mds_path": 3.8475789427725555,
+              "no_map": 4.33,
+              "projection": 3.4604065166750217,
+              "triangle": 3.32
+            },
+            "target_m": 3.52,
+            "tied": 1,
+            "visible_rms_m": 0.0021395717278851582
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 1.5209161061533174,
+              "mds_path": 3.0547016788216035,
+              "no_map": 1.0100000000000002,
+              "projection": 2.676255556850553,
+              "triangle": 1.3599999999999999
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 4.840916106153317,
+              "mds_path": 6.374701678821603,
+              "no_map": 4.33,
+              "projection": 5.996255556850553,
+              "triangle": 4.68
+            },
+            "target_m": 3.32,
+            "tied": 1,
+            "visible_rms_m": 0.0007622618361344862
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.0853920741380465,
+              "mds_path": 2.9804175488348745,
+              "no_map": 0.81,
+              "projection": 0.3567827981767575,
+              "triangle": 0.0851999999999995
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 4.415392074138047,
+              "mds_path": 7.310417548834875,
+              "no_map": 3.52,
+              "projection": 3.9732172018232426,
+              "triangle": 4.4152
+            },
+            "target_m": 4.33,
+            "tied": 1,
+            "visible_rms_m": 0.0202769811713817
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 1.0443768374245335,
+              "mds_path": 0.5379001341949197,
+              "no_map": 1.1599999999999997,
+              "projection": 0.15584393599719792,
+              "triangle": 1.1400000000000001
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 3.6356231625754662,
+              "mds_path": 5.217900134194919,
+              "no_map": 3.52,
+              "projection": 4.524156064002802,
+              "triangle": 3.5399999999999996
+            },
+            "target_m": 4.68,
+            "tied": 1,
+            "visible_rms_m": 0.0017159661518929754
+          }
+        ],
+        "samples": 6800,
+        "scenario": "C2"
+      },
+      {
+        "file": "data_ScenarioC2_15062021_v8.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.1783107998248772,
+              "mds_path": 0.34778653886981425,
+              "no_map": 0.8200000000000003,
+              "projection": 0.04607086551864992,
+              "triangle": 0.17999999999999972
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 3.3316892001751226,
+              "mds_path": 3.857786538869814,
+              "no_map": 4.33,
+              "projection": 3.46392913448135,
+              "triangle": 3.33
+            },
+            "target_m": 3.51,
+            "tied": 1,
+            "visible_rms_m": 0.0021452444719204213
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.3943566690787454,
+              "mds_path": 5.3412612035468605,
+              "no_map": 1.0,
+              "projection": 4.665297549146258,
+              "triangle": 2.350199999999999
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 5.7243566690787455,
+              "mds_path": 8.67126120354686,
+              "no_map": 4.33,
+              "projection": 7.995297549146258,
+              "triangle": 5.680199999999999
+            },
+            "target_m": 3.33,
+            "tied": 1,
+            "visible_rms_m": 0.0011278666693826916
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 0.7595716227464768,
+              "mds_path": 0.8791125617948135,
+              "no_map": 0.8200000000000003,
+              "projection": 0.03307384607605535,
+              "triangle": 0.8200000000000003
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 3.5704283772535232,
+              "mds_path": 5.2091125617948135,
+              "no_map": 3.51,
+              "projection": 4.363073846076055,
+              "triangle": 3.51
+            },
+            "target_m": 4.33,
+            "tied": 1,
+            "visible_rms_m": 0.01651437201791815
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 1.0484934395260286,
+              "mds_path": 0.5278038675777452,
+              "no_map": 1.17,
+              "projection": 0.15723447651284062,
+              "triangle": 1.1450000000000005
+            },
+            "assignments": 24,
+            "infeasible_assignments": 24,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 3.631506560473971,
+              "mds_path": 5.207803867577745,
+              "no_map": 3.51,
+              "projection": 4.522765523487159,
+              "triangle": 3.5349999999999993
+            },
+            "target_m": 4.68,
+            "tied": 1,
+            "visible_rms_m": 0.006415703215212387
+          }
+        ],
+        "samples": 5828,
+        "scenario": "C2"
+      },
+      {
+        "file": "data_ScenarioD_10062021_v1.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.197479143552302,
+              "mds_path": 6.349427845169171,
+              "no_map": 0.7899999999999996,
+              "projection": 3.0001299837744804,
+              "triangle": 4.197478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 7.7174791435523025,
+              "mds_path": 9.86942784516917,
+              "no_map": 4.31,
+              "projection": 6.52012998377448,
+              "triangle": 7.717478682459301
+            },
+            "target_m": 3.52,
+            "tied": 1,
+            "visible_rms_m": 2.5639502485114184e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.307478682528849,
+              "mds_path": 6.56706863883469,
+              "no_map": 1.0099999999999998,
+              "projection": 3.277832268812147,
+              "triangle": 4.307478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 7.607478682528849,
+              "mds_path": 9.86706863883469,
+              "no_map": 4.31,
+              "projection": 6.577832268812147,
+              "triangle": 7.607478682459302
+            },
+            "target_m": 3.3,
+            "tied": 1,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.3469337774734207,
+              "mds_path": 4.532881771881476,
+              "no_map": 0.8800000000000003,
+              "projection": 2.008649079883564,
+              "triangle": 2.3469328044711997
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 6.746933777473421,
+              "mds_path": 8.932881771881476,
+              "no_map": 3.52,
+              "projection": 6.408649079883564,
+              "triangle": 6.7469328044712
+            },
+            "target_m": 4.4,
+            "tied": 2,
+            "visible_rms_m": 3.6259732146947156e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.391934161872702,
+              "mds_path": 4.6222249191633855,
+              "no_map": 0.7899999999999996,
+              "projection": 2.1810952518892988,
+              "triangle": 2.3919328044712005
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 6.7019341618727015,
+              "mds_path": 8.932224919163385,
+              "no_map": 3.52,
+              "projection": 6.491095251889298,
+              "triangle": 6.7019328044712
+            },
+            "target_m": 4.31,
+            "tied": 2,
+            "visible_rms_m": 3.6259732146947156e-16
+          }
+        ],
+        "samples": 6436,
+        "scenario": "D"
+      },
+      {
+        "file": "data_ScenarioD_10062021_v10.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.197478889943307,
+              "mds_path": 6.349510975781131,
+              "no_map": 0.7799999999999998,
+              "projection": 3.086141862795736,
+              "triangle": 4.197478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 7.717478889943307,
+              "mds_path": 9.86951097578113,
+              "no_map": 4.3,
+              "projection": 6.606141862795736,
+              "triangle": 7.717478682459301
+            },
+            "target_m": 3.52,
+            "tied": 1,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.307478698045112,
+              "mds_path": 6.567137794415198,
+              "no_map": 1.0,
+              "projection": 3.36309933023234,
+              "triangle": 4.307478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 7.607478698045112,
+              "mds_path": 9.867137794415198,
+              "no_map": 4.3,
+              "projection": 6.66309933023234,
+              "triangle": 7.607478682459302
+            },
+            "target_m": 3.3,
+            "tied": 1,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.351933740350825,
+              "mds_path": 4.532960492042561,
+              "no_map": 0.8800000000000003,
+              "projection": 1.9994867542849661,
+              "triangle": 2.3519328044711996
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 6.751933740350825,
+              "mds_path": 8.932960492042561,
+              "no_map": 3.52,
+              "projection": 6.3994867542849665,
+              "triangle": 6.7519328044712
+            },
+            "target_m": 4.4,
+            "tied": 2,
+            "visible_rms_m": 2.5639502485114184e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.4019341618727017,
+              "mds_path": 4.632224919163385,
+              "no_map": 0.7799999999999998,
+              "projection": 2.1910952518892985,
+              "triangle": 2.4019328044712003
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 6.7019341618727015,
+              "mds_path": 8.932224919163385,
+              "no_map": 3.52,
+              "projection": 6.491095251889298,
+              "triangle": 6.7019328044712
+            },
+            "target_m": 4.3,
+            "tied": 2,
+            "visible_rms_m": 3.6259732146947156e-16
+          }
+        ],
+        "samples": 5768,
+        "scenario": "D"
+      },
+      {
+        "file": "data_ScenarioD_10062021_v2.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.2074788899433075,
+              "mds_path": 6.359510975781131,
+              "no_map": 0.79,
+              "projection": 3.0961418627957364,
+              "triangle": 4.207478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 7.717478889943307,
+              "mds_path": 9.86951097578113,
+              "no_map": 4.3,
+              "projection": 6.606141862795736,
+              "triangle": 7.717478682459301
+            },
+            "target_m": 3.51,
+            "tied": 1,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.312478693623102,
+              "mds_path": 6.567238027613574,
+              "no_map": 1.0,
+              "projection": 3.360441511360306,
+              "triangle": 4.312478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 7.6124786936231015,
+              "mds_path": 9.867238027613574,
+              "no_map": 4.3,
+              "projection": 6.660441511360306,
+              "triangle": 7.612478682459302
+            },
+            "target_m": 3.3,
+            "tied": 1,
+            "visible_rms_m": 2.5639502485114184e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.346933452756904,
+              "mds_path": 4.522908960102905,
+              "no_map": 0.8900000000000006,
+              "projection": 1.8828469069960638,
+              "triangle": 2.346932804471199
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 6.746933452756904,
+              "mds_path": 8.922908960102905,
+              "no_map": 3.51,
+              "projection": 6.282846906996064,
+              "triangle": 6.746932804471199
+            },
+            "target_m": 4.4,
+            "tied": 2,
+            "visible_rms_m": 3.6259732146947156e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.3969337761169296,
+              "mds_path": 4.6221805463022845,
+              "no_map": 0.79,
+              "projection": 2.076891073070498,
+              "triangle": 2.3969328044711995
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 6.696933776116929,
+              "mds_path": 8.922180546302284,
+              "no_map": 3.51,
+              "projection": 6.376891073070498,
+              "triangle": 6.696932804471199
+            },
+            "target_m": 4.3,
+            "tied": 2,
+            "visible_rms_m": 2.5639502485114184e-16
+          }
+        ],
+        "samples": 6408,
+        "scenario": "D"
+      },
+      {
+        "file": "data_ScenarioD_10062021_v3.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.2074788899433075,
+              "mds_path": 6.359510975781131,
+              "no_map": 0.79,
+              "projection": 3.0961418627957364,
+              "triangle": 4.207478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 7.717478889943307,
+              "mds_path": 9.86951097578113,
+              "no_map": 4.3,
+              "projection": 6.606141862795736,
+              "triangle": 7.717478682459301
+            },
+            "target_m": 3.51,
+            "tied": 1,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.312478693623102,
+              "mds_path": 6.567238027613574,
+              "no_map": 1.0,
+              "projection": 3.360441511360306,
+              "triangle": 4.312478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 7.6124786936231015,
+              "mds_path": 9.867238027613574,
+              "no_map": 4.3,
+              "projection": 6.660441511360306,
+              "triangle": 7.612478682459302
+            },
+            "target_m": 3.3,
+            "tied": 1,
+            "visible_rms_m": 2.5639502485114184e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.346933452756904,
+              "mds_path": 4.522908960102905,
+              "no_map": 0.8900000000000006,
+              "projection": 1.8828469069960638,
+              "triangle": 2.346932804471199
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 6.746933452756904,
+              "mds_path": 8.922908960102905,
+              "no_map": 3.51,
+              "projection": 6.282846906996064,
+              "triangle": 6.746932804471199
+            },
+            "target_m": 4.4,
+            "tied": 2,
+            "visible_rms_m": 3.6259732146947156e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.3969337761169296,
+              "mds_path": 4.6221805463022845,
+              "no_map": 0.79,
+              "projection": 2.076891073070498,
+              "triangle": 2.3969328044711995
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 6.696933776116929,
+              "mds_path": 8.922180546302284,
+              "no_map": 3.51,
+              "projection": 6.376891073070498,
+              "triangle": 6.696932804471199
+            },
+            "target_m": 4.3,
+            "tied": 2,
+            "visible_rms_m": 2.5639502485114184e-16
+          }
+        ],
+        "samples": 6400,
+        "scenario": "D"
+      },
+      {
+        "file": "data_ScenarioD_10062021_v5.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.197478889943307,
+              "mds_path": 6.349510975781131,
+              "no_map": 0.7799999999999998,
+              "projection": 3.086141862795736,
+              "triangle": 4.197478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 7.717478889943307,
+              "mds_path": 9.86951097578113,
+              "no_map": 4.3,
+              "projection": 6.606141862795736,
+              "triangle": 7.717478682459301
+            },
+            "target_m": 3.52,
+            "tied": 1,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.307478698045112,
+              "mds_path": 6.567137794415198,
+              "no_map": 1.0,
+              "projection": 3.36309933023234,
+              "triangle": 4.307478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 7.607478698045112,
+              "mds_path": 9.867137794415198,
+              "no_map": 4.3,
+              "projection": 6.66309933023234,
+              "triangle": 7.607478682459302
+            },
+            "target_m": 3.3,
+            "tied": 1,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.351933740350825,
+              "mds_path": 4.532960492042561,
+              "no_map": 0.8800000000000003,
+              "projection": 1.9994867542849661,
+              "triangle": 2.3519328044711996
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 6.751933740350825,
+              "mds_path": 8.932960492042561,
+              "no_map": 3.52,
+              "projection": 6.3994867542849665,
+              "triangle": 6.7519328044712
+            },
+            "target_m": 4.4,
+            "tied": 2,
+            "visible_rms_m": 2.5639502485114184e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.4019341618727017,
+              "mds_path": 4.632224919163385,
+              "no_map": 0.7799999999999998,
+              "projection": 2.1910952518892985,
+              "triangle": 2.4019328044712003
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 6.7019341618727015,
+              "mds_path": 8.932224919163385,
+              "no_map": 3.52,
+              "projection": 6.491095251889298,
+              "triangle": 6.7019328044712
+            },
+            "target_m": 4.3,
+            "tied": 2,
+            "visible_rms_m": 3.6259732146947156e-16
+          }
+        ],
+        "samples": 6436,
+        "scenario": "D"
+      },
+      {
+        "file": "data_ScenarioD_10062021_v6.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.197478889943307,
+              "mds_path": 6.349510975781131,
+              "no_map": 0.7799999999999998,
+              "projection": 3.086141862795736,
+              "triangle": 4.197478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 7.717478889943307,
+              "mds_path": 9.86951097578113,
+              "no_map": 4.3,
+              "projection": 6.606141862795736,
+              "triangle": 7.717478682459301
+            },
+            "target_m": 3.52,
+            "tied": 1,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.307478698045112,
+              "mds_path": 6.567137794415198,
+              "no_map": 1.0,
+              "projection": 3.36309933023234,
+              "triangle": 4.307478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 7.607478698045112,
+              "mds_path": 9.867137794415198,
+              "no_map": 4.3,
+              "projection": 6.66309933023234,
+              "triangle": 7.607478682459302
+            },
+            "target_m": 3.3,
+            "tied": 1,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.351933740350825,
+              "mds_path": 4.532960492042561,
+              "no_map": 0.8800000000000003,
+              "projection": 1.9994867542849661,
+              "triangle": 2.3519328044711996
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 6.751933740350825,
+              "mds_path": 8.932960492042561,
+              "no_map": 3.52,
+              "projection": 6.3994867542849665,
+              "triangle": 6.7519328044712
+            },
+            "target_m": 4.4,
+            "tied": 2,
+            "visible_rms_m": 2.5639502485114184e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.4019341618727017,
+              "mds_path": 4.632224919163385,
+              "no_map": 0.7799999999999998,
+              "projection": 2.1910952518892985,
+              "triangle": 2.4019328044712003
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 6.7019341618727015,
+              "mds_path": 8.932224919163385,
+              "no_map": 3.52,
+              "projection": 6.491095251889298,
+              "triangle": 6.7019328044712
+            },
+            "target_m": 4.3,
+            "tied": 2,
+            "visible_rms_m": 3.6259732146947156e-16
+          }
+        ],
+        "samples": 6788,
+        "scenario": "D"
+      },
+      {
+        "file": "data_ScenarioD_10062021_v7.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.197478889943307,
+              "mds_path": 6.349510975781131,
+              "no_map": 0.7799999999999998,
+              "projection": 3.086141862795736,
+              "triangle": 4.197478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 7.717478889943307,
+              "mds_path": 9.86951097578113,
+              "no_map": 4.3,
+              "projection": 6.606141862795736,
+              "triangle": 7.717478682459301
+            },
+            "target_m": 3.52,
+            "tied": 1,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.307478698045112,
+              "mds_path": 6.567137794415198,
+              "no_map": 1.0,
+              "projection": 3.36309933023234,
+              "triangle": 4.307478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 7.607478698045112,
+              "mds_path": 9.867137794415198,
+              "no_map": 4.3,
+              "projection": 6.66309933023234,
+              "triangle": 7.607478682459302
+            },
+            "target_m": 3.3,
+            "tied": 1,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.351933740350825,
+              "mds_path": 4.532960492042561,
+              "no_map": 0.8800000000000003,
+              "projection": 1.9994867542849661,
+              "triangle": 2.3519328044711996
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 6.751933740350825,
+              "mds_path": 8.932960492042561,
+              "no_map": 3.52,
+              "projection": 6.3994867542849665,
+              "triangle": 6.7519328044712
+            },
+            "target_m": 4.4,
+            "tied": 2,
+            "visible_rms_m": 2.5639502485114184e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.4019341618727017,
+              "mds_path": 4.632224919163385,
+              "no_map": 0.7799999999999998,
+              "projection": 2.1910952518892985,
+              "triangle": 2.4019328044712003
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 6.7019341618727015,
+              "mds_path": 8.932224919163385,
+              "no_map": 3.52,
+              "projection": 6.491095251889298,
+              "triangle": 6.7019328044712
+            },
+            "target_m": 4.3,
+            "tied": 2,
+            "visible_rms_m": 3.6259732146947156e-16
+          }
+        ],
+        "samples": 6640,
+        "scenario": "D"
+      },
+      {
+        "file": "data_ScenarioD_10062021_v8.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.197478889943307,
+              "mds_path": 6.349510975781131,
+              "no_map": 0.7799999999999998,
+              "projection": 3.086141862795736,
+              "triangle": 4.197478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 7.717478889943307,
+              "mds_path": 9.86951097578113,
+              "no_map": 4.3,
+              "projection": 6.606141862795736,
+              "triangle": 7.717478682459301
+            },
+            "target_m": 3.52,
+            "tied": 1,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.307478698045112,
+              "mds_path": 6.567137794415198,
+              "no_map": 1.0,
+              "projection": 3.36309933023234,
+              "triangle": 4.307478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 7.607478698045112,
+              "mds_path": 9.867137794415198,
+              "no_map": 4.3,
+              "projection": 6.66309933023234,
+              "triangle": 7.607478682459302
+            },
+            "target_m": 3.3,
+            "tied": 1,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.351933740350825,
+              "mds_path": 4.532960492042561,
+              "no_map": 0.8800000000000003,
+              "projection": 1.9994867542849661,
+              "triangle": 2.3519328044711996
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 6.751933740350825,
+              "mds_path": 8.932960492042561,
+              "no_map": 3.52,
+              "projection": 6.3994867542849665,
+              "triangle": 6.7519328044712
+            },
+            "target_m": 4.4,
+            "tied": 2,
+            "visible_rms_m": 2.5639502485114184e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.4019341618727017,
+              "mds_path": 4.632224919163385,
+              "no_map": 0.7799999999999998,
+              "projection": 2.1910952518892985,
+              "triangle": 2.4019328044712003
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 6.7019341618727015,
+              "mds_path": 8.932224919163385,
+              "no_map": 3.52,
+              "projection": 6.491095251889298,
+              "triangle": 6.7019328044712
+            },
+            "target_m": 4.3,
+            "tied": 2,
+            "visible_rms_m": 3.6259732146947156e-16
+          }
+        ],
+        "samples": 5992,
+        "scenario": "D"
+      },
+      {
+        "file": "data_ScenarioD_10062021_v9.rar",
+        "rejected": 0,
+        "rows": [
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.197478889943307,
+              "mds_path": 6.349510975781131,
+              "no_map": 0.7799999999999998,
+              "projection": 3.086141862795736,
+              "triangle": 4.197478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 0,
+            "predicted_m": {
+              "mds_midpoint": 7.717478889943307,
+              "mds_path": 9.86951097578113,
+              "no_map": 4.3,
+              "projection": 6.606141862795736,
+              "triangle": 7.717478682459301
+            },
+            "target_m": 3.52,
+            "tied": 1,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 4.307478698045112,
+              "mds_path": 6.567137794415198,
+              "no_map": 1.0,
+              "projection": 3.36309933023234,
+              "triangle": 4.307478682459302
+            },
+            "assignments": 24,
+            "infeasible_assignments": 23,
+            "mask": 1,
+            "predicted_m": {
+              "mds_midpoint": 7.607478698045112,
+              "mds_path": 9.867137794415198,
+              "no_map": 4.3,
+              "projection": 6.66309933023234,
+              "triangle": 7.607478682459302
+            },
+            "target_m": 3.3,
+            "tied": 1,
+            "visible_rms_m": 0.0
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.351933740350825,
+              "mds_path": 4.532960492042561,
+              "no_map": 0.8800000000000003,
+              "projection": 1.9994867542849661,
+              "triangle": 2.3519328044711996
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 2,
+            "predicted_m": {
+              "mds_midpoint": 6.751933740350825,
+              "mds_path": 8.932960492042561,
+              "no_map": 3.52,
+              "projection": 6.3994867542849665,
+              "triangle": 6.7519328044712
+            },
+            "target_m": 4.4,
+            "tied": 2,
+            "visible_rms_m": 2.5639502485114184e-16
+          },
+          {
+            "absolute_error_m": {
+              "mds_midpoint": 2.4019341618727017,
+              "mds_path": 4.632224919163385,
+              "no_map": 0.7799999999999998,
+              "projection": 2.1910952518892985,
+              "triangle": 2.4019328044712003
+            },
+            "assignments": 24,
+            "infeasible_assignments": 22,
+            "mask": 3,
+            "predicted_m": {
+              "mds_midpoint": 6.7019341618727015,
+              "mds_path": 8.932224919163385,
+              "no_map": 3.52,
+              "projection": 6.491095251889298,
+              "triangle": 6.7019328044712
+            },
+            "target_m": 4.3,
+            "tied": 2,
+            "visible_rms_m": 3.6259732146947156e-16
+          }
+        ],
+        "samples": 6056,
+        "scenario": "D"
+      }
+    ],
+    "improved": false,
+    "infeasible_assignments": 3840,
+    "infeasible_masks": 44,
+    "macro_mae_m": {
+      "mds_midpoint": 1.5445759408082989,
+      "mds_path": 2.933947699889614,
+      "no_map": 0.9889260912698412,
+      "projection": 1.2694558582417734,
+      "triangle": 1.551146568769391
+    },
+    "masks": 188,
+    "per_group_mae_m": {
+      "A2": {
+        "mds_midpoint": 0.26868273283786337,
+        "mds_path": 1.5321340613492767,
+        "no_map": 1.3524999999999998,
+        "projection": 0.342462260493505,
+        "triangle": 0.268570840263972
+      },
+      "A4": {
+        "mds_midpoint": 0.48404719918377137,
+        "mds_path": 0.8572763903210145,
+        "no_map": 0.9262500000000002,
+        "projection": 0.2316264103523134,
+        "triangle": 0.508775
+      },
+      "B": {
+        "mds_midpoint": 3.0962418827724547,
+        "mds_path": 5.372420881853781,
+        "no_map": 0.8639583333333333,
+        "projection": 1.8281841105268413,
+        "triangle": 3.094329207380056
+      },
+      "C1": {
+        "mds_midpoint": 1.2778956438446818,
+        "mds_path": 2.8913210474657642,
+        "no_map": 0.9765625,
+        "projection": 1.8065700955348347,
+        "triangle": 1.2756017961102437
+      },
+      "C2": {
+        "mds_midpoint": 0.8260207325560387,
+        "mds_path": 1.4309147827072315,
+        "no_map": 0.9517857142857145,
+        "projection": 0.7651342589870698,
+        "triangle": 0.8450357142857143
+      },
+      "D": {
+        "mds_midpoint": 3.314567453654984,
+        "mds_path": 5.5196190356406145,
+        "no_map": 0.8625,
+        "projection": 2.642758013556076,
+        "triangle": 3.314566854576362
+      }
+    },
+    "tied_masks": 110
+  },
+  "record": "10.5281/zenodo.5996710",
+  "survey": {
+    "distinct_extremes": 10,
+    "improved": true,
+    "macro_mae_m": {
+      "mds_midpoint": 1.0459477524097145,
+      "mds_path": 2.5260393545470654,
+      "projection": 0.08331361330022555,
+      "triangle": 1.0510358991064277
+    },
+    "masks": 16,
+    "per_group_mae_m": {
+      "1c,1b,2,6": {
+        "mds_midpoint": 1.1557992562537605,
+        "mds_path": 2.45795290370189,
+        "projection": 0.00016056052590163183,
+        "triangle": 1.1670919817922318
+      },
+      "1c,3,5,6": {
+        "mds_midpoint": 2.268342763019915,
+        "mds_path": 4.856390260880234,
+        "projection": 0.01889815927134897,
+        "triangle": 2.260896255859042
+      },
+      "1d,1c,1b,1a": {
+        "mds_midpoint": 0.29409442410912123,
+        "mds_path": 1.1425188077853334,
+        "projection": 9.992007221626409e-16,
+        "triangle": 0.31051147957762604
+      },
+      "1d,1c,1b,7": {
+        "mds_midpoint": 0.46555456625606084,
+        "mds_path": 1.647295445820804,
+        "projection": 0.3141957334036506,
+        "triangle": 0.46564387919681094
+      }
+    },
+    "rows": [
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 0.747822102940888,
+          "mds_path": 2.685022347867286,
+          "projection": 2.930988785010413e-14,
+          "triangle": 0.7478217625980799
+        },
+        "layout": "1d,1c,1b,7",
+        "mask": 0,
+        "max_m": 4.660935168998886,
+        "min_m": 4.660935149773044,
+        "predicted_m": {
+          "mds_midpoint": 5.408757262326824,
+          "mds_path": 7.345957507253222,
+          "projection": 4.660935159385965,
+          "triangle": 5.408756921984016
+        },
+        "rank": 2,
+        "target_m": 4.660935159385936,
+        "visible_rms_m": 5.127900497022837e-16
+      },
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 0.14654820574076455,
+          "mds_path": 0.6733096574370929,
+          "projection": 6.217248937900877e-15,
+          "triangle": 0.1430733700678113
+        },
+        "layout": "1d,1c,1b,7",
+        "mask": 1,
+        "max_m": 3.355338349555818,
+        "min_m": 3.355338349555818,
+        "predicted_m": {
+          "mds_midpoint": 3.5018865552965885,
+          "mds_path": 4.028648006992917,
+          "projection": 3.355338349555818,
+          "triangle": 3.4984117196236353
+        },
+        "rank": 2,
+        "target_m": 3.355338349555824,
+        "visible_rms_m": 1.538370149106851e-15
+      },
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 0.13924094228905037,
+          "mds_path": 0.38390506372487243,
+          "projection": 3.1086244689504383e-15,
+          "triangle": 0.1430733700678113
+        },
+        "layout": "1d,1c,1b,7",
+        "mask": 2,
+        "max_m": 3.498411719623632,
+        "min_m": 3.498411719623632,
+        "predicted_m": {
+          "mds_midpoint": 3.359170777334585,
+          "mds_path": 3.8823167833485077,
+          "projection": 3.498411719623632,
+          "triangle": 3.355338349555824
+        },
+        "rank": 2,
+        "target_m": 3.4984117196236353,
+        "visible_rms_m": 5.733167046599011e-16
+      },
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 0.8286070140535404,
+          "mds_path": 2.846944714253965,
+          "projection": 1.2567829336145637,
+          "triangle": 0.8286070140535413
+        },
+        "layout": "1d,1c,1b,7",
+        "mask": 3,
+        "max_m": 6.952506507157826,
+        "min_m": 4.432417950501518,
+        "predicted_m": {
+          "mds_midpoint": 5.264286309268649,
+          "mds_path": 7.282624009469074,
+          "projection": 5.6924622288296725,
+          "triangle": 5.26428630926865
+        },
+        "rank": 1,
+        "target_m": 4.435679295215109,
+        "visible_rms_m": 2.5639502485114184e-16
+      },
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 0.07680097481604431,
+          "mds_path": 2.6849255744748337,
+          "projection": 1.7763568394002505e-15,
+          "triangle": 0.07681428900485532
+        },
+        "layout": "1d,1c,1b,1a",
+        "mask": 0,
+        "max_m": 4.660935253318701,
+        "min_m": 4.660935065453168,
+        "predicted_m": {
+          "mds_midpoint": 4.5841341845698915,
+          "mds_path": 7.3458607338607695,
+          "projection": 4.660935159385934,
+          "triangle": 4.5841208703810805
+        },
+        "rank": 1,
+        "target_m": 4.660935159385936,
+        "visible_rms_m": 5.127900497022837e-16
+      },
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 0.14461131406432726,
+          "mds_path": 0.6809087215088443,
+          "projection": 8.881784197001252e-16,
+          "triangle": 0.1430733700678113
+        },
+        "layout": "1d,1c,1b,1a",
+        "mask": 1,
+        "max_m": 3.3553383891735806,
+        "min_m": 3.3553383099380687,
+        "predicted_m": {
+          "mds_midpoint": 3.4999496636201513,
+          "mds_path": 4.036247071064668,
+          "projection": 3.355338349555825,
+          "triangle": 3.4984117196236353
+        },
+        "rank": 1,
+        "target_m": 3.355338349555824,
+        "visible_rms_m": 7.251946429389431e-16
+      },
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 0.1411358644881,
+          "mds_path": 0.3844124668304154,
+          "projection": 4.440892098500626e-16,
+          "triangle": 0.1430733700678113
+        },
+        "layout": "1d,1c,1b,1a",
+        "mask": 2,
+        "max_m": 3.498411768092728,
+        "min_m": 3.4984116711545434,
+        "predicted_m": {
+          "mds_midpoint": 3.3572758551355353,
+          "mds_path": 3.8828241864540507,
+          "projection": 3.4984117196236357,
+          "triangle": 3.355338349555824
+        },
+        "rank": 1,
+        "target_m": 3.4984117196236353,
+        "visible_rms_m": 7.691850745534255e-16
+      },
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 0.8138295430680134,
+          "mds_path": 0.8198284683272403,
+          "projection": 8.881784197001252e-16,
+          "triangle": 0.8790848891700263
+        },
+        "layout": "1d,1c,1b,1a",
+        "mask": 3,
+        "max_m": 4.377496640421124,
+        "min_m": 4.377496577166197,
+        "predicted_m": {
+          "mds_midpoint": 3.563667065725648,
+          "mds_path": 5.197325077120902,
+          "projection": 4.377496608793661,
+          "triangle": 3.4984117196236353
+        },
+        "rank": 1,
+        "target_m": 4.3774966087936615,
+        "visible_rms_m": 2.5639502485114184e-16
+      },
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 3.214367327181921,
+          "mds_path": 6.772993196709585,
+          "projection": 0.014520033066224514,
+          "triangle": 3.204023439370972
+        },
+        "layout": "1c,3,5,6",
+        "mask": 0,
+        "max_m": 3.355338349555849,
+        "min_m": 3.32629828342335,
+        "predicted_m": {
+          "mds_midpoint": 6.569705676737745,
+          "mds_path": 10.128331546265409,
+          "projection": 3.3408183164895995,
+          "triangle": 6.559361788926796
+        },
+        "rank": 2,
+        "target_m": 3.355338349555824,
+        "visible_rms_m": 2.5639502485114184e-16
+      },
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 2.5192794173365316,
+          "mds_path": 5.336766676729949,
+          "projection": 0.032738435921338294,
+          "triangle": 2.5103313431395673
+        },
+        "layout": "1c,3,5,6",
+        "mask": 1,
+        "max_m": 4.527697194731271,
+        "min_m": 4.4622203228885935,
+        "predicted_m": {
+          "mds_midpoint": 6.981499740225126,
+          "mds_path": 9.798986999618544,
+          "projection": 4.494958758809933,
+          "triangle": 6.972551666028162
+        },
+        "rank": 2,
+        "target_m": 4.462220322888594,
+        "visible_rms_m": 8.881784197001252e-16
+      },
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 2.054725292550073,
+          "mds_path": 4.452137616176886,
+          "projection": 0.01317886579761618,
+          "triangle": 2.048953953213181
+        },
+        "layout": "1c,3,5,6",
+        "mask": 2,
+        "max_m": 3.6422049599109574,
+        "min_m": 3.6158472283157317,
+        "predicted_m": {
+          "mds_midpoint": 5.6969302524610335,
+          "mds_path": 8.094342576087847,
+          "projection": 3.6290260941133443,
+          "triangle": 5.691158913124141
+        },
+        "rank": 2,
+        "target_m": 3.6422049599109605,
+        "visible_rms_m": 0.0
+      },
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 1.2849990150111346,
+          "mds_path": 2.863663553904514,
+          "projection": 0.015155302300216889,
+          "triangle": 1.2802762877124483
+        },
+        "layout": "1c,3,5,6",
+        "mask": 3,
+        "max_m": 4.4675980192266245,
+        "min_m": 4.437287414626193,
+        "predicted_m": {
+          "mds_midpoint": 5.722286429637327,
+          "mds_path": 7.300950968530707,
+          "projection": 4.452442716926409,
+          "triangle": 5.717563702338641
+        },
+        "rank": 2,
+        "target_m": 4.4372874146261925,
+        "visible_rms_m": 0.0
+      },
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 0.1431262817591139,
+          "mds_path": 0.6632046137170509,
+          "projection": 1.9481072034643887e-05,
+          "triangle": 0.1430733700678113
+        },
+        "layout": "1c,1b,2,6",
+        "mask": 0,
+        "max_m": 3.355377311700195,
+        "min_m": 3.3553383495555225,
+        "predicted_m": {
+          "mds_midpoint": 3.498464631314938,
+          "mds_path": 4.018542963272875,
+          "projection": 3.3553578306278586,
+          "triangle": 3.4984117196236353
+        },
+        "rank": 2,
+        "target_m": 3.355338349555824,
+        "visible_rms_m": 2.5639502485114184e-16
+      },
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 0.0978413718378297,
+          "mds_path": 0.3770428830640933,
+          "projection": 1.939160421660091e-05,
+          "triangle": 0.1430733700678113
+        },
+        "layout": "1c,1b,2,6",
+        "mask": 1,
+        "max_m": 3.498411719623117,
+        "min_m": 3.498372936415721,
+        "predicted_m": {
+          "mds_midpoint": 3.4005703477858056,
+          "mds_path": 3.8754546026877286,
+          "projection": 3.4983923280194187,
+          "triangle": 3.355338349555824
+        },
+        "rank": 2,
+        "target_m": 3.4984117196236353,
+        "visible_rms_m": 0.0
+      },
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 2.1781195129035336,
+          "mds_path": 4.36894875787908,
+          "projection": 0.00019814930126305086,
+          "triangle": 2.1781119268844273
+        },
+        "layout": "1c,1b,2,6",
+        "mask": 2,
+        "max_m": 4.448392223036598,
+        "min_m": 4.447995924440256,
+        "predicted_m": {
+          "mds_midpoint": 6.6265117359432235,
+          "mds_path": 8.81734098091877,
+          "projection": 4.448194073738427,
+          "triangle": 6.626504149924117
+        },
+        "rank": 2,
+        "target_m": 4.44839222303969,
+        "visible_rms_m": 1.88411095042053e-15
+      },
+      {
+        "absolute_error_m": {
+          "mds_midpoint": 2.204109858514564,
+          "mds_path": 4.422615360147336,
+          "projection": 0.0004052201260922317,
+          "triangle": 2.2041092601488774
+        },
+        "layout": "1c,1b,2,6",
+        "mask": 3,
+        "max_m": 4.438097854881019,
+        "min_m": 4.437287414623549,
+        "predicted_m": {
+          "mds_midpoint": 6.641397273140757,
+          "mds_path": 8.859902774773529,
+          "projection": 4.437692634752285,
+          "triangle": 6.64139667477507
+        },
+        "rank": 2,
+        "target_m": 4.4372874146261925,
+        "visible_rms_m": 1.0571437693441229e-15
+      }
+    ]
+  }
+}
