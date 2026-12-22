@@ -86,3 +86,44 @@ def score(truth: np.ndarray, estimate: np.ndarray, *, fit_scale: bool) -> dict:
         scale = float((d @ e) / (e @ e)) if e.any() else 0.0
     error = np.linalg.norm(d - scale * e) / np.linalg.norm(d)
     return {"loss": float(error), "scale": scale}
+
+
+def range_extremes(anchors: np.ndarray, visible: np.ndarray) -> dict:
+    """Resolve the last range of a 3D four-anchor map up to reflections.
+
+    Inputs are the six anchor separations and the first three tag ranges.
+    Exact data give sharp extrema, including with collinear landmarks. If
+    the landmark observations are noisy, the output is a fit, not a bound.
+    """
+    a = _matrix(anchors)
+    r = np.asarray(visible, dtype=float)
+    if a.shape != (4, 4) or r.shape != (3,) or not np.isfinite(r).all() or (r < 0).any():
+        raise ValueError("expected four anchors and three finite nonnegative ranges")
+
+    with np.errstate(over="raise", invalid="raise", divide="raise"):
+        # Find centred coordinates X of the three known landmarks.
+        centre = np.eye(3) - np.ones((3, 3)) / 3
+        gram = -0.5 * centre @ (a[:3, :3] ** 2) @ centre
+        eig, vectors = np.linalg.eigh(gram)
+        if eig[0] < -eig[-1] * 1e-12:
+            raise ValueError("inconsistent landmark triangle")
+        keep = eig > eig[-1] * 1e-12
+        lam, basis = eig[keep], vectors[:, keep]
+        x = basis * np.sqrt(lam)
+        norms = np.sum(x**2, axis=1)
+
+        # d_i^2 - |X_i|^2 = |p|^2 - 2 X_i.p, for the tag and anchor 4.
+        observed = np.stack((r, a[3, :3]))
+        offsets = observed**2 - norms
+        projected = -0.5 * (offsets - offsets.mean(axis=1, keepdims=True)) @ basis / np.sqrt(lam)
+        height2 = offsets.mean(axis=1) - np.sum(projected**2, axis=1)
+        heights = np.sqrt(np.maximum(height2, 0))
+        fitted = np.sqrt(np.sum((x - projected[:, None, :]) ** 2, axis=2) + heights[:, None] ** 2)
+        rms = np.sqrt(np.mean((fitted - observed) ** 2, axis=1))
+        if rms[1] > 1e-8:
+            raise ValueError("inconsistent fourth anchor")
+        base = np.linalg.norm(projected[0] - projected[1])
+        low = np.hypot(base, heights[0] - heights[1])
+        high = np.hypot(base, heights[0] + heights[1])
+    return {"min_m": float(low), "max_m": float(high),
+            "rank": len(lam), "visible_rms_m": float(rms[0])}

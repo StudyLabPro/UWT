@@ -94,7 +94,8 @@ def estimate(samples, index):
             "shuffled": [[np.quantile(x, .1) for x in draw] for draw in null]}
 
 
-def reference(workbook):
+def survey(workbook):
+    """Read the fixed total-station survey and tripod offset in metres."""
     import openpyxl
 
     book = openpyxl.load_workbook(workbook, read_only=True, data_only=True)
@@ -104,6 +105,11 @@ def reference(workbook):
         book.close()
     point = {r[0]: np.array(r[1:4], dtype=float) for r in rows[2:13]}
     tag = point["FLOOR7"] + [0., 0., rows[14][2]]
+    return point, tag
+
+
+def reference(workbook):
+    point, tag = survey(workbook)
     return {s: [np.linalg.norm(point["WALL" + w] - tag) for w in walls]
             for s, walls in WALLS.items()}
 
