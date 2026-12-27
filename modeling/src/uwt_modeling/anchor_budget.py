@@ -57,8 +57,16 @@ def read_site(folder):
         with (folder / f"ch1_A{index}.csv").open() as stream:
             if next(stream, "").strip() != "v1.1":
                 raise ValueError("version")
-            rows = list(islice(csv.DictReader(stream), 10))
-        if len(rows) != 10:
+            reader = csv.reader(stream)
+            header = next(reader, [])
+            # Zenodo 8280736, Data format: some v1.1 headers omit RANGE,
+            # but the field is always present between NLOS and FP_INDEX.
+            if header[8:10] == ["NLOS", "FP_INDEX"]:
+                header.insert(9, "RANGE")
+            if header[8:11] != ["NLOS", "RANGE", "FP_INDEX"]:
+                raise ValueError("unexpected header")
+            rows = list(islice(csv.DictReader(stream, fieldnames=header), 10))
+        if len(rows) != 10 or any(row.get("FP_INDEX") is None for row in rows):
             raise ValueError("missing block")
         xyz = np.array([[float(row[axis + "_" + key]) for key in ("TAG", "ANCHOR")
                          for axis in "XYZ"] for row in rows])

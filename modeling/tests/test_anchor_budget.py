@@ -64,6 +64,16 @@ def test_predeclared_positions_are_order_invariant():
 
 
 def test_short_block_is_not_imputed(tmp_path: Path):
-    (tmp_path / "ch1_A1.csv").write_text("v1.1\nRANGE\n1.0\n")
+    (tmp_path / "ch1_A1.csv").write_text("v1.1\na,b,c,d,e,f,g,h,NLOS,RANGE,FP_INDEX\n1.0\n")
     with pytest.raises(ValueError, match="missing block"):
         read_site(tmp_path)
+
+
+@pytest.mark.parametrize("label", ["", "RANGE,"])
+def test_zenodo_header_variants(tmp_path, label):
+    header = "v1.1\nTAG_ID,ANCHOR_ID,X_TAG,Y_TAG,Z_TAG,X_ANCHOR,Y_ANCHOR,Z_ANCHOR,NLOS,"
+    for index in range(1, 9):
+        row = f"1,2,1,2,3,0,0,{index},LOS,2.15,753\n"
+        (tmp_path / f"ch1_A{index}.csv").write_text(header + label + "FP_INDEX\n" + row * 10)
+    _, blocks, _ = read_site(tmp_path)
+    assert np.all(blocks == 2.15)
