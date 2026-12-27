@@ -13,6 +13,7 @@ import numpy as np
 from .reconstruction import distances, range_extremes
 
 TOL = 1e-6
+SELECTION = "2dc72b0e55b705e5ec7512d1c3f059f4b6766fac71a66a3fb9de540a46123904"
 ARMS = ("extra", "repeat", "extra_median", "repeat_median")
 
 
@@ -35,6 +36,7 @@ def select(members):
 
 def extract(archive, dest):
     with zipfile.ZipFile(archive) as stream:
+        names = set(stream.namelist())
         for path in select(stream.namelist()):
             for index in range(1, 9):
                 name = f"{path}/ch1_A{index}.csv"
@@ -42,7 +44,10 @@ def extract(archive, dest):
                 if not target.resolve().is_relative_to(dest.resolve()):
                     raise ValueError("invalid member name")
                 target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(stream.read(name))
+                if name in names:
+                    target.write_bytes(stream.read(name))
+                elif target.exists():
+                    raise ValueError("unexpected stale member")
 
 
 def read_site(folder):
@@ -88,9 +93,12 @@ def choose(anchors):
 def predict(anchors, samples):
     """No tag coordinates or target radio samples enter the estimator."""
     base, fourth, offsets = choose(anchors)
-    if samples.shape != (7, 10) or not np.isfinite(samples).all() or np.any(samples <= 0):
+    if samples.shape != (7, 10):
         raise ValueError("invalid radio sample")
     start = samples[base, :5]
+    bought = np.r_[start.ravel(), samples[base[0], 5:], samples[fourth, :5]]
+    if not np.isfinite(bought).all() or np.any(bought <= 0):
+        raise ValueError("invalid radio sample")
     observed = np.median(start, axis=1)
     repeat = observed.copy()
     repeat[0] = np.median(samples[base[0]])
@@ -150,6 +158,10 @@ def summarize(sites):
 
 
 def run(data):
+    selected = sorted(p.relative_to(data).as_posix()
+                      for p in data.glob("data_set/raw_data/environment[0-3]/data/*") if p.is_dir())
+    if digest("\n".join(selected).encode()) != SELECTION:
+        raise ValueError("unexpected positions for Zenodo 8280736")
     manifest, cases, rooms = {}, {}, []
     for room in range(4):
         root = data / f"data_set/raw_data/environment{room}/data"

@@ -44,6 +44,7 @@ def test_blind_budget_and_invalid_ranges():
     assert before[0]["repeat_median"] == np.median(np.r_[1:11, 11:16, 21:26])
     samples[1:, 5:] += 100
     samples[4:] *= 10
+    samples[5, 7] = np.nan
     assert before == predict(layout, samples)
     with pytest.raises(ValueError):
         predict(layout, np.zeros((7, 10)))
