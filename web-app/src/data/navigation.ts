@@ -11,25 +11,22 @@ export type TabMeta = {
 
 export const tabPaths: Record<Tab, string> = {
   home: '/',
-  examples: '/examples',
-  act: '/act',
-  bridge: '/bridge',
-  magicbrain: '/magicbrain',
-  graph: '/graph',
-  donate: '/donate',
-  monograph: '/monograph',
+  examples: '/examples/',
+  act: '/act/',
+  bridge: '/bridge/',
+  magicbrain: '/magicbrain/',
+  graph: '/graph/',
+  donate: '/donate/',
+  monograph: '/monograph/',
 }
 
 export const tabMetadata: Record<Tab, TabMeta> = {
   home: {
     id: 'home',
-    title: loc(
-      'Unified Whole Theory · Пролог к реляционной физике',
-      'Unified Whole Theory · A prologue to relational physics',
-    ),
+    title: loc('Теория Единого Целого (UWT) · Интерактивный атлас', 'Unified Whole Theory (UWT) · Interactive atlas'),
     description: loc(
-      'Атлас Unified Whole Theory (UWT): реляционная физика, вывод пространства и времени, отношения и устойчивость, визуальные демонстрации и базовые тезисы Теории Единого Целого.',
-      'The Unified Whole Theory (UWT) atlas: relational physics, the derivation of space and time, relations and stability, visual demonstrations, and the core theses of the Unified Whole Theory.',
+      'Могут ли пространство и время возникнуть из связей между частями целого? Изучи гипотезу UWT в семи симуляциях и монографии.',
+      'Could space and time emerge from relations between parts of a whole? Explore the UWT hypothesis in seven simulations and a monograph.',
     ),
     keywords: loc(
       ['Unified Whole Theory', 'реляционная физика', 'пространство и время', 'теория единого целого', 'интерактивный атлас'],
@@ -38,10 +35,10 @@ export const tabMetadata: Record<Tab, TabMeta> = {
   },
   examples: {
     id: 'examples',
-    title: loc('UWT Мини-вселенные', 'UWT Mini-universes'),
+    title: loc('Семь интерактивных моделей UWT', 'Seven interactive UWT models'),
     description: loc(
-      'Набор интерактивных визуализаторов в UWT: реляционные модели материи, электрона, ДНК и волновой функции с управлением параметров и демонстрацией вычислительных эффектов.',
-      'A set of interactive UWT visualizers: relational models of matter, the electron, DNA, and the wave function, with parameter controls and demonstrations of computational effects.',
+      'Нагрей образец, сдвинь частицу или проследи за импульсом в нейросети. Сравни, как меняются связи в семи моделях UWT.',
+      'Heat a sample, move a particle or follow a pulse through a neural network. Compare how connections change in seven UWT models.',
     ),
     keywords: loc(
       ['интерактивные визуализаторы', 'мини-вселенные', 'миниатюрная модель материи', 'реляционные модели', 'интерактивная физика'],
@@ -50,10 +47,10 @@ export const tabMetadata: Record<Tab, TabMeta> = {
   },
   act: {
     id: 'act',
-    title: loc('UWT · АКТ / Balansis', 'UWT · ACT / Balansis'),
+    title: loc('Ошибки округления и компенсация в Balansis · UWT', 'Rounding errors and compensation in Balansis · UWT'),
     description: loc(
-      'Практика компенсационной точной арифметики и теории АКТ в связке с Unified Whole Theory: связь теории, устойчивости и вычислительных моделей.',
-      'Absolute Compensation Theory (ACT) and compensated arithmetic in practice, paired with Unified Whole Theory: the link between theory, stability, and computational models.',
+      'Что произойдёт, если к большому числу прибавить единицу и вычесть исходное число? Сравни обычное сложение и сложение с компенсацией.',
+      'What happens when you add one to a large number and subtract the original number? Compare ordinary and compensated summation.',
     ),
     keywords: loc(
       ['АКТ', 'Balansis', 'компенсационная арифметика', 'устойчивые вычисления', 'методы численной проверки', 'UWT'],
@@ -62,10 +59,10 @@ export const tabMetadata: Record<Tab, TabMeta> = {
   },
   bridge: {
     id: 'bridge',
-    title: loc('UWT · Связь АКТ и UWT', 'UWT · The ACT-UWT bridge'),
+    title: loc('Как связаны Balansis и UWT', 'How Balansis and UWT connect'),
     description: loc(
-      'Мост между АКТ / Balansis и Unified Whole Theory: единый взгляд на компенсацию, отношения и реляционные модели для единой теоретической рамки.',
-      'A bridge between ACT / Balansis and Unified Whole Theory: a unified view of compensation, relations, and relational models within a single theoretical frame.',
+      'UWT описывает связи между частями системы. Узнай, где при расчёте этих связей возникают ошибки округления и как Balansis помогает их учитывать.',
+      'UWT describes relations between parts of a system. See how rounding affects these calculations and how Balansis accounts for it.',
     ),
     keywords: loc(
       ['связь ACT и UWT', 'методологии расчета', 'компенсация ошибок', 'реляционные модели', 'физическая теория'],
@@ -74,10 +71,10 @@ export const tabMetadata: Record<Tab, TabMeta> = {
   },
   magicbrain: {
     id: 'magicbrain',
-    title: loc('MagicBrain в контексте UWT', 'MagicBrain in the context of UWT'),
+    title: loc('Связи и память в модели MagicBrain · UWT', 'Connections and memory in MagicBrain · UWT'),
     description: loc(
-      'Как MetaBrain и архитектура MAGIC интегрируются с Unified Whole Theory: визуализация связей, идеи когнитивного слоя и взаимосвязи с реляционными моделями.',
-      'How MetaBrain and the MAGIC architecture integrate with Unified Whole Theory: visualizing the connections, the ideas behind the cognitive layer, and the ties to relational models.',
+      'Как сеть сохраняет рисунок связей? Узнай, как в модели MagicBrain связаны активность нейронов, устойчивость связей и память.',
+      'How can a network retain a pattern of connections? Explore the links between neural activity, stable connections and memory in the MagicBrain model.',
     ),
     keywords: loc(
       ['MagicBrain', 'нейросетевые модели', 'когнитивный слой', 'рефлексивный интеллект', 'связь с UWT'],
@@ -86,22 +83,22 @@ export const tabMetadata: Record<Tab, TabMeta> = {
   },
   graph: {
     id: 'graph',
-    title: loc('Полный граф экосистемы UWT', 'Full UWT ecosystem graph'),
+    title: loc('Карта исследований UWT, Balansis, MagicBrain и ANU', 'UWT, Balansis, MagicBrain and ANU research map'),
     description: loc(
-      'Интерактивный граф зависимостей и взаимосвязей между репозиториями, сервисами и компонентами dev-стека в одном экране.',
-      'An interactive full-stack graph of dependencies and links between repositories, services, and components in one view.',
+      'Посмотри, как связаны четыре проекта. На карте можно проследить путь от численных расчётов до взаимодействия агентов.',
+      'Follow four connected research projects on a map, from numerical calculations to interactions between agents.',
     ),
     keywords: loc(
-      ['полный граф', 'экосистема UWT', 'зависимости', 'репозитории', 'инфраструктура'],
-      ['full graph', 'UWT ecosystem', 'dependencies', 'repositories', 'infrastructure'],
+      ['граф', 'UWT', 'Balansis', 'MagicBrain', 'ANU'],
+      ['research graph', 'UWT', 'Balansis', 'MagicBrain', 'ANU'],
     ),
   },
   donate: {
     id: 'donate',
     title: loc('Поддержать проект UWT', 'Support the UWT project'),
     description: loc(
-      'Поддержите развитие атласа Unified Whole Theory: развитие визуализаторов, монографии и научно-исследовательской инфраструктуры проекта.',
-      'Support the development of the Unified Whole Theory atlas: the visualizers, the monograph, and the project’s research infrastructure.',
+      'Поддержка UWT помогает развивать интерактивные модели, проводить вычислительные эксперименты и готовить монографию к публикации.',
+      'Support for UWT helps develop interactive models, run numerical experiments and prepare the monograph for publication.',
     ),
     keywords: loc(
       ['поддержать UWT', 'донат', 'развитие проекта', 'научная визуализация', 'исследовательская инфраструктура'],
@@ -110,10 +107,10 @@ export const tabMetadata: Record<Tab, TabMeta> = {
   },
   monograph: {
     id: 'monograph',
-    title: loc('Монография Unified Whole Theory', 'The Unified Whole Theory monograph'),
+    title: loc('Теория Единого Целого · Монография UWT', 'Unified Whole Theory · UWT monograph'),
     description: loc(
-      'Полный текст и структура монографии Теории Единого Целого на сайте UWT: формулы, определения, определения и связки с визуальными моделями.',
-      'The full text and structure of the Unified Whole Theory monograph on the UWT site: formulas, definitions, and links to the visual models.',
+      'Полный текст монографии UWT на русском языке. Выбери главу в оглавлении и открой пояснения к обозначениям в формулах.',
+      'Read the full UWT monograph in Russian. Choose a chapter in the table of contents and explore the symbols used in the equations.',
     ),
     keywords: loc(
       ['монография Unified Whole Theory', 'ТЕЦ', 'теория единого целого', 'научная публикация', 'формулы и определения'],
@@ -123,7 +120,7 @@ export const tabMetadata: Record<Tab, TabMeta> = {
 }
 
 export function tabFromPath(pathname: string): Tab {
-  const normalizedPath = pathname.replace(/\/+$/, '') || '/'
+  const normalizedPath = pathname.replace(/\/+$/, '') + '/'
   const matchedEntry = Object.entries(tabPaths).find(([, path]) => path === normalizedPath)
 
   return matchedEntry ? (matchedEntry[0] as Tab) : 'home'
@@ -131,11 +128,11 @@ export function tabFromPath(pathname: string): Tab {
 
 export const navigationTabs: { id: Tab; label: Localized; caption: Localized }[] = [
   { id: 'home', label: loc('Главная', 'Home'), caption: loc('17 слайдов', '17 slides') },
-  { id: 'examples', label: loc('Мини-вселенные', 'Mini-universes'), caption: loc('задачи и модели', 'tasks and models') },
+  { id: 'examples', label: loc('Симуляции', 'Simulations'), caption: loc('задачи и модели', 'tasks and models') },
   { id: 'act', label: loc('АКТ / Balansis', 'ACT / Balansis'), caption: loc('компенсация', 'compensation') },
   { id: 'bridge', label: loc('АКТ + UWT', 'ACT + UWT'), caption: loc('связь теорий', 'the bridge') },
   { id: 'magicbrain', label: loc('MagicBrain', 'MagicBrain'), caption: loc('MetaBrain', 'MetaBrain') },
-  { id: 'graph', label: loc('Граф', 'Graph'), caption: loc('экосистема и зависимости', 'ecosystem and dependencies') },
+  { id: 'graph', label: loc('Граф', 'Graph'), caption: loc('связи проектов', 'research projects') },
   { id: 'donate', label: loc('Поддержать', 'Support'), caption: loc('донат UWT', 'donate to UWT') },
   { id: 'monograph', label: loc('Монография', 'Monograph'), caption: loc('полный LaTeX', 'full LaTeX text') },
 ]
@@ -143,8 +140,15 @@ export const navigationTabs: { id: Tab; label: Localized; caption: Localized }[]
 /** Client-side SPA navigation: push a new path and let App's popstate listener re-render + re-apply SEO. */
 export function navigateToTab(tab: Tab) {
   const nextPath = tabPaths[tab]
-  if (window.location.pathname !== nextPath || window.location.search) {
-    window.history.pushState({}, '', nextPath)
+  const { pathname, search } = window.location
+  if (pathname !== nextPath) {
+    const lang = new URLSearchParams(search).get('lang')
+    // Normalising a legacy URL keeps its entire query. On another page,
+    // model and donation status belong to the previous route.
+    const query = tabFromPath(pathname) === tab
+      ? search
+      : lang === 'en' || lang === 'ru' ? '?lang=' + lang : ''
+    window.history.pushState({}, '', nextPath + query)
     window.dispatchEvent(new PopStateEvent('popstate'))
   }
   window.scrollTo({ top: 0, behavior: 'smooth' })

@@ -52,6 +52,12 @@ def test_linear_forecast_continues_linear_trend():
     assert linear_forecast([1, 3, 5], horizon=2) == [7.0, 9.0]
 
 
+def test_linear_forecast_preserves_small_slope_on_shifted_time_series():
+    baseline = 2.0**50
+    series = [baseline + i / 4 for i in range(4)]
+    assert linear_forecast(series, horizon=2) == [baseline + 1, baseline + 1.25]
+
+
 def test_forecast_observables_shape():
     cfg = UWTConfig(n_parts=8, steps=8, forecast_horizon=4, seed=4)
     forecast = forecast_observables(cfg)

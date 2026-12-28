@@ -1,95 +1,140 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Pause, Play, RotateCcw, Zap, StepForward } from 'lucide-react'
+import { count, createMatter, phases, presets, step, type Phase } from '../lib/matter'
+import { projectMatter } from '../lib/viewport'
+import { useLang } from '../i18n/language'
 import { RangeControl } from './RangeControl'
 
-type Phase = 'solid' | 'liquid' | 'gas'
-
-const phaseLabels: Record<Phase, string> = {
-  solid: 'твёрдое тело',
-  liquid: 'жидкость',
-  gas: 'газ',
+type Matter = ReturnType<typeof createMatter>
+function measure(m:Matter) {
+  return {
+    contacts:m.contacts.length/2,
+    energy:m.energy.toFixed(3),
+    average:m.averageContacts.toFixed(2),
+    time:m.time.toFixed(2),
+    series:m.history.map((n,i)=>[i*3.1,68-Math.min(65,n*.116)].join(',')).join(' '),
+  }
 }
 
-function phaseParams(phase: Phase) {
-  if (phase === 'solid') return { jitter: 1.2, bond: 13, speed: 0.18, cohesion: 92 }
-  if (phase === 'liquid') return { jitter: 5.5, bond: 17, speed: 0.62, cohesion: 58 }
-  return { jitter: 13, bond: 10, speed: 1.25, cohesion: 18 }
-}
-
-export function MatterAtomsSimulation({ embedded = false }: { embedded?: boolean }) {
-  const [phase, setPhase] = useState<Phase>('solid')
-  const [temperature, setTemperature] = useState(28)
-  const [time, setTime] = useState(0)
-  const params = phaseParams(phase)
-
-  const atoms = useMemo(() => {
-    const grid = 7
-    return Array.from({ length: grid * grid }).map((_, i) => {
-      const row = Math.floor(i / grid)
-      const col = i % grid
-      const wave = Math.sin(time * params.speed + i * 1.7) * params.jitter * (temperature / 50)
-      const swirl = Math.cos(time * params.speed * 0.8 + i) * params.jitter * 0.55 * (temperature / 50)
-      return {
-        id: i,
-        x: 12 + col * 12 + (phase === 'solid' ? wave * 0.22 : wave),
-        y: 12 + row * 12 + (phase === 'solid' ? swirl * 0.22 : swirl),
-        energy: Math.min(100, temperature + (i * 7) % 28),
-      }
-    })
-  }, [phase, temperature, time, params.jitter, params.speed])
-
-  const bonds = useMemo(() => {
-    const result: { a: number; b: number; d: number }[] = []
-    for (let i = 0; i < atoms.length; i += 1) {
-      for (let j = i + 1; j < atoms.length; j += 1) {
-        const d = Math.hypot(atoms[i].x - atoms[j].x, atoms[i].y - atoms[j].y)
-        if (d < params.bond) result.push({ a: i, b: j, d })
-      }
+export function MatterAtomsSimulation() {
+  const ru=useLang().lang==='ru'
+  const [phase,setPhase]=useState<Phase>('solid')
+  const [running,run]=useState(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [temperature,heat]=useState(presets.solid.temperature)
+  const [initial]=useState(()=>createMatter('solid'))
+  const [metrics,read]=useState(()=>measure(initial))
+  const [selected,select]=useState(112)
+  const model=useRef(initial)
+  const angle=useRef({x:-.53,y:.36})
+  const start=useRef<{x:number;y:number;dx:number;dy:number}|null>(null)
+  const canvas=useRef<HTMLCanvasElement>(null)
+  const points=useRef<ReturnType<typeof projectMatter>>([])
+  const draw=useRef<()=>void>(()=>{})
+  const labels=ru?['Кристалл','Жидкость','Газ']:['Crystal','Liquid','Gas']
+  const excite=(atom:number)=>{
+    select(atom)
+    model.current.excite(atom)
+    // Even in a paused experiment show the first response to the pulse.
+    for(let i=0;i<11;i++)model.current.tick(temperature)
+    draw.current()
+  }
+  const reset=(type:Phase)=>{
+    setPhase(type)
+    select(112)
+    heat(presets[type].temperature)
+    model.current=createMatter(type)
+    angle.current={x:-.53,y:.36}
+    draw.current()
+  }
+  useEffect(()=>{
+    const target=canvas.current
+    let id=0,last=0,lag=0,lastRead=0,visible=false
+    const paint=()=>{
+      points.current=projectMatter(target,model.current,angle.current.x,angle.current.y,selected)
     }
-    return result
-  }, [atoms, params.bond])
-
-  const relationEnergy = Math.round(atoms.reduce((sum, atom) => sum + atom.energy, 0) / atoms.length)
-  const stability = Math.max(0, Math.round(params.cohesion - temperature * (phase === 'solid' ? 0.2 : phase === 'liquid' ? 0.35 : 0.55)))
-
-  return (
-    <section className={embedded ? 'matterLab embeddedVisualizer visualizerShell' : 'matterLab visualizerShell'}>
-      <div className="sectionHeader compact visualizerHeader">
-        <p className="kicker">Симуляция вещества</p>
-        <h2>Атомы как реляционная структура</h2>
-        <p>В UWT вещество можно показать как устойчивую сеть отношений между частями: при нагреве связи ослабевают, расстояния меняются, устойчивость падает.</p>
+    draw.current=()=>{paint();read(measure(model.current))}
+    function frame(now:number){
+      const dt=last?Math.min(.06,(now-last)/1000):0
+      last=now
+      lag+=dt
+      while(lag>=step){model.current.tick(temperature);lag-=step}
+      if(!start.current)angle.current.x+=.065*dt
+      paint()
+      if(now-lastRead>108){read(measure(model.current));lastRead=now}
+      id=requestAnimationFrame(frame)
+    }
+    const view=new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting
+      if(visible&&running){last=0;id=requestAnimationFrame(frame)}
+      else cancelAnimationFrame(id)
+    })
+    const resize=new ResizeObserver(draw.current)
+    resize.observe(target)
+    view.observe(target)
+    draw.current()
+    return ()=>{resize.disconnect();view.disconnect();cancelAnimationFrame(id)}
+  },[running,selected,temperature])
+  return <section className="atomLab" aria-label={ru?'Симуляция вещества':'Matter simulation'}>
+    <div className="chamber">
+      <canvas ref={canvas} className="matterView" tabIndex={0}
+        aria-label={ru?'Поверни образец стрелками. Нажми пробел, чтобы дать частице импульс.':'Rotate the sample with the arrow keys. Press Space to give a particle a pulse.'}
+        onPointerDown={e=>{
+          start.current={x:e.clientX,y:e.clientY,dx:angle.current.x,dy:angle.current.y}
+          e.currentTarget.setPointerCapture(e.pointerId)
+        }}
+        onPointerMove={e=>{
+          const a=start.current
+          if(!a)return
+          angle.current={x:a.dx+(e.clientX-a.x)*.009,y:a.dy+(e.clientY-a.y)*.009}
+          draw.current()
+        }}
+        onPointerCancel={()=>{start.current=null}}
+        onPointerUp={e=>{
+          const a=start.current
+          start.current=null
+          if(!a||Math.hypot(a.x-e.clientX,a.y-e.clientY)>5)return
+          const rect=e.currentTarget.getBoundingClientRect()
+          const particle=[...points.current].reverse().find(p=>Math.hypot(p.x+rect.left-e.clientX,p.y+rect.top-e.clientY)<Math.max(11,p.r+5))
+          if(particle)excite(particle.atom)
+        }}
+        onKeyDown={e=>{
+          if(e.key===' ')excite(selected)
+          else if(e.key==='ArrowLeft'||e.key==='ArrowRight')angle.current.x+=e.key==='ArrowLeft'?-.2:.2
+          else if(e.key==='ArrowUp'||e.key==='ArrowDown')angle.current.y+=e.key==='ArrowUp'?-.2:.2
+          else return
+          e.preventDefault()
+          draw.current()
+        }}/>
+      <span className="telemetry">{count} {ru?'частиц':'particles'} · t = {metrics.time}</span>
+      <span className="viewportHelp">{ru?'Потяни, чтобы повернуть · Нажми на частицу для импульса':'Drag to orbit · Tap a particle to pulse'}</span>
+    </div>
+    <aside className="materialPanel">
+      <h2>{ru?'Вещество':'Matter'}</h2>
+      <p>{ru?'Нагрей образец. Как изменится среднее число соседей у каждой частицы?':'Heat the sample. How does the average number of neighbours per particle change?'}</p>
+      <div className="phaseSwitch">
+        {phases.map((item,i)=><button key={item} aria-pressed={phase===item} onClick={()=>reset(item)}>{labels[i]}</button>)}
       </div>
-
-      <div className="visualizerGrid matterGrid">
-        <div className="matterControls glass visualizerControls">
-          <label>Фаза вещества<span>Выбирает тип устойчивости: твёрдое — сильные связи, жидкость — текучие, газ — слабые и редкие.</span></label>
-          <div className="phaseButtons">
-            {(['solid', 'liquid', 'gas'] as Phase[]).map((item) => <button key={item} type="button" className={phase === item ? 'active' : ''} onClick={() => setPhase(item)}>{phaseLabels[item]}</button>)}
-          </div>
-          <label>Температура <strong>{temperature}</strong><span>Увеличивает амплитуду движения атомов; при росте температуры связи становятся менее устойчивыми.</span><RangeControl min={5} max={100} value={temperature} onChange={setTemperature} /></label>
-          <label>Внутреннее время <strong>{time.toFixed(1)}</strong><span>Сдвигает состояние системы; показывает, как отношения атомов меняются изнутри.</span><RangeControl min={0} max={40} step={0.1} value={time} onChange={setTime} /></label>
-          <div className="formulaBox">вещество = устойчивые отношения атомов</div>
-        </div>
-
-        <div className="matterStage visualizerStage">
-          <svg viewBox="0 0 100 100" className="matterSvg" role="img" aria-label="Симуляция атомов вещества">
-            <defs>
-              <radialGradient id="atomGlow"><stop offset="0" stopColor="#f4f1e8" /><stop offset="0.55" stopColor="#ffb347" /><stop offset="1" stopColor="#2f80ed" /></radialGradient>
-            </defs>
-            {bonds.map((bond, i) => {
-              const a = atoms[bond.a]
-              const b = atoms[bond.b]
-              return <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} className="atomBond" opacity={Math.max(0.12, 1 - bond.d / params.bond)} />
-            })}
-            {atoms.map((atom) => <circle key={atom.id} cx={atom.x} cy={atom.y} r={phase === 'gas' ? 1.7 : 2.25} className="atomDot" />)}
-          </svg>
-          <div className="metricsGrid matterMetrics">
-            <div title="Текущий режим вещества как тип реляционной устойчивости."><small>Фаза</small><strong>{phaseLabels[phase]}</strong><span>тип связи атомов</span></div>
-            <div title="Количество атомных отношений, которые сейчас достаточно близки, чтобы считаться связями."><small>Связи</small><strong>{bonds.length}</strong><span>локальные отношения</span></div>
-            <div title="Средняя энергия атомной сети: выше при температуре и активном движении."><small>Энергия</small><strong>{relationEnergy}</strong><span>движение + связи</span></div>
-            <div title="Насколько структура сохраняет форму при текущей температуре и фазе."><small>Устойчивость</small><strong>{stability}%</strong><span>сохранение формы</span></div>
-          </div>
-        </div>
+      <label className="thermal">{ru?'Нагрев':'Heat'} <output>{temperature} / 100</output>
+        <RangeControl min={0} max={100} value={temperature} onChange={heat}/>
+      </label>
+      <div className="operator">
+        <button onClick={()=>run(v=>!v)}>{running?<Pause/>:<Play/>}{running?(ru?'Пауза':'Pause'):(ru?'Пуск':'Play')}</button>
+        <button onClick={()=>excite(selected)}><Zap/>{ru?'Импульс':'Pulse'}</button>
+        <button aria-label={ru?'Один шаг':'One step'} onClick={()=>{run(false);model.current.tick(temperature);draw.current()}}><StepForward/></button>
+        <button aria-label={ru?'Сбросить образец':'Reset sample'} onClick={()=>reset(phase)}><RotateCcw/></button>
       </div>
-    </section>
-  )
+      <div className="contactHeading">{ru?'Контакты':'Contacts'} <strong>{metrics.contacts}</strong></div>
+      <svg className="contactTrace" role="img" aria-label={ru?'Число пар с расстоянием меньше 1,32':'Pairs closer than 1.32'} viewBox="0 0 300 72" preserveAspectRatio="none">
+        <path d="M0 6H300 M0 36H300 M0 66H300" stroke="#6be5ff36" fill="none"/>
+        <polyline points={metrics.series} fill="none" stroke="currentColor" strokeWidth="2"/>
+      </svg>
+      <dl className="gauges">
+        <div><dt>{ru?'Соседей в среднем':'Mean neighbours'}</dt><dd>{metrics.average}</dd></div>
+        <div><dt>{ru?'Кинетическая энергия на частицу':'Kinetic energy per particle'}</dt><dd>{metrics.energy}</dd></div>
+      </dl>
+      <details><summary>{ru?'Как устроена модель':'About this model'}</summary>
+        <p>{ru?'В каждом режиме свои начальная плотность и нагрев. Нагрев задаёт скорость, к которой стремятся частицы. Расстояние r измеряется в условных единицах. При r < 1 частицы отталкиваются, от 1 до 1,5 притягиваются. Модель считает пару контактом при r < 1,32. Этот учебный опыт не доказывает гипотезу UWT.':'Each mode sets an initial density and heat level. Heat sets a target speed. Distances use model units. Particles repel at r < 1 and attract between 1 and 1.5. A pair counts as a contact when r < 1.32. This teaching model cannot verify the UWT hypothesis.'}</p>
+      </details>
+    </aside>
+  </section>
 }

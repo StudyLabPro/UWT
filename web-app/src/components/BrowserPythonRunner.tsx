@@ -134,13 +134,13 @@ function parsePythonResult(result: unknown): PythonRunResult {
 function fallbackHint(message: string, needsBalansis: boolean, needsMagicBrain: boolean) {
   const lower = message.toLowerCase()
   if (lower.includes('pyodide') || lower.includes('cdn') || lower.includes('failed to fetch') || lower.includes('не удалось загрузить')) {
-    return 'Fallback: проверьте интернет/CDN Pyodide или запустите пример позже. Базовые визуализаторы работают без Python runtime.'
+    return 'Не удалось загрузить Python. Проверь подключение и попробуй ещё раз. Симуляции работают и без Python.'
   }
   if (needsMagicBrain && (lower.includes('magicbrain') || lower.includes('micropip') || lower.includes('install'))) {
-    return 'Fallback: MagicBrain может требовать wheel/зависимости, недоступные в Pyodide. Используйте визуальную SNN-демонстрацию или облегчённые Balansis/Python-примеры.'
+    return 'В браузере могут быть недоступны пакеты, нужные для MagicBrain. Модель нейросети по-прежнему работает.'
   }
   if (needsBalansis && (lower.includes('balansis') || lower.includes('micropip') || lower.includes('install'))) {
-    return 'Fallback: Balansis не установился в браузере. Проверьте сеть или запустите код локально через pip install balansis==1.0.0.'
+    return 'Не удалось загрузить Balansis. Проверь подключение или запусти пример локально с пакетом balansis==1.0.0.'
   }
   return ''
 }
@@ -202,7 +202,7 @@ export function BrowserPythonRunner({ code, needsBalansis = false, needsMagicBra
       }
       setState('running')
       const result = parsePythonResult(await withTimeout(pyodide.runPythonAsync(wrapCode(code)), 15000))
-      setStdout(result.stdout || 'Код выполнен без stdout.')
+      setStdout(result.stdout || 'Программа завершилась без вывода.')
       setStderr(result.stderr)
       setDurationMs(Math.round(performance.now() - startedAt))
       setState(result.stderr ? 'error' : 'ready')
@@ -241,7 +241,7 @@ export function BrowserPythonRunner({ code, needsBalansis = false, needsMagicBra
         {copyState !== 'idle' && <span>Copied: {copyState}</span>}
       </div>
       <div className="runnerOutputGrid" aria-live="polite">
-        <pre className="runnerOutput"><strong>stdout</strong><code>{stdout || 'Stdout появится здесь после запуска.'}</code></pre>
+        <pre className="runnerOutput"><strong>stdout</strong><code>{stdout || 'Здесь появится вывод программы.'}</code></pre>
         <pre className={stderr ? 'runnerOutput error' : 'runnerOutput'}><strong>stderr</strong><code>{stderr || 'Ошибки и traceback появятся здесь.'}</code></pre>
       </div>
     </div>

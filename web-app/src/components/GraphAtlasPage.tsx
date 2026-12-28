@@ -1,10 +1,7 @@
-import { loc, useLang } from '../i18n/language'
+import { useLang } from '../i18n/language'
+import { tabMetadata } from '../data/navigation'
 
-const pageTitle = loc('Полный граф экосистемы UWT', 'Full UWT ecosystem graph')
-const pageDescription = loc(
-  'Интерактивная карта зависимостей сервисов, репозиториев и слоёв инфраструктуры в одном окне.',
-  'Interactive map of service dependencies, repositories, and infrastructure layers in one view.',
-)
+const {title: pageTitle, description: pageDescription} = tabMetadata.graph
 
 export function GraphAtlasPage() {
   const { t } = useLang()

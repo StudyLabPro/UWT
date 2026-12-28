@@ -1,0 +1,1397 @@
+{
+  "protocol": "anchor-budget-v1",
+  "improvement": false,
+  "main": {
+    "sites": 36,
+    "refusals": 0,
+    "wins": 15,
+    "losses": 17,
+    "ties": 4,
+    "unique_exact": {
+      "extra": 36,
+      "repeat": 0
+    },
+    "mae_m": {
+      "extra": 0.6485409204788565,
+      "repeat": 0.646682264784318,
+      "extra_median": 2.616870506798323,
+      "repeat_median": 2.917359326977516
+    }
+  },
+  "equal_room_mae_m": {
+    "extra": 0.6485409204788566,
+    "repeat": 0.646682264784318,
+    "extra_median": 2.6168705067983224,
+    "repeat_median": 2.917359326977515
+  },
+  "rooms": [
+    {
+      "sites": 12,
+      "refusals": 0,
+      "wins": 5,
+      "losses": 4,
+      "ties": 3,
+      "unique_exact": {
+        "extra": 12,
+        "repeat": 0
+      },
+      "mae_m": {
+        "extra": 0.25454213459802194,
+        "repeat": 0.2581428381410087,
+        "extra_median": 1.479760250224502,
+        "repeat_median": 0.738455326816262
+      }
+    },
+    {
+      "sites": 12,
+      "refusals": 0,
+      "wins": 3,
+      "losses": 5,
+      "ties": 4,
+      "unique_exact": {
+        "extra": 12,
+        "repeat": 12
+      },
+      "mae_m": {
+        "extra": 0.39759546106309535,
+        "repeat": 0.3945251476360781,
+        "extra_median": 1.6257850287846,
+        "repeat_median": 1.658621143802679
+      }
+    },
+    {
+      "sites": 12,
+      "refusals": 0,
+      "wins": 6,
+      "losses": 5,
+      "ties": 1,
+      "unique_exact": {
+        "extra": 12,
+        "repeat": 0
+      },
+      "mae_m": {
+        "extra": 0.688958037312994,
+        "repeat": 0.6855846455394055,
+        "extra_median": 3.5128451622869945,
+        "repeat_median": 4.07353321289948
+      }
+    },
+    {
+      "sites": 12,
+      "refusals": 0,
+      "wins": 4,
+      "losses": 8,
+      "ties": 0,
+      "unique_exact": {
+        "extra": 12,
+        "repeat": 0
+      },
+      "mae_m": {
+        "extra": 1.0021225895255539,
+        "repeat": 0.9963193106725399,
+        "extra_median": 2.858006107883471,
+        "repeat_median": 3.9400894412168044
+      }
+    }
+  ],
+  "cases": {
+    "data_set/raw_data/environment0/data/1.65_4.68_1.20": {
+      "triangle": [
+        1,
+        5,
+        7
+      ],
+      "fourth": 3,
+      "height_m": 0.6092167792896115,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.0028057287962317545,
+        "repeat": 0.0028057287962317545,
+        "extra_median": 1.1462981949887405,
+        "repeat_median": 1.16370180501126
+      }
+    },
+    "data_set/raw_data/environment0/data/1.85_2.02_1.20": {
+      "triangle": [
+        1,
+        5,
+        7
+      ],
+      "fourth": 3,
+      "height_m": 0.6092167792896115,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 1.0617178785592873,
+        "repeat": 1.0617178785592873,
+        "extra_median": 2.433708071700904,
+        "repeat_median": 0.14870807170090394
+      }
+    },
+    "data_set/raw_data/environment0/data/3.26_1.25_1.20": {
+      "triangle": [
+        1,
+        5,
+        7
+      ],
+      "fourth": 3,
+      "height_m": 0.6092167792896115,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.19021402839495316,
+        "repeat": 0.2181143815841935,
+        "extra_median": 2.7706414842300937,
+        "repeat_median": 0.3906414842300947
+      }
+    },
+    "data_set/raw_data/environment0/data/4.57_4.77_1.20": {
+      "triangle": [
+        1,
+        5,
+        7
+      ],
+      "fourth": 3,
+      "height_m": 0.6092167792896115,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.012627939518568887,
+        "repeat": 0.01730834940520065,
+        "extra_median": 1.9445325664473154,
+        "repeat_median": 0.08546743355268482
+      }
+    },
+    "data_set/raw_data/environment0/data/4.64_4.48_1.20": {
+      "triangle": [
+        1,
+        5,
+        7
+      ],
+      "fourth": 3,
+      "height_m": 0.6092167792896115,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.22354869309182313,
+        "repeat": 0.21487635616404877,
+        "extra_median": 2.2707404938135793,
+        "repeat_median": 0.05074049381357959
+      }
+    },
+    "data_set/raw_data/environment0/data/4.69_6.84_1.20": {
+      "triangle": [
+        1,
+        5,
+        7
+      ],
+      "fourth": 3,
+      "height_m": 0.6092167792896115,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.042988485318328884,
+        "repeat": 0.042988485318328884,
+        "extra_median": 0.44106151520382264,
+        "repeat_median": 1.5489384847961771
+      }
+    },
+    "data_set/raw_data/environment0/data/4.75_7.14_1.20": {
+      "triangle": [
+        1,
+        5,
+        7
+      ],
+      "fourth": 3,
+      "height_m": 0.6092167792896115,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.1690366986657703,
+        "repeat": 0.17507782767179325,
+        "extra_median": 0.26554769890158214,
+        "repeat_median": 1.6844523010984176
+      }
+    },
+    "data_set/raw_data/environment0/data/4.82_7.43_1.20": {
+      "triangle": [
+        1,
+        5,
+        7
+      ],
+      "fourth": 3,
+      "height_m": 0.6092167792896115,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.22818751115587022,
+        "repeat": 0.22523542323282353,
+        "extra_median": 0.2225386257078319,
+        "repeat_median": 1.7474613742921679
+      }
+    },
+    "data_set/raw_data/environment0/data/5.45_8.79_1.20": {
+      "triangle": [
+        1,
+        5,
+        7
+      ],
+      "fourth": 3,
+      "height_m": 0.6092167792896115,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.3514671346145901,
+        "repeat": 0.4135121955572658,
+        "extra_median": 0.7198473326922326,
+        "repeat_median": 1.4748473326922324
+      }
+    },
+    "data_set/raw_data/environment0/data/5.78_2.38_1.20": {
+      "triangle": [
+        1,
+        5,
+        7
+      ],
+      "fourth": 3,
+      "height_m": 0.6092167792896115,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.3941452768830658,
+        "repeat": 0.40543535908713757,
+        "extra_median": 2.6743560798077732,
+        "repeat_median": 0.47435607980777306
+      }
+    },
+    "data_set/raw_data/environment0/data/7.89_10.64_1.20": {
+      "triangle": [
+        1,
+        5,
+        7
+      ],
+      "fourth": 3,
+      "height_m": 0.6092167792896115,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.10843585841703707,
+        "repeat": 0.07391470852269943,
+        "extra_median": 1.3155391158677165,
+        "repeat_median": 0.04946088413228367
+      }
+    },
+    "data_set/raw_data/environment0/data/7.90_10.94_1.20": {
+      "triangle": [
+        1,
+        5,
+        7
+      ],
+      "fourth": 3,
+      "height_m": 0.6092167792896115,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.2693303817607364,
+        "repeat": 0.2467273637930938,
+        "extra_median": 1.5523118233324307,
+        "repeat_median": 0.04268817666756952
+      }
+    },
+    "data_set/raw_data/environment1/data/0.90_3.90_0.95": {
+      "triangle": [
+        2,
+        5,
+        6
+      ],
+      "fourth": 1,
+      "height_m": 0.0,
+      "unique_exact": {
+        "repeat": true,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.21121415093388818,
+        "repeat": 0.21121415093388818,
+        "extra_median": 1.3040664129586617,
+        "repeat_median": 1.3040664129586617
+      }
+    },
+    "data_set/raw_data/environment1/data/0.91_3.60_0.95": {
+      "triangle": [
+        2,
+        5,
+        6
+      ],
+      "fourth": 1,
+      "height_m": 0.0,
+      "unique_exact": {
+        "repeat": true,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.16827783215362424,
+        "repeat": 0.1629442272891075,
+        "extra_median": 1.0819621784831541,
+        "repeat_median": 1.0819621784831541
+      }
+    },
+    "data_set/raw_data/environment1/data/0.91_4.80_0.95": {
+      "triangle": [
+        2,
+        5,
+        6
+      ],
+      "fourth": 1,
+      "height_m": 0.0,
+      "unique_exact": {
+        "repeat": true,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.4341015143639496,
+        "repeat": 0.4003929453158175,
+        "extra_median": 2.7683974431934253,
+        "repeat_median": 2.7683974431934253
+      }
+    },
+    "data_set/raw_data/environment1/data/1.05_1.21_0.95": {
+      "triangle": [
+        2,
+        5,
+        6
+      ],
+      "fourth": 1,
+      "height_m": 0.0,
+      "unique_exact": {
+        "repeat": true,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.36117517591967596,
+        "repeat": 0.36117517591967596,
+        "extra_median": 1.5396896657869839,
+        "repeat_median": 1.074689665786984
+      }
+    },
+    "data_set/raw_data/environment1/data/1.23_4.10_0.95": {
+      "triangle": [
+        2,
+        5,
+        6
+      ],
+      "fourth": 1,
+      "height_m": 0.0,
+      "unique_exact": {
+        "repeat": true,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.28890120975229117,
+        "repeat": 0.28890120975229117,
+        "extra_median": 1.335611318728104,
+        "repeat_median": 1.335611318728104
+      }
+    },
+    "data_set/raw_data/environment1/data/1.24_4.40_0.95": {
+      "triangle": [
+        2,
+        5,
+        6
+      ],
+      "fourth": 1,
+      "height_m": 0.0,
+      "unique_exact": {
+        "repeat": true,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.3865714881855663,
+        "repeat": 0.3908717151798319,
+        "extra_median": 1.8015576407305218,
+        "repeat_median": 1.7515576407305216
+      }
+    },
+    "data_set/raw_data/environment1/data/1.34_2.26_0.95": {
+      "triangle": [
+        2,
+        5,
+        6
+      ],
+      "fourth": 1,
+      "height_m": 0.0,
+      "unique_exact": {
+        "repeat": true,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.22559416070117422,
+        "repeat": 0.22394581887768394,
+        "extra_median": 0.5884861510078983,
+        "repeat_median": 0.8534861510078984
+      }
+    },
+    "data_set/raw_data/environment1/data/1.53_6.33_0.95": {
+      "triangle": [
+        2,
+        5,
+        6
+      ],
+      "fourth": 1,
+      "height_m": 0.0,
+      "unique_exact": {
+        "repeat": true,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.03064327672406142,
+        "repeat": 0.0336269840960266,
+        "extra_median": 2.6190002776235635,
+        "repeat_median": 2.4140002776235634
+      }
+    },
+    "data_set/raw_data/environment1/data/1.95_0.53_0.95": {
+      "triangle": [
+        2,
+        5,
+        6
+      ],
+      "fourth": 1,
+      "height_m": 0.0,
+      "unique_exact": {
+        "repeat": true,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.1248177336234102,
+        "repeat": 0.1305883756965729,
+        "extra_median": 2.6007206622349033,
+        "repeat_median": 2.4257206622349035
+      }
+    },
+    "data_set/raw_data/environment1/data/2.02_3.16_0.95": {
+      "triangle": [
+        2,
+        5,
+        6
+      ],
+      "fourth": 1,
+      "height_m": 0.0,
+      "unique_exact": {
+        "repeat": true,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.6663846368684432,
+        "repeat": 0.6587997245039205,
+        "extra_median": 0.1829833098915281,
+        "repeat_median": 0.6620166901084721
+      }
+    },
+    "data_set/raw_data/environment1/data/2.24_2.38_0.95": {
+      "triangle": [
+        2,
+        5,
+        6
+      ],
+      "fourth": 1,
+      "height_m": 0.0,
+      "unique_exact": {
+        "repeat": true,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.9063854174054913,
+        "repeat": 0.9063854174054913,
+        "extra_median": 1.1417008866292837,
+        "repeat_median": 1.6867008866292836
+      }
+    },
+    "data_set/raw_data/environment1/data/2.33_0.88_0.95": {
+      "triangle": [
+        2,
+        5,
+        6
+      ],
+      "fourth": 1,
+      "height_m": 0.0,
+      "unique_exact": {
+        "repeat": true,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.9670789361255681,
+        "repeat": 0.96545602666263,
+        "extra_median": 2.5452443981471777,
+        "repeat_median": 2.5452443981471777
+      }
+    },
+    "data_set/raw_data/environment2/data/1.45_5.96_1.32": {
+      "triangle": [
+        1,
+        5,
+        6
+      ],
+      "fourth": 2,
+      "height_m": 0.47864492576593837,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.2025722912638468,
+        "repeat": 0.20302267724005318,
+        "extra_median": 2.7058398385477656,
+        "repeat_median": 4.860839838547765
+      }
+    },
+    "data_set/raw_data/environment2/data/1.49_9.78_1.32": {
+      "triangle": [
+        1,
+        5,
+        6
+      ],
+      "fourth": 2,
+      "height_m": 0.47864492576593837,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 1.0576937332942915,
+        "repeat": 1.0605811841599984,
+        "extra_median": 6.436539492736458,
+        "repeat_median": 6.421539492736459
+      }
+    },
+    "data_set/raw_data/environment2/data/1.57_10.67_1.32": {
+      "triangle": [
+        1,
+        5,
+        6
+      ],
+      "fourth": 2,
+      "height_m": 0.47864492576593837,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 1.3860162941251506,
+        "repeat": 1.4130452223341479,
+        "extra_median": 5.691397144529169,
+        "repeat_median": 5.691397144529169
+      }
+    },
+    "data_set/raw_data/environment2/data/11.41_5.37_1.32": {
+      "triangle": [
+        1,
+        5,
+        6
+      ],
+      "fourth": 2,
+      "height_m": 0.47864492576593837,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 1.7967191782516703,
+        "repeat": 1.8010484955967123,
+        "extra_median": 0.6772120089407263,
+        "repeat_median": 0.6772120089407263
+      }
+    },
+    "data_set/raw_data/environment2/data/13.73_3.99_1.32": {
+      "triangle": [
+        1,
+        5,
+        6
+      ],
+      "fourth": 2,
+      "height_m": 0.47864492576593837,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.744840003013139,
+        "repeat": 0.7268244801366128,
+        "extra_median": 4.634290934680046,
+        "repeat_median": 4.614290934680047
+      }
+    },
+    "data_set/raw_data/environment2/data/18.68_2.95_1.32": {
+      "triangle": [
+        1,
+        5,
+        6
+      ],
+      "fourth": 2,
+      "height_m": 0.47864492576593837,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 1.3329387976624005,
+        "repeat": 1.3198828007347654,
+        "extra_median": 6.323416507499905,
+        "repeat_median": 6.323416507499905
+      }
+    },
+    "data_set/raw_data/environment2/data/2.77_5.32_1.32": {
+      "triangle": [
+        1,
+        5,
+        6
+      ],
+      "fourth": 2,
+      "height_m": 0.47864492576593837,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.020217587113490865,
+        "repeat": 0.020094516423881714,
+        "extra_median": 2.4592947829590077,
+        "repeat_median": 4.899294782959007
+      }
+    },
+    "data_set/raw_data/environment2/data/20.01_2.28_1.32": {
+      "triangle": [
+        1,
+        5,
+        6
+      ],
+      "fourth": 2,
+      "height_m": 0.47864492576593837,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 1.1029824103089076,
+        "repeat": 1.05569594592008,
+        "extra_median": 6.604333264712853,
+        "repeat_median": 6.519333264712854
+      }
+    },
+    "data_set/raw_data/environment2/data/3.96_5.27_1.32": {
+      "triangle": [
+        1,
+        5,
+        6
+      ],
+      "fourth": 2,
+      "height_m": 0.47864492576593837,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.19517519984282927,
+        "repeat": 0.1967581427673455,
+        "extra_median": 1.6309056304860006,
+        "repeat_median": 4.5509056304860005
+      }
+    },
+    "data_set/raw_data/environment2/data/7.56_5.30_1.32": {
+      "triangle": [
+        1,
+        5,
+        6
+      ],
+      "fourth": 2,
+      "height_m": 0.47864492576593837,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.12797854763978744,
+        "repeat": 0.12797854763978744,
+        "extra_median": 0.5377746827615049,
+        "repeat_median": 2.3172253172384956
+      }
+    },
+    "data_set/raw_data/environment2/data/8.15_5.40_1.32": {
+      "triangle": [
+        1,
+        5,
+        6
+      ],
+      "fourth": 2,
+      "height_m": 0.47864492576593837,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.04848831449271529,
+        "repeat": 0.04556865765735374,
+        "extra_median": 1.6105970135635843,
+        "repeat_median": 1.9694029864364149
+      }
+    },
+    "data_set/raw_data/environment2/data/9.94_5.60_1.32": {
+      "triangle": [
+        1,
+        5,
+        6
+      ],
+      "fourth": 2,
+      "height_m": 0.47864492576593837,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.2518740907476973,
+        "repeat": 0.2565150758621275,
+        "extra_median": 2.8425406460269134,
+        "repeat_median": 0.03754064602691365
+      }
+    },
+    "data_set/raw_data/environment3/data/1.67_9.33_1.20": {
+      "triangle": [
+        1,
+        4,
+        7
+      ],
+      "fourth": 5,
+      "height_m": 0.051506251947749444,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.47557625907872314,
+        "repeat": 0.47517895446296166,
+        "extra_median": 2.4921478689966357,
+        "repeat_median": 5.242147868996635
+      }
+    },
+    "data_set/raw_data/environment3/data/10.02_4.14_1.20": {
+      "triangle": [
+        1,
+        4,
+        7
+      ],
+      "fourth": 5,
+      "height_m": 0.051506251947749444,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.3509879986907727,
+        "repeat": 0.3528023314608113,
+        "extra_median": 3.6360691696128793,
+        "repeat_median": 5.111069169612879
+      }
+    },
+    "data_set/raw_data/environment3/data/10.58_3.93_1.20": {
+      "triangle": [
+        1,
+        4,
+        7
+      ],
+      "fourth": 5,
+      "height_m": 0.051506251947749444,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.01861685820141812,
+        "repeat": 0.02065401832909064,
+        "extra_median": 4.202753376103252,
+        "repeat_median": 5.327753376103252
+      }
+    },
+    "data_set/raw_data/environment3/data/2.57_9.33_1.20": {
+      "triangle": [
+        1,
+        4,
+        7
+      ],
+      "fourth": 5,
+      "height_m": 0.051506251947749444,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.6142751988603461,
+        "repeat": 0.6121028375976874,
+        "extra_median": 2.349312765740539,
+        "repeat_median": 4.329312765740539
+      }
+    },
+    "data_set/raw_data/environment3/data/3.49_7.65_1.20": {
+      "triangle": [
+        1,
+        4,
+        7
+      ],
+      "fourth": 5,
+      "height_m": 0.051506251947749444,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.5675274429139652,
+        "repeat": 0.5593652869744794,
+        "extra_median": 1.5974421859613628,
+        "repeat_median": 2.127442185961364
+      }
+    },
+    "data_set/raw_data/environment3/data/3.57_8.54_1.20": {
+      "triangle": [
+        1,
+        4,
+        7
+      ],
+      "fourth": 5,
+      "height_m": 0.051506251947749444,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.41403195078452093,
+        "repeat": 0.4160646934024168,
+        "extra_median": 2.1801376800605325,
+        "repeat_median": 3.1801376800605325
+      }
+    },
+    "data_set/raw_data/environment3/data/6.23_4.73_1.20": {
+      "triangle": [
+        1,
+        4,
+        7
+      ],
+      "fourth": 5,
+      "height_m": 0.051506251947749444,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 1.0903274095308895,
+        "repeat": 1.0835229636515242,
+        "extra_median": 1.4887199002677898,
+        "repeat_median": 1.6287199002677903
+      }
+    },
+    "data_set/raw_data/environment3/data/7.42_4.63_1.20": {
+      "triangle": [
+        1,
+        4,
+        7
+      ],
+      "fourth": 5,
+      "height_m": 0.051506251947749444,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.1707018996321974,
+        "repeat": 0.15480398662721928,
+        "extra_median": 1.823674617586259,
+        "repeat_median": 3.0986746175862585
+      }
+    },
+    "data_set/raw_data/environment3/data/9.28_5.76_1.20": {
+      "triangle": [
+        1,
+        4,
+        7
+      ],
+      "fourth": 5,
+      "height_m": 0.051506251947749444,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.05013729455979865,
+        "repeat": 0.03993981823812298,
+        "extra_median": 2.857036224254268,
+        "repeat_median": 4.132036224254268
+      }
+    },
+    "data_set/raw_data/environment3/data/9.48_4.41_1.20": {
+      "triangle": [
+        1,
+        4,
+        7
+      ],
+      "fourth": 5,
+      "height_m": 0.051506251947749444,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.05606369347497431,
+        "repeat": 0.05944460433022147,
+        "extra_median": 3.3724622461752176,
+        "repeat_median": 4.492462246175218
+      }
+    },
+    "data_set/raw_data/environment3/data/9.87_8.32_1.20": {
+      "triangle": [
+        1,
+        4,
+        7
+      ],
+      "fourth": 5,
+      "height_m": 0.051506251947749444,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 8.08644176351236,
+        "repeat": 8.05563008244716,
+        "extra_median": 5.744606117104079,
+        "repeat_median": 3.7896061171040794
+      }
+    },
+    "data_set/raw_data/environment3/data/9.88_8.62_1.20": {
+      "triangle": [
+        1,
+        4,
+        7
+      ],
+      "fourth": 5,
+      "height_m": 0.051506251947749444,
+      "unique_exact": {
+        "repeat": false,
+        "extra": true
+      },
+      "error_m": {
+        "extra": 0.13078330506668223,
+        "repeat": 0.12632215054878415,
+        "extra_median": 2.5517111427388386,
+        "repeat_median": 4.821711142738838
+      }
+    }
+  },
+  "sha256": {
+    "data_set/raw_data/environment0/data/1.65_4.68_1.20/ch1_A1.csv": "39bf6d1beef9935097d41de47ccedaafa3daf60cea1c624932c19676f279a00a",
+    "data_set/raw_data/environment0/data/1.65_4.68_1.20/ch1_A2.csv": "e1a50f38e519e773168ca94e27f6cab8828823fe3125fc5210716682272fb660",
+    "data_set/raw_data/environment0/data/1.65_4.68_1.20/ch1_A3.csv": "44449e969f3781e5a04332985587949fe42af93c68ce22cfa33410f28c658725",
+    "data_set/raw_data/environment0/data/1.65_4.68_1.20/ch1_A4.csv": "57ba294a67e266915000c25a1f0ed2ecc893881ce24498bff079dd5314df7796",
+    "data_set/raw_data/environment0/data/1.65_4.68_1.20/ch1_A5.csv": "9367f7c9c5d3cf725cad7430bdf5c3d306518f9974ed7ec291cd4f90d563483a",
+    "data_set/raw_data/environment0/data/1.65_4.68_1.20/ch1_A6.csv": "2f0340b247eef26be11a833b773ef8a937ce87ba42b0c526c5b115cfc818778d",
+    "data_set/raw_data/environment0/data/1.65_4.68_1.20/ch1_A7.csv": "cb50fd77262aa5b07852b4ccf47d0a2da36ecd4dbae3c5c351384f57301e7915",
+    "data_set/raw_data/environment0/data/1.65_4.68_1.20/ch1_A8.csv": "bffe6fc4e057b1bbf3994c9d1941b581550f41cc466848404670d58891ac1884",
+    "data_set/raw_data/environment0/data/1.85_2.02_1.20/ch1_A1.csv": "f938c83f69a04a2d4bf8af1a4566ff1a6e26f0cdd2a437835a0f035bb9de7aeb",
+    "data_set/raw_data/environment0/data/1.85_2.02_1.20/ch1_A2.csv": "636eb16184b66bf169a6a6734d1d56fa004e151e9c9c03ac4b4c3b1c7099d864",
+    "data_set/raw_data/environment0/data/1.85_2.02_1.20/ch1_A3.csv": "f46aaf2f5a76039a7d9f04aab384451c754f5b904b9ce6094395b1f44bfa94f2",
+    "data_set/raw_data/environment0/data/1.85_2.02_1.20/ch1_A4.csv": "1ddf2cbf234e300656eef4589cc508ad1780d1e72b26de59b49edb05e43e6682",
+    "data_set/raw_data/environment0/data/1.85_2.02_1.20/ch1_A5.csv": "e13decd9eef3289d9efcade047a5bcc8a1ce8a9f737d36274890acbe2b980159",
+    "data_set/raw_data/environment0/data/1.85_2.02_1.20/ch1_A6.csv": "395fc6f2eb3ebd512a36d90dddad376dd8fa1482950d738fb2da9f540cf94efb",
+    "data_set/raw_data/environment0/data/1.85_2.02_1.20/ch1_A7.csv": "5f5a69e55492ce426190e39e63f74290283ce855e699361c75aead92af8beca5",
+    "data_set/raw_data/environment0/data/1.85_2.02_1.20/ch1_A8.csv": "c02b345af8071a42dd6e471d5b5aee2fe6dc2de7cfcbdc5920782830f2326e49",
+    "data_set/raw_data/environment0/data/3.26_1.25_1.20/ch1_A1.csv": "857d2836d8ac48c413fc02760903f17e211379a4ca4200b4d329a2118eade16c",
+    "data_set/raw_data/environment0/data/3.26_1.25_1.20/ch1_A2.csv": "a822bbc13d9da4b8bbdac470fe6d6dcc9ec80d760c1549da9fa28faff82ae078",
+    "data_set/raw_data/environment0/data/3.26_1.25_1.20/ch1_A3.csv": "f87fb07a8c195c694d203265fd0f6dbb8c52ec12520933734c1dcdce0ef01e7f",
+    "data_set/raw_data/environment0/data/3.26_1.25_1.20/ch1_A4.csv": "35650be416403bce446133ae3f439ab6146cfd52d19bb3daae50e0f04ff03209",
+    "data_set/raw_data/environment0/data/3.26_1.25_1.20/ch1_A5.csv": "a5645c13dcb05a88bc0a7251b7b079b64ef374c3d4f8d2db17883873d6352108",
+    "data_set/raw_data/environment0/data/3.26_1.25_1.20/ch1_A6.csv": "94d9a2147a5b4ac9e47c33775b5df1a4268c21e9257275cc16af9f0eb52d7cb2",
+    "data_set/raw_data/environment0/data/3.26_1.25_1.20/ch1_A7.csv": "0cde338f95e11801a41dbf8911b5e8a522f965149135dd308477151d874ad1df",
+    "data_set/raw_data/environment0/data/3.26_1.25_1.20/ch1_A8.csv": "d8e7d837984dbe5c76076a73b3bad5c33de657517cea49bb62cd0bc41393e0ca",
+    "data_set/raw_data/environment0/data/4.57_4.77_1.20/ch1_A1.csv": "10282cf473d0982aaf7974d60baaba0522373d3000b6bd89fcb6fdd3587faecb",
+    "data_set/raw_data/environment0/data/4.57_4.77_1.20/ch1_A2.csv": "9a287c4259620143e514dc2f83aaf1bca5cef41b681a4070ad8d5d027477e1cb",
+    "data_set/raw_data/environment0/data/4.57_4.77_1.20/ch1_A3.csv": "00e26a07a32c48643b5304a0f7f7aebb5b630331bb2ffaa387e3ba16be87dd2e",
+    "data_set/raw_data/environment0/data/4.57_4.77_1.20/ch1_A4.csv": "5805551512c02e6514a907e6b29c75bc4ec9f261b6f50154831edf19dad922b2",
+    "data_set/raw_data/environment0/data/4.57_4.77_1.20/ch1_A5.csv": "9859124a90e36c0722a5e767c3d472c49c75760c1ede332e0b2ebbe91cd475d3",
+    "data_set/raw_data/environment0/data/4.57_4.77_1.20/ch1_A6.csv": "bbbe611e85bb3d45f70a98ce37aa228037ebb7a03b9ab7a1b83e5aa102978454",
+    "data_set/raw_data/environment0/data/4.57_4.77_1.20/ch1_A7.csv": "feae507ac8330cebdb4c54a2134e1f0707123867d60f29708aa2d12006cfc5c1",
+    "data_set/raw_data/environment0/data/4.57_4.77_1.20/ch1_A8.csv": "29f3806e5cc18d21c474c1be8abb5e37ae2b6ba95c76cc8f8d5ba5e872279310",
+    "data_set/raw_data/environment0/data/4.64_4.48_1.20/ch1_A1.csv": "5a0637fb18ea5bfb2d526f882cfb30be958b5a8a1db07f36d9fad9076edbf584",
+    "data_set/raw_data/environment0/data/4.64_4.48_1.20/ch1_A2.csv": "f7f88936ef5baa95dca53eccd848f1f81014fb53170c8f94557a9ba0598e6183",
+    "data_set/raw_data/environment0/data/4.64_4.48_1.20/ch1_A3.csv": "ee91dae42fe5dd250e8692594e0005862d2248bebdcbbb8f8346cf4acb75fde8",
+    "data_set/raw_data/environment0/data/4.64_4.48_1.20/ch1_A4.csv": "99f136e303db899b318a4fa2955a2de24f71d693c62bf2b59b1a4d76713acec6",
+    "data_set/raw_data/environment0/data/4.64_4.48_1.20/ch1_A5.csv": "d2c95389145dab7e929d86042ae6a6d59aacffca6f4b2d3f0cd5aa70bbc99ddf",
+    "data_set/raw_data/environment0/data/4.64_4.48_1.20/ch1_A6.csv": "dc8f3badc772bbe22248fb902545364704f2740b31633098d04d5c324a9aad44",
+    "data_set/raw_data/environment0/data/4.64_4.48_1.20/ch1_A7.csv": "bb3a1b7ae8a5f2839a0a669d2bc5ff16e64539613ca16efeb3287f2bd9adce33",
+    "data_set/raw_data/environment0/data/4.64_4.48_1.20/ch1_A8.csv": "bcd4de03ee4824e8e2fa6fc0cc405c9473dc5aaff512c35b12cde2aa94194444",
+    "data_set/raw_data/environment0/data/4.69_6.84_1.20/ch1_A1.csv": "03bdcba1f9c3e7ea146991c476c6126c79fdf286d03afae06bd02d79bcda4ab3",
+    "data_set/raw_data/environment0/data/4.69_6.84_1.20/ch1_A2.csv": "ab5033efc63f5ba68b08f85e6c3d8b875a720da1e61fb2f726c4c81ce6778f14",
+    "data_set/raw_data/environment0/data/4.69_6.84_1.20/ch1_A3.csv": "b519ff72c092edd4651f8d957fd7ce7678ebd768fa0dc5d20ae8bb50d94501fa",
+    "data_set/raw_data/environment0/data/4.69_6.84_1.20/ch1_A4.csv": "c284289677912d45b985ed0417c7dbdd9530785841d30bfc1200972add89e376",
+    "data_set/raw_data/environment0/data/4.69_6.84_1.20/ch1_A5.csv": "e42b7799aed56546b87b19b413155248cc6f30e60a92cb3ab0bc7bcf0fb669ec",
+    "data_set/raw_data/environment0/data/4.69_6.84_1.20/ch1_A6.csv": "b4adba31537c43b9dd21f3fc2143cbe3736939bb9369162b3d3f21e711936466",
+    "data_set/raw_data/environment0/data/4.69_6.84_1.20/ch1_A7.csv": "8205936aec35b94a1ee82ac8bdd992604785b2619c05e246bc6e85e6af8d7f67",
+    "data_set/raw_data/environment0/data/4.69_6.84_1.20/ch1_A8.csv": "626c2a12edd1007dc8d87e80a853d997822db52b309f6d5d1d2a17fae465e6d3",
+    "data_set/raw_data/environment0/data/4.75_7.14_1.20/ch1_A1.csv": "49b73fe8d7eb7582649ff4c5e83fa64bd307faa3010ef3c0cef8df7e1983bc20",
+    "data_set/raw_data/environment0/data/4.75_7.14_1.20/ch1_A2.csv": "f37c31760dc6ae944e63ae5a46648bbbca1bb6b93bf9e420ab7bf0b8c7d33bb1",
+    "data_set/raw_data/environment0/data/4.75_7.14_1.20/ch1_A3.csv": "235d18f22d64c7f3101df6720c07a444488cdc0db59ce309b42e18b1e24d1a06",
+    "data_set/raw_data/environment0/data/4.75_7.14_1.20/ch1_A4.csv": "60e010596c6d395489ef81682cf997f87366c8b1f41670b7bb7b81199a3cecf2",
+    "data_set/raw_data/environment0/data/4.75_7.14_1.20/ch1_A5.csv": "5100291e92fe707542d1ed64b27c95ed5ce4f023f434b5b1f8999c8ca8791201",
+    "data_set/raw_data/environment0/data/4.75_7.14_1.20/ch1_A6.csv": "e2bc8c102c308bfe9b62bc2244973a52bc8bcb4833c04fdd1d2fe2b2caeb7ce2",
+    "data_set/raw_data/environment0/data/4.75_7.14_1.20/ch1_A7.csv": "0b612cea55f415b5445bb2bc40cb6c5201f13f5a9db5137e2156b223716ec73f",
+    "data_set/raw_data/environment0/data/4.75_7.14_1.20/ch1_A8.csv": "8b39b837e92ecbb95b27b6997e666509b3df22bbd26f37669324f4db42889e29",
+    "data_set/raw_data/environment0/data/4.82_7.43_1.20/ch1_A1.csv": "2364cd6c76b16f34fbac8e4eeccd246dc898b0ed0cc5d50ed2d5c313263972c3",
+    "data_set/raw_data/environment0/data/4.82_7.43_1.20/ch1_A2.csv": "024f9729b7e8bc96ce13d0c02b586450f8228fbe2ea099f89ce646822b0229a7",
+    "data_set/raw_data/environment0/data/4.82_7.43_1.20/ch1_A3.csv": "b77a04b05e3e26e1bc7bd6c062922d7eaa0077e0e8d117675bcce71c994f8ef8",
+    "data_set/raw_data/environment0/data/4.82_7.43_1.20/ch1_A4.csv": "e11b5b1fdbd2e3643a84bd5a6d670ae40c7638f520cc8efeee5b3543fcbb8fe0",
+    "data_set/raw_data/environment0/data/4.82_7.43_1.20/ch1_A5.csv": "2a0afd029ca0e4dcd8e9be8599acb170768aa36248c0e3716b86ca396998624d",
+    "data_set/raw_data/environment0/data/4.82_7.43_1.20/ch1_A6.csv": "31a0478e848d86a900494a941efd98260e524b24c7668de49cdc3c066dd2c0b6",
+    "data_set/raw_data/environment0/data/4.82_7.43_1.20/ch1_A7.csv": "390794ee1cce6f95fce434c8de9902a26326f997435fbce6f344126191ee41a4",
+    "data_set/raw_data/environment0/data/4.82_7.43_1.20/ch1_A8.csv": "43cca1fddafb9301322e778e5f4c2f0b826fa65d119f1baee091485f73863308",
+    "data_set/raw_data/environment0/data/5.45_8.79_1.20/ch1_A1.csv": "d95662729f8c3ebd50c539ea1cf2aa77b8a1a24eeea52a148a0ac066ceffe0e6",
+    "data_set/raw_data/environment0/data/5.45_8.79_1.20/ch1_A2.csv": "ee3dd1a791159ada302d3db6ceab9fabe195a44b6b0b4fa6046128a8017a9e0e",
+    "data_set/raw_data/environment0/data/5.45_8.79_1.20/ch1_A3.csv": "ad41cb47f850df85a3dcea8ab81e709f9714ea0009a13b6c9b9c28ac0c4078c9",
+    "data_set/raw_data/environment0/data/5.45_8.79_1.20/ch1_A4.csv": "1b15bb8eb2fb1c30ba890446b61fb49ba3011a0b707b9c74e33667ba99461f21",
+    "data_set/raw_data/environment0/data/5.45_8.79_1.20/ch1_A5.csv": "fa916332aa05f85c23a4533e6527d9186ffbc15544f77dae3a652ae8cb441c17",
+    "data_set/raw_data/environment0/data/5.45_8.79_1.20/ch1_A6.csv": "bb2084c88788a565e44bb31a7089a377de66a3cf5a9b63ea99a1c1675aeef7fc",
+    "data_set/raw_data/environment0/data/5.45_8.79_1.20/ch1_A7.csv": "6a3c3c8e0492329771a2d13bddec4f75c4748fabffc43a25a58f320f7c200d34",
+    "data_set/raw_data/environment0/data/5.45_8.79_1.20/ch1_A8.csv": "4fc42108c5785c43594466b8271a1a9559b415e6cd316f0c463a690d2cf829d7",
+    "data_set/raw_data/environment0/data/5.78_2.38_1.20/ch1_A1.csv": "0441f27ba0bcfc270b2d519604178133a762bf838575cddec8e2bdb3de616eb2",
+    "data_set/raw_data/environment0/data/5.78_2.38_1.20/ch1_A2.csv": "35272bfd04a0e0e02e29ddea51d4392a9dd0213541c39cdc2927f0884a0ccc0b",
+    "data_set/raw_data/environment0/data/5.78_2.38_1.20/ch1_A3.csv": "8e215b8959338115f7e94c1b10b35e424be580b3561b55dbe59cda7a36cf43a4",
+    "data_set/raw_data/environment0/data/5.78_2.38_1.20/ch1_A4.csv": "bd898895a8e8a34fb0809a4a52baacf561dccf88a17e3c84f94c27dc8ddd64d3",
+    "data_set/raw_data/environment0/data/5.78_2.38_1.20/ch1_A5.csv": "5ae6abd4f58c4862253c9105fa6390da4aaa3b1491c8c4bb572eeac87f6ac19e",
+    "data_set/raw_data/environment0/data/5.78_2.38_1.20/ch1_A6.csv": "03807e06b67633bd86b76259f865dbf4777496dc763a69459a7891ff91ef952d",
+    "data_set/raw_data/environment0/data/5.78_2.38_1.20/ch1_A7.csv": "55a59f85e72b7b1de09709ab29f4b4551c7eba9b564c43dcbca1962cb9098739",
+    "data_set/raw_data/environment0/data/5.78_2.38_1.20/ch1_A8.csv": "e379799aa896a29e3fc06f1fdb7eb55c7269df772105266b90bf7cdce516fec7",
+    "data_set/raw_data/environment0/data/7.89_10.64_1.20/ch1_A1.csv": "a3b7f7664b64795045bb5379e88372c2708ce5926913312c6d6b7bd601f479f5",
+    "data_set/raw_data/environment0/data/7.89_10.64_1.20/ch1_A2.csv": "d2d01da03d32b3555416b0af79bc9e31b0e106bc658e183bbe60a7d395491052",
+    "data_set/raw_data/environment0/data/7.89_10.64_1.20/ch1_A3.csv": "37257e1c4e11af5d52f0498a692676cfde1d8fb2073e6e1a86fbfd25dad543ad",
+    "data_set/raw_data/environment0/data/7.89_10.64_1.20/ch1_A4.csv": "7d9edd124cdd5f3fd069986349981b77b2de892f39ba757656a5229b039f001d",
+    "data_set/raw_data/environment0/data/7.89_10.64_1.20/ch1_A5.csv": "02303da22834bf6d988b14b322f449b500c89edc3206b95d777832c1ce716fc0",
+    "data_set/raw_data/environment0/data/7.89_10.64_1.20/ch1_A6.csv": "43480911451fabd7ee995a0502ec378e4d8fe12fcb74e55c9efd9ca4c250b726",
+    "data_set/raw_data/environment0/data/7.89_10.64_1.20/ch1_A7.csv": "f60bd06af30817c8b7c5465e2776964f8fe6c81a0837f7cc2015a6c45bfdfb25",
+    "data_set/raw_data/environment0/data/7.89_10.64_1.20/ch1_A8.csv": "3c3600dcf833155d5743840984d4c7c9cfaac7063369b5ef51361f9046832d55",
+    "data_set/raw_data/environment0/data/7.90_10.94_1.20/ch1_A1.csv": "7f72009a376ae9903b8a27411158880d02cd9f01e96cc42530198951895c4f22",
+    "data_set/raw_data/environment0/data/7.90_10.94_1.20/ch1_A2.csv": "19384a9a597f391b2b39c3b2543d4fac23b96320be481dfcba6d49754ec4161a",
+    "data_set/raw_data/environment0/data/7.90_10.94_1.20/ch1_A3.csv": "fb0d8a768b3ed495b0450a1d0548a7afec408b7bfafd7346a8711289c00df897",
+    "data_set/raw_data/environment0/data/7.90_10.94_1.20/ch1_A4.csv": "db8b060df72980453a49f9f5af75f62b65b39bc7144f8fd11634d0c7cc721512",
+    "data_set/raw_data/environment0/data/7.90_10.94_1.20/ch1_A5.csv": "3ee10c68915948edaa04cc9b531f6bfc8a4ddf25abbdd33d655f9ef52cc8137c",
+    "data_set/raw_data/environment0/data/7.90_10.94_1.20/ch1_A6.csv": "ded3381569116b72dedc771c0590c0d5725d8e1255881fa2109bdf79ed051e0f",
+    "data_set/raw_data/environment0/data/7.90_10.94_1.20/ch1_A7.csv": "af07616a57c3b6dc5dea28e263077fcdbd7410cdb99fad998ea4264714cde4ca",
+    "data_set/raw_data/environment0/data/7.90_10.94_1.20/ch1_A8.csv": "f02cf7d0da6658e7560303b85c8a38e837ef67adcf56e172a9ed33730bc25174",
+    "data_set/raw_data/environment1/data/0.90_3.90_0.95/ch1_A1.csv": "a1aa2eb69d37bfd35eef9cc161fa8f3b2545d71f040948ddb6f8508971035e72",
+    "data_set/raw_data/environment1/data/0.90_3.90_0.95/ch1_A2.csv": "e106deaf79be762e50a07436e900b22132766479684185bfb5e4492ef8060558",
+    "data_set/raw_data/environment1/data/0.90_3.90_0.95/ch1_A3.csv": "77edf94bde62843a26560c1fc99141a52ce1267d644a785a1e37d59d30a6dc94",
+    "data_set/raw_data/environment1/data/0.90_3.90_0.95/ch1_A4.csv": "bf1d482851712e114e8971d7c1b2ae3ef39b17f18c2ad870c3fbbd0afad10cf7",
+    "data_set/raw_data/environment1/data/0.90_3.90_0.95/ch1_A5.csv": "3448e3545ddf3f86c91d74d0b2f1aff53b257d45085fc47155b3d715b9072267",
+    "data_set/raw_data/environment1/data/0.90_3.90_0.95/ch1_A6.csv": "4b8fa34951882e49a62e3bc82c25372ee6df64cf2484c98ab0eb222aab9684d4",
+    "data_set/raw_data/environment1/data/0.90_3.90_0.95/ch1_A7.csv": "3ccac4ed8b5f78b8bfdae272bb9814ae605175467afabead9640fb786baa93f0",
+    "data_set/raw_data/environment1/data/0.90_3.90_0.95/ch1_A8.csv": "a10a7878a93e293e43627bf74da3320189504ee4c320690e7423904a09414355",
+    "data_set/raw_data/environment1/data/0.91_3.60_0.95/ch1_A1.csv": "d1945ff16324ca684d67ff4fb09798db3334daf2919e5ddf0367946e0218873b",
+    "data_set/raw_data/environment1/data/0.91_3.60_0.95/ch1_A2.csv": "cfbc640204854f2125f3f172ff8f43beec67468077ea273e34fd9cd86c5bfbc9",
+    "data_set/raw_data/environment1/data/0.91_3.60_0.95/ch1_A3.csv": "cd3958e6f9db9cc1e04878f253bbf5e2014694c68fa9bbfbb5c2cf939ff5e2de",
+    "data_set/raw_data/environment1/data/0.91_3.60_0.95/ch1_A4.csv": "b63aae829903b4dfb94b1cd64e26e1748393a178cfeced4893a731ef4dd8ede0",
+    "data_set/raw_data/environment1/data/0.91_3.60_0.95/ch1_A5.csv": "cf1a916ff5230eb6ed7748bfd9bfcc708c8ec8e51bb6998daa1416dc6c6581f8",
+    "data_set/raw_data/environment1/data/0.91_3.60_0.95/ch1_A6.csv": "7f3dee8207fc1629119d0392764439cf8184e9196a2804bc833d2ac7afb43fc6",
+    "data_set/raw_data/environment1/data/0.91_3.60_0.95/ch1_A7.csv": "589e5ff7733be329e4762624e86c9c2bab50782cf432b758a565f7f8c49874d1",
+    "data_set/raw_data/environment1/data/0.91_3.60_0.95/ch1_A8.csv": "29a6c390da1db7b891fc1773a6531dcfa7248a361e7bf8cf848f43820b060389",
+    "data_set/raw_data/environment1/data/0.91_4.80_0.95/ch1_A1.csv": "7caf38a858b29f425b52f008af2873ab04fc0421f9e414c70a521a9b8b392222",
+    "data_set/raw_data/environment1/data/0.91_4.80_0.95/ch1_A2.csv": "664957967b84afdb7d59c5a761a4154d67b0e58d7b6b367b03ed4ec8d1856ee4",
+    "data_set/raw_data/environment1/data/0.91_4.80_0.95/ch1_A3.csv": "5669d1cf0a7ea866f88d3d72dac8c2663d0708c791b8cb5de3afcaf26a5dd3ed",
+    "data_set/raw_data/environment1/data/0.91_4.80_0.95/ch1_A4.csv": "34705130e5ab0c52340565e5e293d33e04e1a40f50f9e2187c6daf6f9575c14f",
+    "data_set/raw_data/environment1/data/0.91_4.80_0.95/ch1_A5.csv": "d1d02dc60d82e21598575fc8e9b55de08d606145d87920d9cc96ffdefadf533d",
+    "data_set/raw_data/environment1/data/0.91_4.80_0.95/ch1_A6.csv": "547fea15022d9090e27ff7fe5f71bccc88f7ce622d86cec9f58ee89443b30a21",
+    "data_set/raw_data/environment1/data/0.91_4.80_0.95/ch1_A7.csv": "9cddebf51ff4dc34142d4f6447c055a8e485006d521cd0868a1ac97dee26dc7f",
+    "data_set/raw_data/environment1/data/0.91_4.80_0.95/ch1_A8.csv": "94716fb6b0898b56f9f364857c1793400dacf48a60c6f074fc1d5a45a40bdd34",
+    "data_set/raw_data/environment1/data/1.05_1.21_0.95/ch1_A1.csv": "f0d9015471f4117bc829fdd8d767770ff4219c3386682bd84c6376928a454312",
+    "data_set/raw_data/environment1/data/1.05_1.21_0.95/ch1_A2.csv": "e7d9f0db36c34c9b4787a9b1bdd1f105fc0efda515bba32c7f19e7a8434f81f9",
+    "data_set/raw_data/environment1/data/1.05_1.21_0.95/ch1_A3.csv": "153f9c45c45769657b67ec03cec8f7c77117dc73e84f2aef7069a3e6afb5dd59",
+    "data_set/raw_data/environment1/data/1.05_1.21_0.95/ch1_A4.csv": "531b042096e14118a1fde749d547301a1a250c4ca60df6f344be1a2134e01443",
+    "data_set/raw_data/environment1/data/1.05_1.21_0.95/ch1_A5.csv": "bda4242f88b4356191625038636d5bea0dfaa077e69f9ff70e5b497d8a0059f8",
+    "data_set/raw_data/environment1/data/1.05_1.21_0.95/ch1_A6.csv": "90764ef64c538ae6845ba7ff34b9aff8529946cb189b4ae47489fbfb5df424d1",
+    "data_set/raw_data/environment1/data/1.05_1.21_0.95/ch1_A7.csv": "55b9b883a6f21c4645f3989dd93f8739ab1925e8b5680180786ecaff60f6c3a7",
+    "data_set/raw_data/environment1/data/1.05_1.21_0.95/ch1_A8.csv": "afaa721a840c6492afd3264b2c976d2b3510e7572bd8ac0b0f29c06f047184ef",
+    "data_set/raw_data/environment1/data/1.23_4.10_0.95/ch1_A1.csv": "3b86ceaa00b8955db0b013a8097caf8b3b90827b296a6e8c67dbb4fdc1439a84",
+    "data_set/raw_data/environment1/data/1.23_4.10_0.95/ch1_A2.csv": "d6f5df64c55c089f9b620c2dbb661674371e758833d0ac74ac2c2494f46d0006",
+    "data_set/raw_data/environment1/data/1.23_4.10_0.95/ch1_A3.csv": "8b8fa0b559805ab7572bc6c4d453cf8dacc255ec254380b9871d90d5d2da6f4d",
+    "data_set/raw_data/environment1/data/1.23_4.10_0.95/ch1_A4.csv": "9f149577a50b437a3341e074b4ebee20d8b7b599142c5065fccd40d09d55b654",
+    "data_set/raw_data/environment1/data/1.23_4.10_0.95/ch1_A5.csv": "e879077cfbd057dd09f8b2415de9aa984972cc0166a0800814cc939bcffa366f",
+    "data_set/raw_data/environment1/data/1.23_4.10_0.95/ch1_A6.csv": "ad4192ff4c015d371f162e9424f7385abcb2f00be2d111376d4559328c537b06",
+    "data_set/raw_data/environment1/data/1.23_4.10_0.95/ch1_A7.csv": "1187222ed533aff8a07c16357a43b8bf2933153ebcf34b2cef9c07761e821f70",
+    "data_set/raw_data/environment1/data/1.23_4.10_0.95/ch1_A8.csv": "dd23b709e4400d4e632b4d67a4ba91d0169714b21adddc9ad8e4cd5767d7638c",
+    "data_set/raw_data/environment1/data/1.24_4.40_0.95/ch1_A1.csv": "f05ee36aaa7c2a778638cde99c9a0040b94568b16cebeb23e6af3e7c83ea67c5",
+    "data_set/raw_data/environment1/data/1.24_4.40_0.95/ch1_A2.csv": "b02320f1663d2ecbfc6fa0503c4be4a05a09e2c09946c41d0c4b88f9266b1362",
+    "data_set/raw_data/environment1/data/1.24_4.40_0.95/ch1_A3.csv": "00ccd13e296069389164509b8d81bb64edd7eb00e34faa2c6012a00071ba02e5",
+    "data_set/raw_data/environment1/data/1.24_4.40_0.95/ch1_A4.csv": "0040423ab781a27a808ba3e68a44ed603469f8fad498cd086d388a88fb348405",
+    "data_set/raw_data/environment1/data/1.24_4.40_0.95/ch1_A5.csv": "faf52327b857f8c497e59a29381eb6c5d043209557facd4f9da6194bc8698839",
+    "data_set/raw_data/environment1/data/1.24_4.40_0.95/ch1_A6.csv": "7f05bcc1786530b85727ef73d10cbf0bcedb5a65a5f57e91e5c5439aa1c0b1b3",
+    "data_set/raw_data/environment1/data/1.24_4.40_0.95/ch1_A7.csv": "2dfaec4d57136699ac15bd65b089260d339ef5a372dca91b2202e2d25ea2cf2a",
+    "data_set/raw_data/environment1/data/1.24_4.40_0.95/ch1_A8.csv": "79f103fa76cff45759913bc973f8dc7f6aae6d7a8a9b4ed06a90029dc60bf47d",
+    "data_set/raw_data/environment1/data/1.34_2.26_0.95/ch1_A1.csv": "6d70c692b3869ac9ca05092ea7e9755cb1455ec7e01afda1b2b98f8c0065fbd9",
+    "data_set/raw_data/environment1/data/1.34_2.26_0.95/ch1_A2.csv": "7c3f43c92d8d79fe9374fe9258ab6072f26c5641b29e341de9546fcfa04f2b6a",
+    "data_set/raw_data/environment1/data/1.34_2.26_0.95/ch1_A3.csv": "c0fc6f163cfb5fca06e11efa4f8a6b55fe07e17a63e7293af6c088846ceb66cc",
+    "data_set/raw_data/environment1/data/1.34_2.26_0.95/ch1_A4.csv": "86e36f61a47e00f77fdfd2c6d157fc16d0045e51cd008fbe57a2c907ff238778",
+    "data_set/raw_data/environment1/data/1.34_2.26_0.95/ch1_A5.csv": "6c601f8cc2f3427d4922d9496a57c5fa05debccab3337e59d6f77cef0d50240a",
+    "data_set/raw_data/environment1/data/1.34_2.26_0.95/ch1_A6.csv": "86ceb08a8ef0447e9bb5036d996f4be643d395f5d803aac0a579bf14a6701609",
+    "data_set/raw_data/environment1/data/1.34_2.26_0.95/ch1_A7.csv": "fa0fe49bf6513bce264dec61b2f596c8edc5f0bcab0d4995e27f009b629f10e9",
+    "data_set/raw_data/environment1/data/1.34_2.26_0.95/ch1_A8.csv": "d180d1aa3ac4ee43af3cc64e5ea148719d5e12edb1bdd52e71c1daf2a47da20b",
+    "data_set/raw_data/environment1/data/1.53_6.33_0.95/ch1_A1.csv": "54294a81abf110c5a6d4aa997697aac0d0ac1bac28aeaa65df24105b5341f72d",
+    "data_set/raw_data/environment1/data/1.53_6.33_0.95/ch1_A2.csv": "ab19ae2fc95a6bdf97d5a5266a896f7426d312fb1337c8b54b6666e77d7065ad",
+    "data_set/raw_data/environment1/data/1.53_6.33_0.95/ch1_A3.csv": "54635fda31e585bf2e5e225469e624286bf4fe0d186d1b7640023eca17ef2c05",
+    "data_set/raw_data/environment1/data/1.53_6.33_0.95/ch1_A4.csv": "3a055fa483bf4c73bd82e8248fae5696af98526dd9fd420796c453342a67fb85",
+    "data_set/raw_data/environment1/data/1.53_6.33_0.95/ch1_A5.csv": "6f37e3962c6fc64bff9a815f8e945dd65fbe4f279c7a2434db91327a9ef1e865",
+    "data_set/raw_data/environment1/data/1.53_6.33_0.95/ch1_A6.csv": "771dfca862d96899aecfb19fff0d9e7c02d1cc54d1ca814970b1f5bc28377baf",
+    "data_set/raw_data/environment1/data/1.53_6.33_0.95/ch1_A7.csv": "a9f012229d7b44bfdb1099db103a10f8a656333771e5e8ea8cdb06c9e3140d6f",
+    "data_set/raw_data/environment1/data/1.53_6.33_0.95/ch1_A8.csv": "67bb6fd582851f48af9dd458bf9cc9fca5b5234c3849312c5ac76c9078526e3f",
+    "data_set/raw_data/environment1/data/1.95_0.53_0.95/ch1_A1.csv": "0c80e432c832dfebe03a6a6c9894917e7b5d217a439ce593407e073d44f7d8f9",
+    "data_set/raw_data/environment1/data/1.95_0.53_0.95/ch1_A2.csv": "bd657c970f48596654c80a2d3d1e30e5f65f0e7dc9f878ed3ddea616f7d5a75f",
+    "data_set/raw_data/environment1/data/1.95_0.53_0.95/ch1_A3.csv": "42bbfd062068b372db1ed8e15ea21141e0b8ad8e7719611f65db1d31e7efa5cd",
+    "data_set/raw_data/environment1/data/1.95_0.53_0.95/ch1_A4.csv": "17e79c9b81444ebd337bab2ca20e660cd936c450712b4d1f68d5a94d7e3d83e9",
+    "data_set/raw_data/environment1/data/1.95_0.53_0.95/ch1_A5.csv": "80d59d9334ad16e8b7b2a102c25620e5f17b4802b98bc28fc8dfbdffdf14e59a",
+    "data_set/raw_data/environment1/data/1.95_0.53_0.95/ch1_A6.csv": "5c9ba43dd35842b5dc117bd3ebe46be9edc4bf2dec8c75415d7a8a84f5c87a69",
+    "data_set/raw_data/environment1/data/1.95_0.53_0.95/ch1_A7.csv": "d18f4ba01add9bbd67fae91be2daf31aad24ca5f3ea6ab25a661723ace753d8e",
+    "data_set/raw_data/environment1/data/1.95_0.53_0.95/ch1_A8.csv": "7822bb22f6ea8f408a092703f8bd21bd81fa3db98931bfdffb3ed81b3bbc0c4a",
+    "data_set/raw_data/environment1/data/2.02_3.16_0.95/ch1_A1.csv": "3b60bd80d439c62c81531c880390208b6c3ca14ffba88a0d49b995716df2b6f8",
+    "data_set/raw_data/environment1/data/2.02_3.16_0.95/ch1_A2.csv": "e7d0dc08000e82b13b0ca89a1ecacb2e63b298d2e83d0c7837d660b1ba1a33cc",
+    "data_set/raw_data/environment1/data/2.02_3.16_0.95/ch1_A3.csv": "cbadb400b806752317784f76f14a94b6b6ab4d33dc4581881e837d7aa9fc0adf",
+    "data_set/raw_data/environment1/data/2.02_3.16_0.95/ch1_A4.csv": "6ded4196720515156eff5b6c7e21dd994abae5ac940dd4435365803a73713380",
+    "data_set/raw_data/environment1/data/2.02_3.16_0.95/ch1_A5.csv": "090d56df8008c0f0c7d763d6d2b5feb90097250e39525d816b4ff9c419a94748",
+    "data_set/raw_data/environment1/data/2.02_3.16_0.95/ch1_A6.csv": "8edf2b431c907bbb4134747ddcbfa9d827295af788fe21f80c6904be36108825",
+    "data_set/raw_data/environment1/data/2.02_3.16_0.95/ch1_A7.csv": "1d54bdf7f254dc5da3b78769bc68194eaae34908caa9383d21c0ea4ee8557e0c",
+    "data_set/raw_data/environment1/data/2.02_3.16_0.95/ch1_A8.csv": "234d5b5bcfca6ccf4276836451236808c484eff28fbe197ca4da1da61c88db71",
+    "data_set/raw_data/environment1/data/2.24_2.38_0.95/ch1_A1.csv": "75a0f59d5101f040e3a72b2a29ad2a2079fabfc1c0c6800c43ff535a4b2b2f1e",
+    "data_set/raw_data/environment1/data/2.24_2.38_0.95/ch1_A2.csv": "368a3c2eb6c3b539632a73841908da555da190746ec4dcc66ce5840e8ab293db",
+    "data_set/raw_data/environment1/data/2.24_2.38_0.95/ch1_A3.csv": "d8c8b157bc52536ce777a920c3bdb6bfc6d3481be4cfb0a8ccd38f6035c26ee2",
+    "data_set/raw_data/environment1/data/2.24_2.38_0.95/ch1_A4.csv": "041d6e86f2aef350fde51e3ae12e9bfb15e83b76b4b035bcf72c75f48201301e",
+    "data_set/raw_data/environment1/data/2.24_2.38_0.95/ch1_A5.csv": "af6b944473f2da5da80c278a88dd0ba1b9fa16dfea2b73223fc191c76782e7a0",
+    "data_set/raw_data/environment1/data/2.24_2.38_0.95/ch1_A6.csv": "0f3d8b0443f20b288ca3425052605506cd64a978b22c18237e00f49a1f4d721a",
+    "data_set/raw_data/environment1/data/2.24_2.38_0.95/ch1_A7.csv": "b1968605da30a8ec6e661b056d0ca28a818849e3dc2d107856b146ff411d7ff1",
+    "data_set/raw_data/environment1/data/2.24_2.38_0.95/ch1_A8.csv": "1d2dfda2e77535759707d74d0dfc7cbe2e628f77f6b42ef77daaac701dbc2e25",
+    "data_set/raw_data/environment1/data/2.33_0.88_0.95/ch1_A1.csv": "a35fdcd3ab23cb25f2836374629f46a3adb62f7fe416af33a62bca27dd282188",
+    "data_set/raw_data/environment1/data/2.33_0.88_0.95/ch1_A2.csv": "91d04a832db70c2db431a4ff6da6dd7b9b2be20954e7b099f6c239f20e9d339f",
+    "data_set/raw_data/environment1/data/2.33_0.88_0.95/ch1_A3.csv": "af80c3a91f2390b6c3a5a1b3ab90f7ba24be4a884f6f1ae73f50263d1c0fa8e4",
+    "data_set/raw_data/environment1/data/2.33_0.88_0.95/ch1_A4.csv": "455c4804cced80fbefbae6fb36914ce1f4ca49e60ade4c0d8e5a295eca13f744",
+    "data_set/raw_data/environment1/data/2.33_0.88_0.95/ch1_A5.csv": "62472a41f79855ad460ba45209fe59a28ff894a7da89cddc1a9fbde08728ad6f",
+    "data_set/raw_data/environment1/data/2.33_0.88_0.95/ch1_A6.csv": "8dd8e8638cdfc8a10cdfeffe2748a41159fcad538661f3a9bc14a163ee81782d",
+    "data_set/raw_data/environment1/data/2.33_0.88_0.95/ch1_A7.csv": "d11a782a7e48b94bbc24e84634564b6189dca94bdf10d183ffc92fb642d37372",
+    "data_set/raw_data/environment1/data/2.33_0.88_0.95/ch1_A8.csv": "b450c53aeb45ec3fa4f225680ec0266b39a225ed63898fd3e1bd3ac176a970fa",
+    "data_set/raw_data/environment2/data/1.45_5.96_1.32/ch1_A1.csv": "980a2ecb5995ffc4de0c127ea0e5b7f400a99bd67cadb1c6d106a4ce07740e9d",
+    "data_set/raw_data/environment2/data/1.45_5.96_1.32/ch1_A2.csv": "8f8edd67b2db8edaae22c4035d7349d46b3aa16969aaf069292612fadd6f29ea",
+    "data_set/raw_data/environment2/data/1.45_5.96_1.32/ch1_A3.csv": "a5e849361cffcd85f5dd6e69d70649da1547ad7bfdcb1bc9065a63ee2413a546",
+    "data_set/raw_data/environment2/data/1.45_5.96_1.32/ch1_A4.csv": "31c407a3f5723660328855b7997ecc200fce58d5e55eb2533a2acbc5b3ceaaac",
+    "data_set/raw_data/environment2/data/1.45_5.96_1.32/ch1_A5.csv": "43f6a7a7c65243957844b100333dc60a3a8f187a81faebdb4ad030dfeff1b901",
+    "data_set/raw_data/environment2/data/1.45_5.96_1.32/ch1_A6.csv": "342cc213575897d3e14e63ec5c469e0f27f2ac5df192d3c2f7d6c52789a90817",
+    "data_set/raw_data/environment2/data/1.45_5.96_1.32/ch1_A7.csv": "82e1ced0f0e5ead25dae7ac28a47fb2da3012849944dee3dd10015260a5f61c1",
+    "data_set/raw_data/environment2/data/1.45_5.96_1.32/ch1_A8.csv": "373330609be8f04533dbc5b4a68e090c6888ab5e8531682e813f43bdb5817ed7",
+    "data_set/raw_data/environment2/data/1.49_9.78_1.32/ch1_A1.csv": "8b064fc164535119db6c1ae8f5abe26d8d8252b2176ca93461e312986fae692b",
+    "data_set/raw_data/environment2/data/1.49_9.78_1.32/ch1_A2.csv": "1a174087a1db9a5b7cfcdd655949dc4035f09a150c1ae2a333373e62d83bc168",
+    "data_set/raw_data/environment2/data/1.49_9.78_1.32/ch1_A3.csv": "b0162dc463f731ae2524d0ea371fc5ab30b13c65f27915fa4bd3562541200077",
+    "data_set/raw_data/environment2/data/1.49_9.78_1.32/ch1_A4.csv": "e17460bcc0f332cbf173f7c5b43f42147acee433b91292052bdc58dbfc613abe",
+    "data_set/raw_data/environment2/data/1.49_9.78_1.32/ch1_A5.csv": "34b64e1fa762ed8b788b780af7d9bb00f7f089e4d2ce1606ea3ea08819dc27a7",
+    "data_set/raw_data/environment2/data/1.49_9.78_1.32/ch1_A6.csv": "e7435da2de2e9f0ec1512c3000d3f29700baea78ddeeac45421212d504cb1159",
+    "data_set/raw_data/environment2/data/1.49_9.78_1.32/ch1_A7.csv": "c9d03938b420a6373b56da97cc4a0b39d5ffe3ed29821950aad4769043039872",
+    "data_set/raw_data/environment2/data/1.49_9.78_1.32/ch1_A8.csv": "f4f39d9679c7082955e24fdaf28a69f2f67a2d554e2cd315819bcb6f2ab7c926",
+    "data_set/raw_data/environment2/data/1.57_10.67_1.32/ch1_A1.csv": "289309a84d90dfe4b1f2bff5fb7711cdf72d11d814c9e8e32ae368576449ac14",
+    "data_set/raw_data/environment2/data/1.57_10.67_1.32/ch1_A2.csv": "64b17bbbe42f4773e4049a1782b03c3ffd8675e250e193b0b8649b39ad99798b",
+    "data_set/raw_data/environment2/data/1.57_10.67_1.32/ch1_A3.csv": "9724ae38946c93df73ee1267402ac665348a11953fccf655b0ac8730d200fbdd",
+    "data_set/raw_data/environment2/data/1.57_10.67_1.32/ch1_A4.csv": "d20fa5d9c07ecf08538b2439f6ebd6710a195b303c6376169c5080ccedda6828",
+    "data_set/raw_data/environment2/data/1.57_10.67_1.32/ch1_A5.csv": "7cffb0176af87f4086a8ed8180cc16975cd1fbb3aaf3e0c7f67b1b062135dea2",
+    "data_set/raw_data/environment2/data/1.57_10.67_1.32/ch1_A6.csv": "9dc5417a07f5df3cbfb4be411178529bacd101d7a9d72ee31d64c20a11a61ecb",
+    "data_set/raw_data/environment2/data/1.57_10.67_1.32/ch1_A7.csv": "76fd08ad080656bfef0f8eb2379420e3d99f868d9acbbec806b4f26ef3f6f677",
+    "data_set/raw_data/environment2/data/1.57_10.67_1.32/ch1_A8.csv": "b5520107abbcfe4d9b670821c18c36cfa225b2bdfac250d8bc79530b84d5379e",
+    "data_set/raw_data/environment2/data/11.41_5.37_1.32/ch1_A1.csv": "ad3e837adf1fee9be4e59c55898cab5bb3473c0e4568d1aa25bf13cf0ca6817d",
+    "data_set/raw_data/environment2/data/11.41_5.37_1.32/ch1_A2.csv": "60d30e8e7bd42a750761c7a761dc1c2222e58557bc1e5bb5468cabc3170a2ef7",
+    "data_set/raw_data/environment2/data/11.41_5.37_1.32/ch1_A3.csv": "7060f811e9c6fd6e28fdec821da57b76e911350adfd5de2065d6d97b6a99dbdb",
+    "data_set/raw_data/environment2/data/11.41_5.37_1.32/ch1_A4.csv": "039502a2d06e22d1792629e0766b3ff509c9da4fde1ceb65d1f690cc84196c31",
+    "data_set/raw_data/environment2/data/11.41_5.37_1.32/ch1_A5.csv": "57e2a9e19f31d591d433d12baa332b1e94d48a482ecdcf12aec814b50b0eb3e2",
+    "data_set/raw_data/environment2/data/11.41_5.37_1.32/ch1_A6.csv": "a960724e17e3fdb60c0d8bb3c2a661bd0773c2e51b0b5ed7be94b024a8f952d0",
+    "data_set/raw_data/environment2/data/11.41_5.37_1.32/ch1_A7.csv": "4fc2f5d522fe5192ce2e81f5f6a880bbae0df91f77c108973ea7e9111e03da83",
+    "data_set/raw_data/environment2/data/11.41_5.37_1.32/ch1_A8.csv": "0a27626b6a976037c9cfb088540c28b1e16df11e227404f4bdf86e26e7c5aed0",
+    "data_set/raw_data/environment2/data/13.73_3.99_1.32/ch1_A1.csv": "10952bb53f0613048fdafb2a6c063e3ff347d9cde5b9e94772ae68a029e1a316",
+    "data_set/raw_data/environment2/data/13.73_3.99_1.32/ch1_A2.csv": "cf08c04e8011db8dc357ed7274a074624ef13c8930c978625b2d34301e66ce6d",
+    "data_set/raw_data/environment2/data/13.73_3.99_1.32/ch1_A3.csv": "dafc117d134deb471cd61ab9305ed932eafbca0d9e062bb6bb5a6c8a671b8fec",
+    "data_set/raw_data/environment2/data/13.73_3.99_1.32/ch1_A4.csv": "1d0a3172c2f20c76742ab9fed422ad856f4790aca73656957bee48e186bf72c0",
+    "data_set/raw_data/environment2/data/13.73_3.99_1.32/ch1_A5.csv": "071a25ff29861fbc02fb80ca489ed0216f95d371af563d1982bc562e7b20c98d",
+    "data_set/raw_data/environment2/data/13.73_3.99_1.32/ch1_A6.csv": "67599f0d66e2b0eb6ae517985c28cffbecc89d4d0012792b1c6ee491a02f471a",
+    "data_set/raw_data/environment2/data/13.73_3.99_1.32/ch1_A7.csv": "efd64ff0329c103db7d3e3b4992af83dbc7feaa3e8198b5c9920b3c7ee4ab970",
+    "data_set/raw_data/environment2/data/13.73_3.99_1.32/ch1_A8.csv": "ab87ce277e8c481d1b307bc4342032a4fb94ca1ceb4bba31e23f75839cfb2789",
+    "data_set/raw_data/environment2/data/18.68_2.95_1.32/ch1_A1.csv": "1e191ff3c65ddccb954b4effc8fcf7b8e2eccff4a8baa51a3fa772e0efb470f9",
+    "data_set/raw_data/environment2/data/18.68_2.95_1.32/ch1_A2.csv": "f2e19261ccc6eb0ac62464ade84bebb5bec3d1f2bd3a2706364bc975d066fefa",
+    "data_set/raw_data/environment2/data/18.68_2.95_1.32/ch1_A3.csv": "6739e20d70a6ef279164f19d9ac42dececf45f3ad56c754146d6ab640bb2e052",
+    "data_set/raw_data/environment2/data/18.68_2.95_1.32/ch1_A4.csv": "c8d86123df20beb784f81214cb669b7adfe07f4e6c85babe4018d9802d536306",
+    "data_set/raw_data/environment2/data/18.68_2.95_1.32/ch1_A5.csv": "ce8303b3692a6b6da29393b7527135736847a15f704d6fbbac0eca21fffb7068",
+    "data_set/raw_data/environment2/data/18.68_2.95_1.32/ch1_A6.csv": "f7983d2fb91011826e53b843979ecd8a0143ca2f59b10e1825a7239b796d819e",
+    "data_set/raw_data/environment2/data/18.68_2.95_1.32/ch1_A7.csv": "ce731cb3335714333e608f5c9a14d2cebb9b4273652e1c1193958787f6ee0a25",
+    "data_set/raw_data/environment2/data/18.68_2.95_1.32/ch1_A8.csv": "4c461c2040ff30c1529447c5e51ecfb36abf8ba298a6727881ed45970f3d7d57",
+    "data_set/raw_data/environment2/data/2.77_5.32_1.32/ch1_A1.csv": "e2d298637a97d88e46b94a388d2bdc282a18a3fcaee6ee6f4e7915e0e3daf04e",
+    "data_set/raw_data/environment2/data/2.77_5.32_1.32/ch1_A2.csv": "21ba57e1507403f11a36af2bd785782a569c25604b0bd04d86c29e7e3823dba1",
+    "data_set/raw_data/environment2/data/2.77_5.32_1.32/ch1_A3.csv": "20eee18950316b0a9fe825a5accd05f7bf780bb17b2db74c27f317c16606fdd8",
+    "data_set/raw_data/environment2/data/2.77_5.32_1.32/ch1_A4.csv": "d78e7c6b43dfca11071e219ab07a9ec99cd8c9ba26a90a0d7141279f1a388d9c",
+    "data_set/raw_data/environment2/data/2.77_5.32_1.32/ch1_A5.csv": "16350a5f70a938cbe6d5735d026e2d8e2fc12a15eb31a2602eaaf8b0eb51d0b9",
+    "data_set/raw_data/environment2/data/2.77_5.32_1.32/ch1_A6.csv": "bc7bd4c00b0427966633ececa0db7102b39d67d0a7ac9ae5dadc4096ed3dda32",
+    "data_set/raw_data/environment2/data/2.77_5.32_1.32/ch1_A7.csv": "53f8663dacc4715aa1ac6bf7345ce146dc21ec052abf4bd591ddb9c1b7378641",
+    "data_set/raw_data/environment2/data/2.77_5.32_1.32/ch1_A8.csv": "3de070cdcf4c4f32f465a5daf977d1b5066a289b9c43fc796c6d34488fe086b1",
+    "data_set/raw_data/environment2/data/20.01_2.28_1.32/ch1_A1.csv": "620ece03e89122f06d717a276e28cf8df1e9ae5d987c7d42261416af722e1508",
+    "data_set/raw_data/environment2/data/20.01_2.28_1.32/ch1_A2.csv": "57c861e04b2fee5df853904e1ba53c1c8b20df23ddc52455d6db731890bd8ab7",
+    "data_set/raw_data/environment2/data/20.01_2.28_1.32/ch1_A3.csv": "f20dcb5e8962c621399b388c196fa80ae619ee0a2118d82b98dd2fb98765ec42",
+    "data_set/raw_data/environment2/data/20.01_2.28_1.32/ch1_A4.csv": "e0e2df641cfe81303064d543e377e9f9761a93b655962c6663f86188d45d4f56",
+    "data_set/raw_data/environment2/data/20.01_2.28_1.32/ch1_A5.csv": "11bdbb282f6e5f962ac4b82ea7ffc465aceca231ca93f40a507f12fc672a2364",
+    "data_set/raw_data/environment2/data/20.01_2.28_1.32/ch1_A6.csv": "cde588ac8b34298e8e043c429c0032b0034da8d38e6472d0c265c23d169bb630",
+    "data_set/raw_data/environment2/data/20.01_2.28_1.32/ch1_A7.csv": "6d69a8e913c8caeed5834640821f1522742bf8ce6554fb6dd676095f259cc301",
+    "data_set/raw_data/environment2/data/20.01_2.28_1.32/ch1_A8.csv": "b93500b1da65212f714a5ad890676bbf92da89ef98ee6d3673c9cc264409c1bb",
+    "data_set/raw_data/environment2/data/3.96_5.27_1.32/ch1_A1.csv": "9639a28b99b9f1657d714abf94aae3edc66bc0825391b5fe53a82e0ae7f8a881",
+    "data_set/raw_data/environment2/data/3.96_5.27_1.32/ch1_A2.csv": "49ec565371cac35927dc83a04ff41666038af1d4b2cd413ee5f2620cc46eb24a",
+    "data_set/raw_data/environment2/data/3.96_5.27_1.32/ch1_A3.csv": "4cf0b41edcd8aa4a998ba354fe0326264f1a9b6682f997d9f23dc87eb3944cc2",
+    "data_set/raw_data/environment2/data/3.96_5.27_1.32/ch1_A4.csv": "81fc1d58170c01df48973d3d2cfdc82abeefed19381f32ce7146550d191df1f6",
+    "data_set/raw_data/environment2/data/3.96_5.27_1.32/ch1_A5.csv": "c296f8565a7ee16a61fa523755314845c97240e075d8717c504154b10113ba3d",
+    "data_set/raw_data/environment2/data/3.96_5.27_1.32/ch1_A6.csv": "64e65c0c9756e888489b1e33adb660a94778fcae6f6caeb9a97c6b821ecec55f",
+    "data_set/raw_data/environment2/data/3.96_5.27_1.32/ch1_A7.csv": "0c4fc035e1821af02097417f69494146f2c74d02ceab00263177aafb129351a3",
+    "data_set/raw_data/environment2/data/3.96_5.27_1.32/ch1_A8.csv": "8039b652b734acf092289a307228bb6614a904342e93b1225a4e7e5dc887e232",
+    "data_set/raw_data/environment2/data/7.56_5.30_1.32/ch1_A1.csv": "343dbf6fea23d8223cc55cb9a7ed0b96fdda7e29db521dc12ea1286292056ca5",
+    "data_set/raw_data/environment2/data/7.56_5.30_1.32/ch1_A2.csv": "9adb9b0848669ea5a5ec0da2f08608e02ead11005df564657f4b67fbef49443b",
+    "data_set/raw_data/environment2/data/7.56_5.30_1.32/ch1_A3.csv": "c23eb926bc4182e6f1390388d93fb33750aad69385bd487648dfdc3e6c736e72",
+    "data_set/raw_data/environment2/data/7.56_5.30_1.32/ch1_A4.csv": "5da80661d8efaadf486108fdb4d99ec2258a57db4842295019d5496df9ae2148",
+    "data_set/raw_data/environment2/data/7.56_5.30_1.32/ch1_A5.csv": "42c846d2bdaeb9281414ee59aca3d401b02ef721948b389b98acafce417acd11",
+    "data_set/raw_data/environment2/data/7.56_5.30_1.32/ch1_A6.csv": "cd3ea2b0ce0785896e8557b4cd7fc1cf690f9eae0e2cebb056d7e85970f569eb",
+    "data_set/raw_data/environment2/data/7.56_5.30_1.32/ch1_A7.csv": "7be7be854e3b1d5e7f080273d070cae79b6a58289c2d936a92e2277876bac7f0",
+    "data_set/raw_data/environment2/data/7.56_5.30_1.32/ch1_A8.csv": "8dd131c485ebe8a9d28290a0a2b2a690e0e04a273ed21889e0e6cdb5cc738113",
+    "data_set/raw_data/environment2/data/8.15_5.40_1.32/ch1_A1.csv": "94ace6ae6cf32c074c8435361f298ecae1bcfa0c96a47ca4be0d669867b4213f",
+    "data_set/raw_data/environment2/data/8.15_5.40_1.32/ch1_A2.csv": "64ff4583666b7b2e423f411a2e7b271277b843dfe52e627255aa7f9fb54ff756",
+    "data_set/raw_data/environment2/data/8.15_5.40_1.32/ch1_A3.csv": "a1695e5a7454811e36fed7b66f4817e9e72cd14b7e622303a94eba56af2629f2",
+    "data_set/raw_data/environment2/data/8.15_5.40_1.32/ch1_A4.csv": "68928d21b1117518c1f8cb7afd5adcdc83633c08a60acdca92b5968b2f13c9dd",
+    "data_set/raw_data/environment2/data/8.15_5.40_1.32/ch1_A5.csv": "d7d12d188ff9cd702f084b6d65b652d7c7acaa6ede2f556248c1f06fd259a0e8",
+    "data_set/raw_data/environment2/data/8.15_5.40_1.32/ch1_A6.csv": "c4d8bc967ae23387755d4c6bcf567af3303c35ad9bfde4ff9396067cdf75fe70",
+    "data_set/raw_data/environment2/data/8.15_5.40_1.32/ch1_A7.csv": "a053707cae56fc611dd3a32e5825067889067ff7e52e4f7d57688d92b5154d54",
+    "data_set/raw_data/environment2/data/8.15_5.40_1.32/ch1_A8.csv": "fad65e14fd29bd5504ab33df3c28fa22767631e478b712f353fa0741116e6cde",
+    "data_set/raw_data/environment2/data/9.94_5.60_1.32/ch1_A1.csv": "22a757d5485a80aca2feb4ce9b5969164e75bad7fc1f45582276c03c3e928a42",
+    "data_set/raw_data/environment2/data/9.94_5.60_1.32/ch1_A2.csv": "16bf9153e46c22ae63129414a94b5f9be44bffa9dd0d5e290006dabd7804713b",
+    "data_set/raw_data/environment2/data/9.94_5.60_1.32/ch1_A3.csv": "610d6764292dc18ae1d3c5324a5100475efb0ec502bdcdaf48d00baefff1e246",
+    "data_set/raw_data/environment2/data/9.94_5.60_1.32/ch1_A4.csv": "b450606d63ed3d963b8704e46201fcdf2163cc6b61da1895d563dc734691064a",
+    "data_set/raw_data/environment2/data/9.94_5.60_1.32/ch1_A5.csv": "dd77a8e60da1b7189c87404b76f9416ae895b73d9ee1c20dbac27baba5c8c643",
+    "data_set/raw_data/environment2/data/9.94_5.60_1.32/ch1_A6.csv": "7acebb3b69c67b9077430e5eadeedbf7b096e7780d7c9c64587293d0dc8ae4d2",
+    "data_set/raw_data/environment2/data/9.94_5.60_1.32/ch1_A7.csv": "90ae329d6ab5019860438857e5fe525a4dc1d967225b4beae311cf8d7f63f857",
+    "data_set/raw_data/environment2/data/9.94_5.60_1.32/ch1_A8.csv": "d8851938805a1b49c98b99ec320171a1ce56a401d8c9ba0236995c9da7f249e0",
+    "data_set/raw_data/environment3/data/1.67_9.33_1.20/ch1_A1.csv": "cb9b948dccba2a092051a8ecfe3bb04454b8b294d078dc5e1d672017a74ba559",
+    "data_set/raw_data/environment3/data/1.67_9.33_1.20/ch1_A2.csv": "c136626e41f10612583019260ab319fa23da50e0195159270da3d969719150e2",
+    "data_set/raw_data/environment3/data/1.67_9.33_1.20/ch1_A3.csv": "cdd7b95349c1eab20834fb3eadd9b37cb6032bb1de156e6a19bdc386e0a692e0",
+    "data_set/raw_data/environment3/data/1.67_9.33_1.20/ch1_A4.csv": "73e53bdf61c1639b7e88b354263e5553249bb0e727d1f656ed3ab5ef11de43e7",
+    "data_set/raw_data/environment3/data/1.67_9.33_1.20/ch1_A5.csv": "fb7f4a153253722641a3ae0cf718a5d72e05caaadbd257bf084b4e536b106aca",
+    "data_set/raw_data/environment3/data/1.67_9.33_1.20/ch1_A6.csv": "460b142b0b0295e125effdf758afe8a16abcdee3423ec728f1dba398e46c7de6",
+    "data_set/raw_data/environment3/data/1.67_9.33_1.20/ch1_A7.csv": "740292419a96594783a2ab41d320c908672b94e1eb243fe803ea88a0a6379676",
+    "data_set/raw_data/environment3/data/1.67_9.33_1.20/ch1_A8.csv": "0e778bf495a6e6a1a027ab90bf7102a6b710d11ecdae6e7e4100d3c28153abe8",
+    "data_set/raw_data/environment3/data/10.02_4.14_1.20/ch1_A1.csv": "01b3447e5ff9488a1b6bf73094c9c826e179d6b8910e673b6a2e2c9ae3a08bf9",
+    "data_set/raw_data/environment3/data/10.02_4.14_1.20/ch1_A2.csv": "be01c9ebf623d5e7914eb9232b5cafef7833535aaaea94e8afc777c0b18fe529",
+    "data_set/raw_data/environment3/data/10.02_4.14_1.20/ch1_A3.csv": "f3421f2dd611bbb12f790b7f40e8e4136c936eecb1e7c4f3bce44c53df84c90e",
+    "data_set/raw_data/environment3/data/10.02_4.14_1.20/ch1_A4.csv": "1c045ac6783b09cde968a43b999a0ead523d03dc5594965bec9f9a92e7e70488",
+    "data_set/raw_data/environment3/data/10.02_4.14_1.20/ch1_A5.csv": "61fc9a24bcbf520d7affc540c67baed85d9b2d0606876f05416d6e232e824d30",
+    "data_set/raw_data/environment3/data/10.02_4.14_1.20/ch1_A6.csv": "5edeaf5924fe2e409987ec03914f0609059a1a85b0055e94590b2ca5e8b05f75",
+    "data_set/raw_data/environment3/data/10.02_4.14_1.20/ch1_A7.csv": "7aa23e1b91e7bab32329a022712d67a95826310c413235129c59957db0b6bd8a",
+    "data_set/raw_data/environment3/data/10.02_4.14_1.20/ch1_A8.csv": "c9ca9ce9bf7d1796cccc476fc04f58b1088acf5b5cc262b7f7fcdbcef983a8c5",
+    "data_set/raw_data/environment3/data/10.58_3.93_1.20/ch1_A1.csv": "4a573f7ee5a66105bd00845daf054418778937c12c4ff1899e744ed57a6b0ae3",
+    "data_set/raw_data/environment3/data/10.58_3.93_1.20/ch1_A2.csv": "1a44cdfe8159f35d82844ee889a4eb87d00f66bc441becb248ebe0ed467ed414",
+    "data_set/raw_data/environment3/data/10.58_3.93_1.20/ch1_A3.csv": "402cb85bd5e8ccbd66a866cd648637e03dd2c11434fbab7dd8d8ab90d9ac9dc2",
+    "data_set/raw_data/environment3/data/10.58_3.93_1.20/ch1_A4.csv": "c724ed6014a1af434ec4da809dc22d686155fd8429f1f84b59f2f325ec9c3b05",
+    "data_set/raw_data/environment3/data/10.58_3.93_1.20/ch1_A5.csv": "9dfd6fef9ad774b1a75cfcc1c71642d99bc491d39281cf488f93036f7afa56ae",
+    "data_set/raw_data/environment3/data/10.58_3.93_1.20/ch1_A6.csv": "f673cd8654304b40c5cd5bed18b77accf9f34dcc0fedc0ef662aea4a65678e87",
+    "data_set/raw_data/environment3/data/10.58_3.93_1.20/ch1_A7.csv": "bfdd8e6e2987003e5371c26a931cd1bba69f23c996f05b347ece54242ef4e05c",
+    "data_set/raw_data/environment3/data/10.58_3.93_1.20/ch1_A8.csv": "5fd9fc27cf84de9444e48e3124d7fb3650eae5fd40e7ed76fe51b4eb3f2d34c5",
+    "data_set/raw_data/environment3/data/2.57_9.33_1.20/ch1_A1.csv": "823b9ff762085d7007b5aef266d41f6b60901a26a46df585e6fd45bf0e14c707",
+    "data_set/raw_data/environment3/data/2.57_9.33_1.20/ch1_A2.csv": "81613f8ef387a4c3086a0155d1913cdbadfe8ec3302c23d40f995397a8eb8093",
+    "data_set/raw_data/environment3/data/2.57_9.33_1.20/ch1_A3.csv": "6cd4e42f32d53aa123df00573a1333f933b3a6c83a6a7f1dc9b522192fec8db1",
+    "data_set/raw_data/environment3/data/2.57_9.33_1.20/ch1_A4.csv": "7e40b027287fe15801518d0d57a8cea699237a3f2699dacc6101db3c783d8735",
+    "data_set/raw_data/environment3/data/2.57_9.33_1.20/ch1_A5.csv": "af0e9027125fdf871914c1d0ceb781535f3286dc2932d63b991e9d06aeebb50d",
+    "data_set/raw_data/environment3/data/2.57_9.33_1.20/ch1_A6.csv": "26cb19c8cf85caae3d1ee92020bf16195115e30598be999343a82a6902709bc6",
+    "data_set/raw_data/environment3/data/2.57_9.33_1.20/ch1_A7.csv": "54628259bf5f8493218a18cc8b18b1ea9e8f94846612e585912dcad7ad70f882",
+    "data_set/raw_data/environment3/data/2.57_9.33_1.20/ch1_A8.csv": "b2dcf376554e33c63447f069dc67e68ee4f95efe4e0ab6b67fb8fe8d59a983e6",
+    "data_set/raw_data/environment3/data/3.49_7.65_1.20/ch1_A1.csv": "7bb75b449b76e409e1ff3b6ce6b8e165105cc87e97649f23b9b17864d56e43c5",
+    "data_set/raw_data/environment3/data/3.49_7.65_1.20/ch1_A2.csv": "32b96392685af9358f88a833f34cbb9668b5c1411b5a8e8d50ae9ce6bfba3aeb",
+    "data_set/raw_data/environment3/data/3.49_7.65_1.20/ch1_A3.csv": "50f97cfe898436af97b2edb4df81c0a705b3056a1b32526a34545295c6fcf146",
+    "data_set/raw_data/environment3/data/3.49_7.65_1.20/ch1_A4.csv": "4d61cd8200b66397d624e7d13a125c0d1bdd91b27da2500c3898617e43a82a97",
+    "data_set/raw_data/environment3/data/3.49_7.65_1.20/ch1_A5.csv": "257af2f427f601956fa10f026ad7dab41f9c5cd6264d583d14da54bda05355e9",
+    "data_set/raw_data/environment3/data/3.49_7.65_1.20/ch1_A6.csv": "9197ef6afb4b4b9ed29da411dbcd4970fdf855e52a467c4cb09aaa9f412f9ed0",
+    "data_set/raw_data/environment3/data/3.49_7.65_1.20/ch1_A7.csv": "2300a7c47b86b043f9ba2f55ec32ee33f3e59b04d557c847165e9433c0c2f465",
+    "data_set/raw_data/environment3/data/3.49_7.65_1.20/ch1_A8.csv": "ecee84ebe877e38a2bc3accb2df8973a6c608b1ffc8ec2ef7d93c1c8f8dd2c4f",
+    "data_set/raw_data/environment3/data/3.57_8.54_1.20/ch1_A1.csv": "33972adcc972f43fa9047f1efbaff2c7650cf37dbb3c46f39a5aff7042bb4c9f",
+    "data_set/raw_data/environment3/data/3.57_8.54_1.20/ch1_A2.csv": "4c05b1faee2678caf9f7cd5fdadb439272497e775fe865a30a9fd393414199bd",
+    "data_set/raw_data/environment3/data/3.57_8.54_1.20/ch1_A3.csv": "c3b826a787ca7497c3bd863ea91dd32e48ee354802dbe8f9a69d40ea7eb52f06",
+    "data_set/raw_data/environment3/data/3.57_8.54_1.20/ch1_A4.csv": "918853dda0f93144b541b15eef962f13451c4a8c08ec24b8b13c4b0ca3cc22d3",
+    "data_set/raw_data/environment3/data/3.57_8.54_1.20/ch1_A5.csv": "350bd7bfbc17123dfe445bb42307aabca1730a12bf73dbf049bfd2b47357b3f7",
+    "data_set/raw_data/environment3/data/3.57_8.54_1.20/ch1_A6.csv": "61baf77fe30ad2ed1dac28a049bb8b22b32e8e04a963fd2895e957bf4196c33a",
+    "data_set/raw_data/environment3/data/3.57_8.54_1.20/ch1_A7.csv": "c31fbfc151f10a4d62e0a36c1e86f03af72ae65d0a5e2c210f9d0401148224b1",
+    "data_set/raw_data/environment3/data/3.57_8.54_1.20/ch1_A8.csv": "002c2898f83278dedf9de9267a2641138d348338b7ef3917a64d55ae56a14c86",
+    "data_set/raw_data/environment3/data/6.23_4.73_1.20/ch1_A1.csv": "162584d07174e4f180231771a4ae77aa1f3d431b32c7a5f3328aa6c7b334461d",
+    "data_set/raw_data/environment3/data/6.23_4.73_1.20/ch1_A2.csv": "61cdacf9a0a9ab1ec11f7672d6af2c85ae3aa18a800acbec775d7ec51080fdc5",
+    "data_set/raw_data/environment3/data/6.23_4.73_1.20/ch1_A3.csv": "e12100fc9cdbac8633effe0326f06a3ccb5a63213ac3e6d93f988033770ba538",
+    "data_set/raw_data/environment3/data/6.23_4.73_1.20/ch1_A4.csv": "a624bf29d9456ebc2ecfc6a892c38382cae12f48c042bd1f7e5d681b93e5f318",
+    "data_set/raw_data/environment3/data/6.23_4.73_1.20/ch1_A5.csv": "2293bb60863cccc3ba06d47f8b1dcc05ae6dae2b62a812c136ac8e95d066ceab",
+    "data_set/raw_data/environment3/data/6.23_4.73_1.20/ch1_A6.csv": "8368cb1972048a31ebf23017eb397545a53af3fd9b3672e3d84269105e928e8a",
+    "data_set/raw_data/environment3/data/6.23_4.73_1.20/ch1_A7.csv": "4ebf69cf7e1c3127c0dd29d479928d8519486904fa572c02565996894436a00b",
+    "data_set/raw_data/environment3/data/6.23_4.73_1.20/ch1_A8.csv": "e9794579b13f366cc9a03887c13e226874a8bbecc717df266b9cb28087614295",
+    "data_set/raw_data/environment3/data/7.42_4.63_1.20/ch1_A1.csv": "c9403f30d4bd49ccdc6ed5101ce1650027bde1521573bba59060386766182eb3",
+    "data_set/raw_data/environment3/data/7.42_4.63_1.20/ch1_A2.csv": "3fad212fa917473106b78ab82efd0c4f26b149b79ffb89608ceea188e71f612e",
+    "data_set/raw_data/environment3/data/7.42_4.63_1.20/ch1_A3.csv": "c20249c0ed7c069bd2ff65cd4c755dc7830b0b4060e111b6b96afbca770a1d94",
+    "data_set/raw_data/environment3/data/7.42_4.63_1.20/ch1_A4.csv": "1eacd14e79d13e616679bfae582fedc68f39e2fbf8299cf818c3e5f38c33740e",
+    "data_set/raw_data/environment3/data/7.42_4.63_1.20/ch1_A5.csv": "244b77880fcad1ff4fc5a7fc73b8162b013361949826343a76f1545c58877764",
+    "data_set/raw_data/environment3/data/7.42_4.63_1.20/ch1_A6.csv": "367209fca2aa9a22ee7f5a0f4823bde8353759ba4b34bc21ebac72d428eccb34",
+    "data_set/raw_data/environment3/data/7.42_4.63_1.20/ch1_A7.csv": "27cfcd6443e197be6c0df377a86dd1b2a25aa4ff3fa57fea184f541759d81323",
+    "data_set/raw_data/environment3/data/7.42_4.63_1.20/ch1_A8.csv": "9b3cea47e31aa300f1ae428951e41abadcab2e3d5c487a5808aea5f5e78b8d81",
+    "data_set/raw_data/environment3/data/9.28_5.76_1.20/ch1_A1.csv": "7808934b24b75dfa2098ed68d848913b53816885778f047cc57fa037eb2df11c",
+    "data_set/raw_data/environment3/data/9.28_5.76_1.20/ch1_A2.csv": "0ff5b7badb76507400886a5f6539f2e9f6ce8c49b7c4c905d17b942497dda845",
+    "data_set/raw_data/environment3/data/9.28_5.76_1.20/ch1_A3.csv": "22800a28faaf8c42f83d553334f218332b26eb7cd408008975aeb4f12ca7a6fd",
+    "data_set/raw_data/environment3/data/9.28_5.76_1.20/ch1_A4.csv": "d77c8fa463159f0ad3b89368bc4d979b1d060d44695c0163e932e2d8ac4cc3b6",
+    "data_set/raw_data/environment3/data/9.28_5.76_1.20/ch1_A5.csv": "e35deff21c25f234949daef3fec940354eec98dc314a2d1b16506445897d5dc1",
+    "data_set/raw_data/environment3/data/9.28_5.76_1.20/ch1_A6.csv": "2a6a68c3aebab09520d0733b056de22ce97f9cd531e7969b58f7cc4b9db3f227",
+    "data_set/raw_data/environment3/data/9.28_5.76_1.20/ch1_A7.csv": "e65a069a077009ef4adec7c912f30a05a8d1f97193bec9c3cd2107e99d5a0122",
+    "data_set/raw_data/environment3/data/9.28_5.76_1.20/ch1_A8.csv": "0e6209f16f20cf34ec5ed9c728ac44e3d9bd20b6d41702cb6a2468325dba9084",
+    "data_set/raw_data/environment3/data/9.48_4.41_1.20/ch1_A1.csv": "91c4b66eec8d926889716d05ff5611271e4200e706a0e49013054995cc4648f6",
+    "data_set/raw_data/environment3/data/9.48_4.41_1.20/ch1_A2.csv": "50ce4292557a1614eaca1a7e893045aac8b7a931550df5841df38e047cb2c3fc",
+    "data_set/raw_data/environment3/data/9.48_4.41_1.20/ch1_A3.csv": "e699cc30c89b430895188cc9c31f9a842d8a29efde3475c03e7210a0a1df0673",
+    "data_set/raw_data/environment3/data/9.48_4.41_1.20/ch1_A4.csv": "a4f17f78e8d24e82472fa486c50e1a1c3fea19196fe29a9e1b0df37e0440b4af",
+    "data_set/raw_data/environment3/data/9.48_4.41_1.20/ch1_A5.csv": "ebbefa83c676eb162c4a58212c02063fa7137682fa85cedcf76b8b8985538dc4",
+    "data_set/raw_data/environment3/data/9.48_4.41_1.20/ch1_A6.csv": "7180460211465675d172c477bd63edbbc07e8ed2783ea6795f5ea2d6396d5a4c",
+    "data_set/raw_data/environment3/data/9.48_4.41_1.20/ch1_A7.csv": "b6627afa12942b99a5619419c561ec3c4cc9a01a299e20ccc3e97f699429d868",
+    "data_set/raw_data/environment3/data/9.48_4.41_1.20/ch1_A8.csv": "a6c40c2972c4d7b27081517883ebfa6076dac2912418208074c53683b6bcf2d6",
+    "data_set/raw_data/environment3/data/9.87_8.32_1.20/ch1_A1.csv": "f9a5943415e980990bf4d06b1b4e22562cd12366bd961fdf80519d4709b964d1",
+    "data_set/raw_data/environment3/data/9.87_8.32_1.20/ch1_A2.csv": "47a74405b57dab368423e6bb4a31d58489ba5f4ff2420a39adb322bb2f2001fe",
+    "data_set/raw_data/environment3/data/9.87_8.32_1.20/ch1_A3.csv": "2873e9449c41eb5a968e2fd8466063d93b58bfa8b578b479bfe020056b849739",
+    "data_set/raw_data/environment3/data/9.87_8.32_1.20/ch1_A4.csv": "b7b2cef865151a5206ef75396c5287e27d4e1c1a07ca89c6ef65813cca36013c",
+    "data_set/raw_data/environment3/data/9.87_8.32_1.20/ch1_A5.csv": "1f5ac520df3234f05b76704ff874f2a7551119e8950951e93053c64640b86cd6",
+    "data_set/raw_data/environment3/data/9.87_8.32_1.20/ch1_A6.csv": "ca6ea3ef4960037ffa73825bf65b1fde16bb7245a2afe12203b1fa9337a358ff",
+    "data_set/raw_data/environment3/data/9.87_8.32_1.20/ch1_A7.csv": "1c4cd88c1f9d7271e40fbfe46bf008e26f77550dc18de8117576621fb43eed2d",
+    "data_set/raw_data/environment3/data/9.87_8.32_1.20/ch1_A8.csv": "7a7437fc85ee2765d9d414bbf340eba669d019b60eef1e20dbba3ed4946f2951",
+    "data_set/raw_data/environment3/data/9.88_8.62_1.20/ch1_A1.csv": "85750e449cff5d40b9302b0cf456e39f41f0cf2e4816cb5412a9b98f2a14318a",
+    "data_set/raw_data/environment3/data/9.88_8.62_1.20/ch1_A2.csv": "83b0d13aee5d5d1a56b6611954e13b40f35bbf5d029fdd5f375a267067b0cc52",
+    "data_set/raw_data/environment3/data/9.88_8.62_1.20/ch1_A3.csv": "604f16c6fa99351c5d5c5d18b589f44b04e79899194d8e411b5b6d6df0bed371",
+    "data_set/raw_data/environment3/data/9.88_8.62_1.20/ch1_A4.csv": "f496e2afc1917848ce3a0bcfb51ac1d198cda2811952aba0b877488266b1dab1",
+    "data_set/raw_data/environment3/data/9.88_8.62_1.20/ch1_A5.csv": "2e2cee5b2791ea22200de7180f05ac6de6c176d87f73436984aa5c58a22bb456",
+    "data_set/raw_data/environment3/data/9.88_8.62_1.20/ch1_A6.csv": "55b2d10f1ed9f878760c9700fa16fb7dfdef73010caf77a839696e856937547a",
+    "data_set/raw_data/environment3/data/9.88_8.62_1.20/ch1_A7.csv": "fb8d1e977c789b6813dbea681e57e164f6782e0356051d00e0ca80165c558603",
+    "data_set/raw_data/environment3/data/9.88_8.62_1.20/ch1_A8.csv": "a923a3c24f4bba1481c4c8851fb78dd9f105eadfd6821ac8de368248bb76b276"
+  }
+}

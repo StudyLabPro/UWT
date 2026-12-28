@@ -1,3 +1,4 @@
+import { Observatory } from './Observatory'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { slides } from '../data/slides'
 import { useLang } from '../i18n/language'
@@ -5,7 +6,8 @@ import { useLang } from '../i18n/language'
 const total = slides.length
 
 export function HomeSlides() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
+  const ru = lang === 'ru'
   const [index, setIndex] = useState(0)
   const [trackHeight, setTrackHeight] = useState<number>()
   const cardRefs = useRef<Array<HTMLElement | null>>([])
@@ -18,7 +20,7 @@ export function HomeSlides() {
   useLayoutEffect(() => {
     const node = cardRefs.current[index]
     if (node) setTrackHeight(node.offsetHeight)
-  }, [index])
+  }, [index, lang])
 
   useEffect(() => {
     const onResize = () => {
@@ -27,10 +29,11 @@ export function HomeSlides() {
     }
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
-  }, [index])
+  }, [index, lang])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if(event.defaultPrevented || (event.target as HTMLElement)?.closest('button, input, canvas, a'))return
       if (event.key === 'ArrowRight') setIndex((i) => (i + 1) % total)
       if (event.key === 'ArrowLeft') setIndex((i) => (i - 1 + total) % total)
     }
@@ -55,41 +58,18 @@ export function HomeSlides() {
 
   return (
     <section className="page homePage">
-      <div className="homeHero">
-        <div className="heroCopy">
-          <p className="kicker">Unified Whole Theory · ТЕЦ — Теория Единого Целого</p>
-          <h1>Пространство и время рождаются из отношений</h1>
-          <p className="heroLead">
-            UWT — реляционная физическая программа: Единое Целое → части → различимость → отношения → пространство,
-            время, движение. Ни одна из этих сущностей не постулируется заранее — каждая выводится из истории
-            изменений отношений между частями.
-          </p>
-          <p className="heroLead">
-            Этот атлас проводит через теорию за {total} шагов: от одной неразличимой точки — до проверяемой
-            вычислительной модели с волновой функцией, массой-как-устойчивостью и прогнозом будущего состояния.
-          </p>
-          <div className="homeStats">
-            <div><strong>{total}</strong><span>шагов теории</span></div>
-            <div><strong>9</strong><span>выведенных величин</span></div>
-            <div><strong>1</strong><span>финальная формула</span></div>
-          </div>
-        </div>
-        <div className="relationGlyph" aria-hidden="true">
-          {Array.from({ length: 10 }).map((_, i) => <span key={i} style={{ '--i': i } as React.CSSProperties} />)}
-        </div>
-      </div>
-
-      <div className="slideCarousel">
+      <Observatory />
+      <div id="theory" className="slideCarousel">
         <div className="carouselHead">
           <div>
-            <p className="kicker">Путешествие по теории</p>
-            <h2>{total} слайдов, один вывод</h2>
+            <p className="kicker">{ru?'Путешествие по теории':'Explore the theory'}</p>
+            <h2>{ru?'От частей к целому':'From parts to the whole'}</h2>
           </div>
-          <p className="carouselHint">← → пролистать · клик по точке · свайп</p>
+          <p className="carouselHint">{ru?'Листай стрелками или смахни вбок':'Swipe or use the arrow keys'}</p>
         </div>
 
         <div className="carouselStage">
-          <button className="carouselArrow prev" onClick={prev} aria-label="Предыдущий слайд">‹</button>
+          <button className="carouselArrow prev" onClick={prev} aria-label={ru?'Предыдущий слайд':'Previous slide'}>‹</button>
 
           <div
             className="carouselViewport"
@@ -118,7 +98,7 @@ export function HomeSlides() {
             </div>
           </div>
 
-          <button className="carouselArrow next" onClick={next} aria-label="Следующий слайд">›</button>
+          <button className="carouselArrow next" onClick={next} aria-label={ru?'Следующий слайд':'Next slide'}>›</button>
         </div>
 
         <div className="carouselFoot">
@@ -129,7 +109,7 @@ export function HomeSlides() {
                 key={item.id}
                 className={i === index ? 'dot active' : 'dot'}
                 onClick={() => goTo(i)}
-                aria-label={`Слайд ${i + 1} из ${total}: ${t(item.eyebrow)}`}
+                aria-label={ru?`Слайд ${i + 1} из ${total}. ${t(item.eyebrow)}`:`Slide ${i + 1} of ${total}. ${t(item.eyebrow)}`}
                 title={t(item.title)}
               />
             ))}

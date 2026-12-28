@@ -1,3 +1,5 @@
+import { useLang } from '../i18n/language'
+import { PhaseSweep } from './PhaseSweep'
 import { useMemo, useState } from 'react'
 import { RangeControl } from './RangeControl'
 
@@ -18,10 +20,12 @@ function modeParams(mode: Mode) {
 }
 
 export function NeuromorphicBrainSimulation({ embedded = false }: { embedded?: boolean }) {
+  const ru=useLang().lang==='ru'
   const [neuronsCount, setNeuronsCount] = useState(42)
   const [activity, setActivity] = useState(54)
   const [mode, setMode] = useState<Mode>('focus')
-  const [viewCenter, setViewCenter] = useState(0)
+  const [selectedNeuron, setViewCenter] = useState(0)
+  const viewCenter = Math.min(selectedNeuron, neuronsCount-1)
   const params = modeParams(mode)
 
   const neurons = useMemo(() => {
@@ -66,25 +70,26 @@ export function NeuromorphicBrainSimulation({ embedded = false }: { embedded?: b
   return (
     <section className={embedded ? 'brainLab embeddedVisualizer visualizerShell' : 'brainLab visualizerShell'}>
       <div className="sectionHeader compact visualizerHeader">
-        <p className="kicker">Третий визуализатор · нейроморфные сети</p>
-        <h2>Связи в мозгу как реляционная система</h2>
-        <p>Нейроны — части, синапсы — отношения, импульсы — изменение отношений, память — устойчивые структуры связей.</p>
+        <p className="kicker">{ru?'Нейроморфная сеть':'Neuromorphic network'}</p>
+        <h2>{ru?'Активность нейронов':'Neural activity'}</h2>
+        <p>{ru?'Выбери нейрон и нажми «Пуск». В каком режиме больше связей передают импульсы?':'Select a neuron and press Play. Which mode has the most active links?'}</p>
       </div>
 
       <div className="visualizerGrid brainGrid">
         <div className="brainControls glass visualizerControls">
-          <label>Нейроны <strong>{neuronsCount}</strong><span>Количество узлов сети; больше нейронов — больше возможных синаптических отношений.</span><RangeControl min={8} max={96} value={neuronsCount} onChange={setNeuronsCount} /></label>
-          <label>Активность <strong>{activity}</strong><span>Уровень возбуждения: чем выше, тем больше нейронов и связей переходят в импульсный режим.</span><RangeControl min={0} max={100} value={activity} onChange={setActivity} /></label>
-          <label>Локальный центр <strong>N{viewCenter + 1}</strong><span>Нейрон, относительно которого подсвечиваются связи; аналог центра описания в UWT.</span><RangeControl min={0} max={Math.max(0, neuronsCount - 1)} value={Math.min(viewCenter, neuronsCount - 1)} onChange={setViewCenter} /></label>
-          <label>Режим сети<span>Покой, фокус, память и перегрузка меняют порог возбуждения, пластичность и устойчивость связей.</span></label>
+          <label>{ru?'Нейроны':'Neurons'} <strong>{neuronsCount}</strong><span>{ru?'Чем больше нейронов, тем больше возможных связей.':'Number of nodes in the network.'}</span><RangeControl min={8} max={96} value={neuronsCount} onChange={setNeuronsCount} /></label>
+          <label>{ru?'Активность':'Activity'} <strong>{activity}</strong><span>{ru?'Уровень возбуждения: чем выше, тем больше нейронов и связей переходят в импульсный режим.':'Vary excitation and watch active links.'}</span><RangeControl min={0} max={100} value={activity} onChange={setActivity} /></label>
+          <label>{ru?'Локальный центр':'View centre'} <strong>N{viewCenter + 1}</strong><span>{ru?'Выбери нейрон, чтобы подсветить его связи.':'Highlights the selected neuron and its links.'}</span><RangeControl min={0} max={Math.max(0, neuronsCount - 1)} value={viewCenter} onChange={setViewCenter} /></label>
+          <label>{ru?'Режим сети':'Network mode'} <span>{ru?'Покой, фокус, память и перегрузка меняют порог возбуждения, пластичность и устойчивость связей.':'Each mode sets threshold and plasticity.'}</span></label>
           <div className="phaseButtons">
-            {(['rest', 'focus', 'memory', 'overload'] as Mode[]).map((item) => <button key={item} type="button" className={mode === item ? 'active' : ''} onClick={() => setMode(item)}>{modeLabels[item]}</button>)}
+            {(['rest', 'focus', 'memory', 'overload'] as Mode[]).map((item) => <button key={item} type="button" className={mode === item ? 'active' : ''} onClick={() => setMode(item)}>{ru?modeLabels[item]:item}</button>)}
           </div>
-          <div className="formulaBox">нейронная мысль = устойчивый путь импульсов</div>
+          <div className="formulaBox">{ru?'Активные связи передают импульсы':'Active links carry spikes'}</div>
         </div>
 
         <div className="brainStage visualizerStage">
-          <svg viewBox="0 0 100 100" className="brainSvg" role="img" aria-label="Нейроморфная сеть мозга">
+          <PhaseSweep labels={['Активность', 'Activity']} value={activity} change={setActivity} />
+          <svg viewBox="0 0 100 100" className="brainSvg" role="img" aria-label={ru?'Нейроны и их связи':'Neurons and their connections'}>
             <defs>
               <radialGradient id="neuronGlow"><stop offset="0" stopColor="#f4f1e8" /><stop offset="0.45" stopColor="#7ee0b8" /><stop offset="1" stopColor="#2f80ed" /></radialGradient>
               <filter id="softGlow"><feGaussianBlur stdDeviation="1.4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
@@ -94,19 +99,19 @@ export function NeuromorphicBrainSimulation({ embedded = false }: { embedded?: b
               const a = neurons[synapse.a]
               const b = neurons[synapse.b]
               const className = synapse.active ? 'synapse active' : synapse.stable ? 'synapse stable' : 'synapse'
-              return <line key={index} x1={a.x} y1={a.y} x2={b.x} y2={b.y} className={className} opacity={synapse.active ? 0.95 : synapse.stable ? 0.72 : synapse.weight * 0.32} />
+              return <line key={index} x1={a.x} y1={a.y} x2={b.x} y2={b.y} className={className} data-center={a.id===viewCenter||b.id===viewCenter} opacity={synapse.active ? 0.95 : synapse.stable ? 0.72 : synapse.weight * 0.32} />
             })}
             {neurons.map((neuron) => <g key={neuron.id} onClick={() => setViewCenter(neuron.id)} className="neuronGroup"><circle cx={neuron.x} cy={neuron.y} r={neuron.id === viewCenter ? 3.9 : neuron.active ? 2.8 : 1.9} className={neuron.id === viewCenter ? 'neuron center' : neuron.active ? 'neuron active' : 'neuron'} /><text x={neuron.x + 2.2} y={neuron.y - 1.8} className="neuronLabel">{neuron.id + 1}</text></g>)}
           </svg>
           <div className="metricsGrid matterMetrics">
-            <div title="Текущий режим работы нейроморфной сети."><small>Режим</small><strong>{modeLabels[mode]}</strong><span>состояние сети</span></div>
-            <div title="Нейроны, заряд которых выше порога возбуждения."><small>Активные нейроны</small><strong>{activeNeurons}</strong><span>возбуждённые части</span></div>
-            <div title="Синапсы, по которым сейчас проходит импульс."><small>Импульсные связи</small><strong>{activeSynapses}</strong><span>активные отношения</span></div>
-            <div title="Связи, которые сохраняются без перегрузки и могут моделировать память."><small>Устойчивые связи</small><strong>{stableSynapses}</strong><span>след памяти</span></div>
-            <div title="Доля устойчивых связей среди всех синапсов."><small>Когерентность</small><strong>{coherence}%</strong><span>согласованность сети</span></div>
-            <div title="Оценка энергии передачи импульсов."><small>Энергия сигнала</small><strong>{signalEnergy}</strong><span>стоимость активности</span></div>
-            <div title="Способность сети перестраивать веса синапсов."><small>Пластичность</small><strong>{Math.round(params.plasticity * 100)}%</strong><span>обучаемость связей</span></div>
-            <div title="Нейрон, выбранный как локальный центр описания."><small>Центр</small><strong>N{viewCenter + 1}</strong><span>точка наблюдения</span></div>
+            <div title={ru?'Текущий режим работы нейроморфной сети.':'Mode · Network state'}><small>{ru?'Режим':'Mode'}</small><strong>{ru?modeLabels[mode]:mode}</strong><span>{ru?'состояние сети':'Network state'}</span></div>
+            <div title={ru?'Нейроны, заряд которых выше порога возбуждения.':'Active neurons · Excited nodes'}><small>{ru?'Активные нейроны':'Active neurons'}</small><strong>{activeNeurons}</strong><span>{ru?'возбуждённые части':'Excited nodes'}</span></div>
+            <div title={ru?'Синапсы, по которым сейчас проходит импульс.':'Active links · Firing connections'}><small>{ru?'Импульсные связи':'Active links'}</small><strong>{activeSynapses}</strong><span>{ru?'активные отношения':'Firing connections'}</span></div>
+            <div title={ru?'Связи, которые сохраняются без перегрузки и могут моделировать память.':'Stable links · Memory trace'}><small>{ru?'Устойчивые связи':'Stable links'}</small><strong>{stableSynapses}</strong><span>{ru?'след памяти':'Memory trace'}</span></div>
+            <div title={ru?'Доля устойчивых связей среди всех синапсов.':'Coherence · Consistency'}><small>{ru?'Когерентность':'Coherence'}</small><strong>{coherence}%</strong><span>{ru?'согласованность сети':'Consistency'}</span></div>
+            <div title={ru?'Оценка энергии передачи импульсов.':'Signal energy · Activity cost'}><small>{ru?'Энергия сигнала':'Signal energy'}</small><strong>{signalEnergy}</strong><span>{ru?'стоимость активности':'Activity cost'}</span></div>
+            <div title={ru?'Способность сети перестраивать веса синапсов.':'Plasticity · Adaptability'}><small>{ru?'Пластичность':'Plasticity'}</small><strong>{Math.round(params.plasticity * 100)}%</strong><span>{ru?'обучаемость связей':'Adaptability'}</span></div>
+            <div title={ru?'Нейрон, выбранный как локальный центр описания.':'Centre · Selected neuron'}><small>{ru?'Центр':'Centre'}</small><strong>N{viewCenter + 1}</strong><span>{ru?'точка наблюдения':'Selected neuron'}</span></div>
           </div>
         </div>
       </div>

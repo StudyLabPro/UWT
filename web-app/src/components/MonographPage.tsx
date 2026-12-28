@@ -745,14 +745,13 @@ export function MonographPage() {
           <p className="kicker">Полная монография</p>
           <h1>Теория Единого Целого</h1>
           <p>
-            Текст собран из исходного LaTeX-файла. Главы переключаются через оглавление, формулы отрисованы
-            KaTeX с расшифровкой обозначений.
+            Выбери главу в оглавлении. Рядом с формулами есть пояснения к обозначениям.
           </p>
         </div>
         <div className="monographStats" aria-label="Сводка монографии">
           <div>
             <strong>{chapterSections.length}</strong>
-            <span>переключаемых глав</span>
+            <span>глав</span>
           </div>
           <div>
             <strong>{formulaCount}</strong>

@@ -1,3 +1,5 @@
+import { useLang } from '../i18n/language'
+import { PhaseSweep } from './PhaseSweep'
 import { useMemo, useState } from 'react'
 import { RangeControl } from './RangeControl'
 
@@ -8,8 +10,8 @@ const POTENTIAL_ALPHA = 0.002
 const M0 = 0.1
 const MSCALE = 10
 
-const QUANTUM_COLOR = '#d97706'
-const CLASSICAL_COLOR = '#059669'
+const QUANTUM_COLOR = '#ff9144'
+const CLASSICAL_COLOR = '#6be5ff'
 
 function mulberry32(seed: number) {
   let a = seed | 0
@@ -176,6 +178,7 @@ function phaseColor(value: number) {
 }
 
 export function WaveFunctionSimulation({ embedded = false }: { embedded?: boolean }) {
+  const ru=useLang().lang==='ru'
   const [parts, setParts] = useState(10)
   const [steps, setSteps] = useState(60)
   const [centerRaw, setCenterRaw] = useState(0)
@@ -204,34 +207,32 @@ export function WaveFunctionSimulation({ embedded = false }: { embedded?: boolea
   return (
     <section className={embedded ? 'waveLab embeddedVisualizer visualizerShell' : 'waveLab visualizerShell'}>
       <div className="sectionHeader compact visualizerHeader">
-        <p className="kicker">Визуализация ψ · демо</p>
-        <h2>Волновая функция из отношений</h2>
-        <p>
-          ψ не постулируется: амплитуда вклада каждой части — корень из устойчивости её отношения к центру описания, фаза — накопленное действие
-          S/ħ по истории отношений. Браузерная модель зеркалит Python-модуль <code>uwt_modeling.wavefunction</code> в одном измерении решётки Z<sub>64</sub>.
-        </p>
+        <p className="kicker">{ru?'Волновая функция ψ':'Wave function ψ'}</p>
+        <h2>{ru?'Интерференция волн':'Wave interference'}</h2>
+        <p>{ru?'Измени число шагов. В каждом из 64 узлов высота луча показывает вероятность, а цвет — фазу волновой функции.':'Change the number of steps. At each of the 64 sites, bar height shows probability and colour shows phase.'}</p>
       </div>
 
       <div className="visualizerGrid labGrid">
         <div className="controlPanel glass visualizerControls">
-          <label>Части <strong>{parts}</strong><span>Сколько частей строит суперпозицию; каждая часть кроме центра даёт один волновой пакет.</span><RangeControl min={2} max={24} value={parts} onChange={setParts} /></label>
-          <label>Шаги истории <strong>{steps}</strong><span>Длина истории отношений: действие S и устойчивость w накапливаются по шагам — фазы «закручиваются» со временем.</span><RangeControl min={1} max={200} value={steps} onChange={setSteps} /></label>
-          <label>Центр описания <strong>A{center + 1}</strong><span>Часть, «глазами» которой строится ψ; все отношения считаются относительно неё.</span><RangeControl min={0} max={parts - 1} value={center} onChange={setCenterRaw} /></label>
-          <label>Постоянная ħ eff <strong>{hbar.toFixed(1)}</strong><span>Делитель фазы e^(iS/ħ): меньше ħ — быстрее вращаются фазы и резче интерференция.</span><RangeControl min={2} max={40} value={hbarX10} onChange={setHbarX10} /></label>
-          <label>Ширина пакета σ <strong>{sigma.toFixed(1)}</strong><span>Ширина гауссова пакета вокруг каждой части: уже пакет — точнее позиция, шире разброс импульса.</span><RangeControl min={5} max={50} value={sigmaX10} onChange={setSigmaX10} /></label>
-          <label>Сценарий <strong>{scenario}</strong><span>Зерно генератора истории: детерминированно порождает новую вселенную отношений.</span><RangeControl min={0} max={999} value={scenario} onChange={setScenario} /></label>
+          <label>{ru?'Части':'Parts'} <strong>{parts}</strong><span>{ru?'Каждая часть, кроме центра, добавляет один волновой пакет.':'Each part except the centre contributes a wave packet.'}</span><RangeControl min={2} max={24} value={parts} onChange={setParts} /></label>
+          <label>{ru?'Шаги истории':'History steps'} <strong>{steps}</strong><span>{ru?'Проследи, как меняется фаза с каждым шагом.':'Track how phase changes as the history grows.'}</span><RangeControl min={1} max={200} value={steps} onChange={setSteps} /></label>
+          <label>{ru?'Центр описания':'Reference part'} <strong>A{center + 1}</strong><span>{ru?'Модель отсчитывает расстояния от выбранной части.':'The selected origin for ψ.'}</span><RangeControl min={0} max={parts - 1} value={center} onChange={setCenterRaw} /></label>
+          <label>{ru?'Постоянная ħ eff':'Effective ħ'} <strong>{hbar.toFixed(1)}</strong><span>{ru?'Чем меньше ħ, тем быстрее меняется фаза.':'Lower values rotate phases faster.'}</span><RangeControl min={2} max={40} value={hbarX10} onChange={setHbarX10} /></label>
+          <label>{ru?'Ширина пакета σ':'Packet width σ'} <strong>{sigma.toFixed(1)}</strong><span>{ru?'Чем уже пакет, тем точнее задано положение части.':'A narrower packet localises position.'}</span><RangeControl min={5} max={50} value={sigmaX10} onChange={setSigmaX10} /></label>
+          <label>{ru?'Сценарий':'Scenario seed'} <strong>{scenario}</strong><span>{ru?'Один и тот же номер воспроизводит ту же историю.':'Choose a repeatable history.'}</span><RangeControl min={0} max={999} value={scenario} onChange={setScenario} /></label>
           <div className="formulaBox">ψ(u) = Σⱼ √wⱼ · e^(iSⱼ/ħ) · K(u−xⱼ)</div>
         </div>
 
         <div className="waveStage visualizerStage">
+          <PhaseSweep labels={['История', 'History']} value={steps} change={setSteps} min={1} max={200} />
           <div className="waveViewport">
-            <article className="wavePrimaryPanel" aria-label="Главный экран волновой функции">
+            <article className="wavePrimaryPanel" aria-label={ru?'Волновая функция':'Wave function'}>
               <div className="wavePanelHeader">
                 <span>ψ ENGINE</span>
-                <strong>Z₆₄ · phase ring</strong>
-                <small>{parts - 1} пакетов · пик u={model.peakSite}</small>
+                <strong>Z₆₄ · {ru?'кольцо фаз':'phase ring'}</strong>
+                <small>{parts - 1} {ru?'пакетов · пик':'packets · peak'} u={model.peakSite}</small>
               </div>
-              <svg viewBox="0 0 100 92" className="waveSvg waveOrbitalSvg" role="img" aria-label="Плотность вероятности и фаза волновой функции на круговой решётке">
+              <svg viewBox="0 0 100 92" className="waveSvg waveOrbitalSvg" role="img" aria-label={ru?'Вероятность и фаза на кольце':'Probability and phase on a ring'}>
                 <circle cx="50" cy="46" r="26" className="waveRing" />
                 {model.probability.map((value, u) => {
                   const angle = (u / N) * 2 * Math.PI - Math.PI / 2
@@ -248,7 +249,7 @@ export function WaveFunctionSimulation({ embedded = false }: { embedded?: boolea
                       strokeWidth="1.1"
                       strokeLinecap="round"
                     >
-                      <title>{`u=${u} · |ψ|²=${value.toFixed(4)} · фаза=${model.phase[u].toFixed(2)} рад`}</title>
+                      <title>{`u=${u} · |ψ|²=${value.toFixed(4)} · ${ru?'фаза':'phase'}=${model.phase[u].toFixed(2)} ${ru?'рад':'rad'}`}</title>
                     </line>
                   )
                 })}
@@ -258,7 +259,7 @@ export function WaveFunctionSimulation({ embedded = false }: { embedded?: boolea
                   return (
                     <g key={j}>
                       <circle cx={50 + Math.cos(angle) * 22} cy={46 + Math.sin(angle) * 22} r={isCenter ? 2 : 1.3} className={isCenter ? 'wavePart center' : 'wavePart'}>
-                        <title>{isCenter ? `A${j + 1} — центр описания` : `часть A${j + 1}, узел ${position}`}</title>
+                        <title>{isCenter ? `A${j + 1} · ${ru?'центр':'origin'}` : `A${j + 1} · ${ru?'узел':'site'} ${position}`}</title>
                       </circle>
                     </g>
                   )
@@ -269,24 +270,24 @@ export function WaveFunctionSimulation({ embedded = false }: { embedded?: boolea
                   ))}
                   <text x="36.4" y="90.4" textAnchor="end" className="waveAxisText">−π</text>
                   <text x="63.6" y="90.4" className="waveAxisText">+π</text>
-                  <text x="50" y="86.4" textAnchor="middle" className="waveAxisText">фаза arg ψ</text>
+                  <text x="50" y="86.4" textAnchor="middle" className="waveAxisText">{ru?'фаза arg ψ':'Phase arg ψ'}</text>
                 </g>
               </svg>
 
               <div className="waveLegend" role="list">
-                <span role="listitem"><span className="chip" style={{ background: QUANTUM_COLOR }} />|ψ(u)|² — квантовая плотность</span>
-                <span role="listitem"><span className="chip" style={{ background: CLASSICAL_COLOR }} />Σw·K² — смесь без фаз</span>
+                <span role="listitem"><span className="chip" style={{ background: QUANTUM_COLOR }} />{ru?'|ψ(u)|² — квантовая плотность':'|ψ(u)|² — quantum density'}</span>
+                <span role="listitem"><span className="chip" style={{ background: CLASSICAL_COLOR }} />{ru?'Σw·K² — смесь без фаз':'Σw·K² — phase-free mixture'}</span>
               </div>
             </article>
 
             <div className="waveAuxGrid">
               <article className="waveAuxPanel">
-                <p className="waveChartTitle">Плотность / классическая смесь</p>
+                <p className="waveChartTitle">{ru?'Плотность / классическая смесь':'Density / classical mixture'}</p>
                 <svg
                   viewBox="0 0 100 40"
                   className="waveSvg waveDensitySvg"
                   role="img"
-                  aria-label="Сравнение квантовой плотности вероятности с классической смесью пакетов"
+                  aria-label={ru?'Сравнение вероятностей с учётом фазы и без неё':'Probabilities with and without phase'}
                   onMouseMove={(event) => {
                     const box = event.currentTarget.getBoundingClientRect()
                     const relative = ((event.clientX - box.left) / box.width) * 100
@@ -305,7 +306,7 @@ export function WaveFunctionSimulation({ embedded = false }: { embedded?: boolea
                     <g>
                       <line x1={4 + (hoverSite * 92) / (N - 1)} y1="4" x2={4 + (hoverSite * 92) / (N - 1)} y2="36" className="waveCrosshair" />
                       <text x={hoverSite < N / 2 ? 4 + (hoverSite * 92) / (N - 1) + 2 : 4 + (hoverSite * 92) / (N - 1) - 2} y="7" textAnchor={hoverSite < N / 2 ? 'start' : 'end'} className="waveTooltipText">
-                        {`u=${hoverSite} · |ψ|²=${model.probability[hoverSite].toFixed(4)} · смесь=${model.classical[hoverSite].toFixed(4)}`}
+                        {`u=${hoverSite} · |ψ|²=${model.probability[hoverSite].toFixed(4)} · ${ru?'смесь':'mixture'}=${model.classical[hoverSite].toFixed(4)}`}
                       </text>
                     </g>
                   )}
@@ -313,8 +314,8 @@ export function WaveFunctionSimulation({ embedded = false }: { embedded?: boolea
               </article>
 
               <article className="waveAuxPanel">
-                <p className="waveChartTitle">Импульс |ψ̃(k)|²</p>
-                <svg viewBox="0 0 100 26" className="waveSvg waveMomentumSvg" role="img" aria-label="Спектр импульсов волновой функции">
+                <p className="waveChartTitle">{ru?'Импульс |ψ̃(k)|²':'Momentum |ψ̃(k)|²'}</p>
+                <svg viewBox="0 0 100 26" className="waveSvg waveMomentumSvg" role="img" aria-label={ru?'Спектр импульсов':'Momentum spectrum'}>
                   <line x1="4" y1="22" x2="96" y2="22" className="waveAxis" />
                   <line x1="50" y1="22" x2="50" y2="23.6" className="waveTick center" />
                   <text x="50" y="25.8" textAnchor="middle" className="waveAxisText">k = 0</text>
@@ -338,14 +339,14 @@ export function WaveFunctionSimulation({ embedded = false }: { embedded?: boolea
           </div>
 
           <div className="metricsGrid matterMetrics waveMetrics">
-            <div title="Сумма вероятностей по всем узлам решётки — правило Борна."><small>Нормировка Σ|ψ|²</small><strong>{model.normalization.toFixed(3)}</strong><span>правило Борна</span></div>
-            <div title="Полувариационное расстояние между |ψ|² и классической смесью пакетов."><small>Интерференция</small><strong>{(model.interference * 100).toFixed(1)}%</strong><span>отличие от смеси без фаз</span></div>
-            <div title="Круговое стандартное отклонение позиции в узлах решётки."><small>Δx</small><strong>{model.deltaX.toFixed(2)}</strong><span>разброс позиции</span></div>
-            <div title="Разброс импульса из спектра ДПФ."><small>Δp</small><strong>{model.deltaP.toFixed(2)}</strong><span>разброс импульса</span></div>
-            <div title="Аналог соотношения неопределённостей Гейзенберга."><small>Δx·Δp</small><strong>{product.toFixed(2)}</strong><span>{product >= bound ? `≥ ħ/2 = ${bound.toFixed(2)} — выполнено` : `ниже ħ/2 = ${bound.toFixed(2)}`}</span></div>
-            <div title="Узел решётки с максимальной вероятностью."><small>Пик |ψ|²</small><strong>u={model.peakSite}</strong><span>максимум {model.peakProbability.toFixed(3)}</span></div>
-            <div title="Часть с наибольшим весом (самое устойчивое отношение к центру)."><small>Устойчивое отношение</small><strong>A{model.strongestPart + 1}</strong><span>вес {(model.strongestWeight * 100).toFixed(0)}%</span></div>
-            <div title="Число гауссовых пакетов в суперпозиции."><small>Пакеты</small><strong>{parts - 1}</strong><span>вкладов в ψ</span></div>
+            <div title={ru?'Сумма вероятностей по всем узлам решётки — правило Борна.':'Norm Σ|ψ|² · Born rule'}><small>{ru?'Нормировка Σ|ψ|²':'Norm Σ|ψ|²'}</small><strong>{model.normalization.toFixed(3)}</strong><span>{ru?'правило Борна':'Born rule'}</span></div>
+            <div title={ru?'Полувариационное расстояние между |ψ|² и классической смесью пакетов.':'Interference · Difference from mixture'}><small>{ru?'Интерференция':'Interference'}</small><strong>{(model.interference * 100).toFixed(1)}%</strong><span>{ru?'отличие от смеси без фаз':'Difference from mixture'}</span></div>
+            <div title={ru?'Круговое стандартное отклонение позиции в узлах решётки.':'Δx · Position spread'}><small>Δx</small><strong>{model.deltaX.toFixed(2)}</strong><span>{ru?'разброс позиции':'Position spread'}</span></div>
+            <div title={ru?'Разброс импульса из спектра ДПФ.':'Δp · Momentum spread'}><small>Δp</small><strong>{model.deltaP.toFixed(2)}</strong><span>{ru?'разброс импульса':'Momentum spread'}</span></div>
+            <div title={ru?'Аналог соотношения неопределённостей Гейзенберга.':'Δx·Δp'}><small>Δx·Δp</small><strong>{product.toFixed(2)}</strong><span>{product >= bound ? `≥ ħ/2 = ${bound.toFixed(2)}` : `< ħ/2 = ${bound.toFixed(2)}`}</span></div>
+            <div title={ru?'Узел решётки с максимальной вероятностью.':'Peak |ψ|²'}><small>{ru?'Пик |ψ|²':'Peak |ψ|²'}</small><strong>u={model.peakSite}</strong><span>{ru?'максимум':'peak'} {model.peakProbability.toFixed(3)}</span></div>
+            <div title={ru?'Часть с наибольшим весом (самое устойчивое отношение к центру).':'Strongest link'}><small>{ru?'Устойчивое отношение':'Strongest link'}</small><strong>A{model.strongestPart + 1}</strong><span>{ru?'вес':'weight'} {(model.strongestWeight * 100).toFixed(0)}%</span></div>
+            <div title={ru?'Число гауссовых пакетов в суперпозиции.':'Packets · Terms in ψ'}><small>{ru?'Пакеты':'Packets'}</small><strong>{parts - 1}</strong><span>{ru?'вкладов в ψ':'Terms in ψ'}</span></div>
           </div>
         </div>
       </div>

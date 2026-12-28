@@ -18,14 +18,19 @@ relations, проверяемые вычислительные эксперим�
 | `papers/` | arXiv drafts, problem-solution papers, and patent-gated publication materials. |
 | `modeling/` | Python package `uwt-modeling` for relational simulation, verification, and forecasting experiments. |
 | `web-app/` | React/Vite web atlas served in the ecosystem as `uwt-web`. |
+| `docs/` | Development reference, product requirements, and original web-app plans. |
 | `donations-api/` | Lightweight Node.js API for donation/checkout integration. |
 | `archive/simple_explanation.md` | Public-friendly explanation layer (archived). |
 
 ## Quick Start: Modeling
 
+For the four-part relation graph, use the matching Balansis source checkout
+(1.3.0.dev0 or newer) beside UWT. The example assumes Python 3.12.
+
 ```bash
 cd modeling
-python -m pip install -e ".[test]"
+python -m pip install ../../Balansis -e ".[test]"
+python -c "from uwt_modeling import relation_graph; print(relation_graph([0,1,2,3], 1))"
 pytest
 uwt-model --steps 200 --parts 24 --out results/run.json
 ```
