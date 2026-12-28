@@ -5,7 +5,7 @@ import { BrowserPythonRunner } from './BrowserPythonRunner'
 import { MagicBrainSimulation } from './MagicBrainSimulation'
 
 export function MagicBrainPage() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const [activeDemo, setActiveDemo] = useState<MagicBrainDemoId>('textbrain')
   const demo = useMemo(() => magicBrainDemos.find((item) => item.id === activeDemo) || magicBrainDemos[0], [activeDemo])
 
@@ -15,7 +15,7 @@ export function MagicBrainPage() {
         <div>
           <p className="kicker">MagicBrain Platform</p>
           <h1>Machine Artificial General Intelligence Core Neurointerface</h1>
-          <p>Нейронный интерфейс ядра искусственного общего интеллекта. Направления исследований MagicBrain — SNN-память, genome-кодирование, NeuroGenesis, цифровые двойники, гибридная оркестрация, диагностика и Balansis ACT-арифметика.</p>
+          <p>{lang==='ru'?'Нейронный интерфейс ядра искусственного общего интеллекта. В проекте MagicBrain мы исследуем, как сети импульсных нейронов могут сохранять информацию. Меняй активность нейронов и наблюдай за связями в модели.':'MagicBrain explores how networks of spiking neurons might retain information. Change the neural activity and follow the connections in the model.'}</p>
         </div>
         <div className="magicStack">
           {magicBrainRoadmap.map((item, index) => <span key={item} style={{ '--i': index } as React.CSSProperties}>{item}</span>)}
@@ -30,9 +30,9 @@ export function MagicBrainPage() {
 
       <section className="magicDemoLab glass">
         <div className="sectionHeader compact">
-          <p className="kicker">Исполнимые демонстрации</p>
-          <h2>Возможности платформы MagicBrain</h2>
-          <p>Каждая демонстрация запускается прямо в браузере. Некоторые модули могут требовать расширенные зависимости — в таких случаях код показывает безопасный fallback и смысл API.</p>
+          <p className="kicker">{lang==='ru'?'Примеры на Python':'Python examples'}</p>
+          <h2>{lang==='ru'?'Как работает MagicBrain':'How MagicBrain works'}</h2>
+          <p>{lang==='ru'?'Примеры выполняются в браузере. Для некоторых модулей нужны пакеты, которые могут быть недоступны в браузере.':'The examples run in your browser. Some modules require packages that may be unavailable here.'}</p>
         </div>
 
         <div className="taskTabs magicDemoTabs">

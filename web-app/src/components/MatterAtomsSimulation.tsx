@@ -77,7 +77,7 @@ export function MatterAtomsSimulation() {
   return <section className="atomLab" aria-label={ru?'Симуляция вещества':'Matter simulation'}>
     <div className="chamber">
       <canvas ref={canvas} className="matterView" tabIndex={0}
-        aria-label={ru?'Вращайте сцену стрелками, пробел даёт импульс':'Rotate using arrows and press space to apply a pulse'}
+        aria-label={ru?'Поверни образец стрелками. Нажми пробел, чтобы дать частице импульс.':'Rotate the sample with the arrow keys. Press Space to give a particle a pulse.'}
         onPointerDown={e=>{
           start.current={x:e.clientX,y:e.clientY,dx:angle.current.x,dy:angle.current.y}
           e.currentTarget.setPointerCapture(e.pointerId)
@@ -106,11 +106,11 @@ export function MatterAtomsSimulation() {
           draw.current()
         }}/>
       <span className="telemetry">{count} {ru?'частиц':'particles'} · t = {metrics.time}</span>
-      <span className="viewportHelp">{ru?'Тяните для вращения · Нажмите на частицу для импульса':'Drag to orbit · Tap a particle to pulse'}</span>
+      <span className="viewportHelp">{ru?'Потяни, чтобы повернуть · Нажми на частицу для импульса':'Drag to orbit · Tap a particle to pulse'}</span>
     </div>
     <aside className="materialPanel">
       <h2>{ru?'Вещество':'Matter'}</h2>
-      <p>{ru?'Нагрейте образец и посмотрите, как меняется число ближайших соседей.':'Heat the sample to see how the number of close neighbours changes.'}</p>
+      <p>{ru?'Нагрей образец. Как изменится среднее число соседей у каждой частицы?':'Heat the sample. How does the average number of neighbours per particle change?'}</p>
       <div className="phaseSwitch">
         {phases.map((item,i)=><button key={item} aria-pressed={phase===item} onClick={()=>reset(item)}>{labels[i]}</button>)}
       </div>
@@ -133,7 +133,7 @@ export function MatterAtomsSimulation() {
         <div><dt>{ru?'Кинетическая энергия на частицу':'Kinetic energy per particle'}</dt><dd>{metrics.energy}</dd></div>
       </dl>
       <details><summary>{ru?'Как устроена модель':'About this model'}</summary>
-        <p>{ru?'Условные единицы. Пресеты меняют исходную плотность и нагрев. Частицы отталкиваются при r < 1 и притягиваются до r = 1,5. Контакт регистрируется при r < 1,32. Нагрев задаёт целевую скорость движения. Это учебная модель, эксперимент не доказывает UWT.':'Reduced units. Presets change starting density and heat. Repulsion below r = 1 changes to attraction up to 1.5. Contacts count pairs closer than 1.32. Heat sets a target speed. An educational model, not evidence for UWT.'}</p>
+        <p>{ru?'В каждом режиме свои начальная плотность и нагрев. Нагрев задаёт скорость, к которой стремятся частицы. Расстояние r измеряется в условных единицах. При r < 1 частицы отталкиваются, от 1 до 1,5 притягиваются. Модель считает пару контактом при r < 1,32. Этот учебный опыт не доказывает гипотезу UWT.':'Each mode sets an initial density and heat level. Heat sets a target speed. Distances use model units. Particles repel at r < 1 and attract between 1 and 1.5. A pair counts as a contact when r < 1.32. This teaching model cannot verify the UWT hypothesis.'}</p>
       </details>
     </aside>
   </section>

@@ -1,62 +1,45 @@
 #!/usr/bin/env node
-/**
- * Пост-билд пререндер для SEO: для каждого SPA-маршрута создаёт
- * dist/<route>/index.html — копию собранного index.html с правильными
- * title/description/canonical/OG и видимым <noscript>-описанием раздела.
- *
- * ВНИМАНИЕ: таблица маршрутов дублирует src/data/navigation.ts (RU-вариант,
- * канонический для краулеров). При изменении навигации обновить и здесь.
- */
+// Reuse the React application's metadata without opening a port or emitting
+// a server bundle. Only the reviewed public routes below get an HTML page.
+import { createServer } from 'vite'
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const distDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
-const siteUrl = 'https://uwt.xteam.pro'
+const vite = await createServer({
+  configFile: false,
+  server: { middlewareMode: true, watch: null, hmr: false },
+  optimizeDeps: { noDiscovery: true },
+})
+const { tabMetadata, tabPaths, navigationTabs, tabFromPath, jsonLd, siteUrl, reading } = await (async () => {
+  try {
+    return {
+      ...await vite.ssrLoadModule('/src/data/navigation.ts'),
+      ...await vite.ssrLoadModule('/src/data/reading.ts'),
+      ...await vite.ssrLoadModule('/src/data/seo.ts'),
+    }
+  } finally {
+    await vite.close()
+  }
+})()
 
-const routes = [
-  {
-    path: '/examples',
-    title: 'UWT Мини-вселенные',
-    description:
-      'Набор интерактивных визуализаторов в UWT: реляционные модели материи, электрона, ДНК и волновой функции с управлением параметров и демонстрацией вычислительных эффектов.',
-  },
-  {
-    path: '/act',
-    title: 'UWT · АКТ / Balansis',
-    description:
-      'Практика компенсационной точной арифметики и теории АКТ в связке с Unified Whole Theory: связь теории, устойчивости и вычислительных моделей.',
-  },
-  {
-    path: '/bridge',
-    title: 'UWT · Связь АКТ и UWT',
-    description:
-      'Мост между АКТ / Balansis и Unified Whole Theory: единый взгляд на компенсацию, отношения и реляционные модели для единой теоретической рамки.',
-  },
-  {
-    path: '/magicbrain',
-    title: 'MagicBrain в контексте UWT',
-    description:
-      'Как MetaBrain и архитектура MAGIC интегрируются с Unified Whole Theory: визуализация связей, идеи когнитивного слоя и взаимосвязи с реляционными моделями.',
-  },
-  {
-    path: '/graph',
-    title: 'Граф исследований UWT',
-    description: 'Интерактивная карта связей между UWT, Balansis, MagicBrain и ANU.',
-  },
-  {
-    path: '/donate',
-    title: 'Поддержать проект UWT',
-    description:
-      'Поддержите развитие атласа Unified Whole Theory: развитие визуализаторов, монографии и научно-исследовательской инфраструктуры проекта.',
-  },
-  {
-    path: '/monograph',
-    title: 'Монография Unified Whole Theory',
-    description:
-      'Полный текст и структура монографии Теории Единого Целого на сайте UWT: формулы, определения и связки с визуальными моделями.',
-  },
-]
+const introductions = {
+  '/': 'У одной частицы нет соседей. Две частицы образуют одну пару, а три уже образуют три пары. В модели UWT изменения расстояний между парами дают меру времени. Вопрос о том, описывает ли такая модель физический мир, остаётся открытым.',
+  '/examples/': 'В модели вещества близкие пары частиц считаются контактами. При нагреве можно проследить, как меняется их число. В остальных шести моделях можно исследовать отношения, волны, электроны, ДНК, нейроны и память MagicBrain. Для управления моделями нужен JavaScript.',
+  '/act/': 'Попробуй посчитать (10¹⁶ + 1) − 10¹⁶. Точный ответ равен единице. В обычной арифметике float64 первая сумма округляется до 10¹⁶, поэтому после вычитания остаётся ноль. Компенсированное сложение отдельно учитывает потерянную часть.',
+  '/bridge/': 'В модели UWT для каждой пары частиц можно вычислить изменение расстояния. Если сложить множество таких величин, мелкие слагаемые легко потерять при округлении. Balansis помогает оценить вклад таких потерь в результат.',
+  '/magicbrain/': 'В симуляции одни связи активны в данный момент, другие считаются устойчивыми по правилам модели. Сравнение двух групп помогает исследовать идею памяти в сети. Этот опыт не измеряет память человека.',
+  '/graph/': 'Balansis помогает учитывать ошибки округления. UWT описывает отношения между частями системы. MagicBrain моделирует сеть нейронов, а ANU исследует, как агенты действуют вместе.',
+  '/donate/': 'На странице поддержки можно выбрать сумму от 1 доллара США. Оплата проходит через Stripe Checkout. Чтобы открыть форму, включи JavaScript и обнови страницу.',
+  '/monograph/': 'Монография начинается с вопросов о сознании и материи. Далее автор вводит понятия части и отношения, разбирает метрику и время, а затем исследует механические модели. Для чтения глав с формулами в атласе нужен JavaScript.',
+}
+const routes = Object.entries(introductions).map(([path, introduction]) => {
+  const id = tabFromPath(path)
+  if (tabPaths[id] !== path) throw new Error('Unknown public route: ' + path)
+  const meta = tabMetadata[id]
+  return { id, path, introduction, title: meta.title.ru, description: meta.description.ru, keywords: meta.keywords.ru }
+})
 
 const escapeHtml = (value) =>
   value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
@@ -71,9 +54,9 @@ const setMetaContent = (html, pattern, replacement) => {
 // Only publish the reviewed static documents and Vite assets. In particular,
 // hidden source maps are still separate public files if copied into dist.
 const documents = new Set([
-  'index.html', 'ecosystem.html', 'favicon.svg', 'og-image.png', 'og-image.svg',
+  'ecosystem.html', 'favicon.svg', 'og-image.png', 'og-image.svg',
   'robots.txt', 'site.webmanifest', 'sitemap.xml',
-  ...routes.map(route => route.path.slice(1) + '/index.html'),
+  ...routes.map(route => join(route.path.slice(1), 'index.html')),
 ])
 function checkFiles(directory, prefix = '') {
   for (const item of readdirSync(directory, {withFileTypes:true})) {
@@ -97,6 +80,12 @@ function checkFiles(directory, prefix = '') {
 checkFiles(distDir)
 
 const template = readFileSync(join(distDir, 'index.html'), 'utf8')
+const sitemap = readFileSync(join(distDir, 'sitemap.xml'), 'utf8')
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1])
+const expected = [...routes.map(route => siteUrl + route.path), siteUrl + '/ecosystem.html']
+if (urls.length !== expected.length || expected.some(url => !urls.includes(url))) {
+  throw new Error('The sitemap must list each public canonical URL exactly once')
+}
 
 for (const route of routes) {
   const canonical = `${siteUrl}${route.path}`
@@ -110,6 +99,7 @@ for (const route of routes) {
     /(<meta\s+name="description"\s+content=")[^"]*(")/,
     `$1${description}$2`,
   )
+  html = setMetaContent(html, /(<meta\s+name="keywords"\s+content=")[^"]*(")/, `$1${escapeHtml(route.keywords.join(', '))}$2`)
   html = setMetaContent(html, /(<meta\s+property="og:title"\s+content=")[^"]*(")/, `$1${title}$2`)
   html = setMetaContent(html, /(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${description}$2`)
   html = setMetaContent(html, /(<meta\s+property="og:url"\s+content=")[^"]*(")/, `$1${canonical}$2`)
@@ -118,13 +108,39 @@ for (const route of routes) {
   html = setMetaContent(html, /(<link rel="canonical" href=")[^"]*(")/, `$1${canonical}$2`)
   html = setMetaContent(html, /(<link rel="alternate" hreflang="ru" href=")[^"]*(")/, `$1${canonical}$2`)
 
-  const noscript = `<noscript><section style="max-width:70ch;margin:3rem auto;padding:0 1rem;font-family:sans-serif"><h1>${title}</h1><p>${description}</p><p><a href="/">Unified Whole Theory — главная</a></p></section></noscript>`
-  html = html.replace('<div id="root"></div>', `<div id="root"></div>\n    ${noscript}`)
+  html = setMetaContent(html, /(<link rel="alternate" hreflang="x-default" href=")[^"]*(")/, `$1${canonical}$2`)
+  const data = jsonLd(route.id, 'ru').replaceAll('<', '\\u003c')
+  html = setMetaContent(html, /(<script id="seo-jsonld" type="application\/ld\+json">)\{\}(<\/script>)/, `$1${data}$2`)
+
+  const links = routes.map(item => {
+    const current = item.id === route.id ? ' aria-current="page"' : ''
+    const label = navigationTabs.find(tab => tab.id === item.id).label.ru
+    return `<a href="${siteUrl}${item.path}"${current}>${escapeHtml(label)}</a>`
+  }).join(' ')
+  const theory = route.id === 'monograph'
+    ? '<p><a href="https://github.com/AndrewHakmi/UWT/tree/main/theory">Материалы монографии на GitHub</a></p>'
+    : ''
+  const guide = reading[route.id]
+  const sections = guide.sections.map(({ heading, paragraphs }) =>
+    `<section><h3>${escapeHtml(heading)}</h3>${paragraphs.map(text => `<p>${escapeHtml(text)}</p>`).join('')}</section>`,
+  ).join('')
+  const intro = `<main class="atlasIntro">
+    <h1>${title}</h1>
+    <p>${description}</p>
+    <p>${escapeHtml(route.introduction)}</p>
+    <h2>${escapeHtml(guide.title)}</h2>
+    ${sections}
+    ${theory}
+    <nav aria-label="Разделы UWT">${links}</nav>
+    <a href="https://science.xteam.pro/uwt/">Новая Реальность</a>
+  </main>`
+  html = setMetaContent(html, /<div id="root"><\/div>/, `<div id="root">${intro}</div>`)
 
   const outDir = join(distDir, route.path.slice(1))
   mkdirSync(outDir, { recursive: true })
   writeFileSync(join(outDir, 'index.html'), html)
-  console.log(`prerendered ${route.path} -> dist${route.path}/index.html`)
+  console.log(`prerendered ${route.path} -> dist${route.path}index.html`)
 }
 
+checkFiles(distDir)
 console.log(`prerender: ${routes.length} routes done`)

@@ -297,9 +297,9 @@ export function MiniUniverseCanvas({
       <div className="centerReadout">
         <span>{ru?'Система отношений · Центр':'Relational model · Centre'}</span>
         <strong>{parts > 0 ? `A${model.normalizedCenter + 1}` : '∅'}</strong>
-        <small>{model.hasRelations ? (ru?'Тяните сцену для вращения. Сдвиг центра меняет расстояния.':'Drag to orbit. Moving the centre changes distances.') : (ru?'Без отношений пространство, время и скорость равны нулю':'Without relations, space, time and speed are zero')}</small>
+        <small>{model.hasRelations ? (ru?'Потяни за сцену, чтобы её повернуть. Сдвиг центра меняет расстояния.':'Drag to orbit. Moving the centre changes distances.') : (ru?'В этой модели без связей размерность, время и скорость равны нулю':'Without links, dimension, time and speed are zero in this model')}</small>
       </div>
-      <svg viewBox="0 0 100 100" className="universeSvg lattice" role="img" aria-label="UWT вычислитель отношений" onPointerMove={rotateByDrag}>
+      <svg viewBox="0 0 100 100" className="universeSvg lattice" role="img" aria-label={ru?'Связи между частями в модели UWT':'Relations between parts in the UWT model'} onPointerMove={rotateByDrag}>
         <defs>
           <radialGradient id="nodeGlow"><stop offset="0" stopColor="#f4f1e8" /><stop offset="1" stopColor="#155982" /></radialGradient>
           <radialGradient id="centerGlow"><stop offset="0" stopColor="#fff9cf" /><stop offset="1" stopColor="#ff7f21" /></radialGradient>
@@ -328,17 +328,17 @@ export function MiniUniverseCanvas({
         ))}
       </svg>
       <div className="metricsGrid expanded physicsGrid">
-        <div title={ru?'Сколько независимых направлений различимости возникает из отношений.':'Dimensions · Independent axes'}><small>{ru?'Размерность пространства':'Dimensions'}</small><strong>{model.metrics.spaceDimension}D</strong><span>{ru?'независимые направления':'Independent axes'}</span></div>
-        <div title={ru?'Суммарное изменение расстояний между состояниями; если изменений нет, время равно нулю.':'Time ΔS · Distance change'}><small>{ru?'Время ΔS':'Time ΔS'}</small><strong>{model.metrics.time.toFixed(2)}</strong><span>{ru?'мера изменения отношений':'Distance change'}</span></div>
+        <div title={ru?'Сколько независимых направлений есть в модели.':'Dimensions · Independent axes'}><small>{ru?'Размерность пространства':'Dimensions'}</small><strong>{model.metrics.spaceDimension}D</strong><span>{ru?'независимые направления':'Independent axes'}</span></div>
+        <div title={ru?'Сумма изменений расстояний между двумя состояниями.':'Time ΔS · Distance change'}><small>{ru?'Время ΔS':'Time ΔS'}</small><strong>{model.metrics.time.toFixed(2)}</strong><span>{ru?'мера изменения отношений':'Distance change'}</span></div>
         <div title={ru?'Среднее расстояние от выбранного центра до связанных с ним частей.':'Mean distance · d = F(R)'}><small>{ru?'Среднее расстояние':'Mean distance'}</small><strong>{model.metrics.meanDistance.toFixed(2)}</strong><span>d = F(R)</span></div>
         <div title={ru?'Средняя скорость как изменение расстояния между соседними состояниями.':'Mean speed · Per step'}><small>{ru?'Средняя скорость':'Mean speed'}</small><strong>{model.metrics.meanVelocity.toFixed(2)}</strong><span>{ru?'|Δd| за шаг':'Per step'}</span></div>
-        <div title={ru?'Масса выводится из устойчивости: чем меньше скачут отношения, тем выше масса.':'Total mass · From stability'}><small>{ru?'Масса системы':'Total mass'}</small><strong>{model.metrics.totalMass.toFixed(2)}</strong><span>{ru?'из устойчивости связей':'From stability'}</span></div>
+        <div title={ru?'Чем устойчивее связи части, тем больше её масса в модели.':'Total mass · From stability'}><small>{ru?'Масса системы':'Total mass'}</small><strong>{model.metrics.totalMass.toFixed(2)}</strong><span>{ru?'из устойчивости связей':'From stability'}</span></div>
         <div title={ru?'Сумма кинетической и потенциальной частей отношений.':'Energy · K + P'}><small>{ru?'Энергия':'Energy'}</small><strong>{model.metrics.totalEnergy.toFixed(2)}</strong><span>{ru?'K + P отношений':'K + P'}</span></div>
-        <div title={ru?'Количество связей с малой дистанцией и малым изменением: модель устойчивой структуры.':'Stable links · Structure'}><small>{ru?'Устойчивые структуры':'Stable links'}</small><strong>{model.metrics.stableCount}</strong><span>{ru?'память/форма системы':'Structure'}</span></div>
-        <div title={ru?'Компенсационный остаток суммирования в духе ACT/Balansis.':'ACT compensation · Rounding error'}><small>ACT compensation</small><strong>{model.metrics.compensation.toExponential(1)}</strong><span>{ru?'аудит численной потери':'Rounding error'}</span></div>
+        <div title={ru?'Количество связей с малой дистанцией и малым изменением: модель устойчивой структуры.':'Stable links · Structure'}><small>{ru?'Устойчивые структуры':'Stable links'}</small><strong>{model.metrics.stableCount}</strong><span>{ru?'близкие пары':'Structure'}</span></div>
+        <div title={ru?'Поправка, которую учитывает модель при сложении.':'ACT compensation · Rounding error'}><small>{ru?'Поправка ACT':'ACT correction'}</small><strong>{model.metrics.compensation.toExponential(1)}</strong><span>{ru?'при сложении':'Rounding error'}</span></div>
         <div title={ru?'Оценка потенциальной энергии следующего состояния при motion + 1.':'Forecast P · Potential'}><small>{ru?'Прогноз P':'Forecast P'}</small><strong>{model.metrics.predictedEnergy.toFixed(2)}</strong><span>{ru?'следующий шаг':'Potential'}</span></div>
-        <div title={ru?'Оценка среднего расстояния следующего состояния.':'Forecast d · Mean distance'}><small>{ru?'Прогноз d':'Forecast d'}</small><strong>{model.metrics.predictedMeanDistance.toFixed(2)}</strong><span>{ru?'будущее d':'Mean distance'}</span></div>
-        <div title={ru?'Углы камеры; меняют только вид, не физику.':'Rotation · View only'}><small>{ru?'Поворот':'Rotation'}</small><strong>{rotation.x},{rotation.y},{rotation.z}</strong><span>{ru?'только визуальная проекция':'View only'}</span></div>
+        <div title={ru?'Оценка среднего расстояния следующего состояния.':'Forecast d · Mean distance'}><small>{ru?'Прогноз d':'Forecast d'}</small><strong>{model.metrics.predictedMeanDistance.toFixed(2)}</strong><span>{ru?'следующий шаг':'Mean distance'}</span></div>
+        <div title={ru?'Поворот камеры меняет только вид.':'Rotation · View only'}><small>{ru?'Поворот':'Rotation'}</small><strong>{rotation.x},{rotation.y},{rotation.z}</strong><span>{ru?'только визуальная проекция':'View only'}</span></div>
         <div title={ru?'Физическое смещение выбранной части относительно остальных.':'Centre offset · Changes relations'}><small>{ru?'Сдвиг центра':'Centre offset'}</small><strong>{centerOffset.x},{centerOffset.y},{centerOffset.z}</strong><span>{ru?'пересчитывает R':'Changes relations'}</span></div>
         <div title={ru?'Полное количество парных отношений между частями.':'Relations · n(n−1)/2'}><small>{ru?'Всего отношений':'Relations'}</small><strong>{model.relations.length}</strong><span>n(n−1)/2</span></div>
       </div>

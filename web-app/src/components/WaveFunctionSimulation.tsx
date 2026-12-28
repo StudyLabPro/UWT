@@ -207,32 +207,32 @@ export function WaveFunctionSimulation({ embedded = false }: { embedded?: boolea
   return (
     <section className={embedded ? 'waveLab embeddedVisualizer visualizerShell' : 'waveLab visualizerShell'}>
       <div className="sectionHeader compact visualizerHeader">
-        <p className="kicker">Визуализация ψ · демо</p>
+        <p className="kicker">{ru?'Волновая функция ψ':'Wave function ψ'}</p>
         <h2>{ru?'Интерференция волн':'Wave interference'}</h2>
-        <p>{ru?'Меняйте длину истории. Высота луча показывает вероятность, цвет — фазу волновой функции в каждом из 64 узлов.':'Change the history length. Bar height shows probability and colour shows phase at each of the 64 sites.'}</p>
+        <p>{ru?'Измени число шагов. В каждом из 64 узлов высота луча показывает вероятность, а цвет — фазу волновой функции.':'Change the number of steps. At each of the 64 sites, bar height shows probability and colour shows phase.'}</p>
       </div>
 
       <div className="visualizerGrid labGrid">
         <div className="controlPanel glass visualizerControls">
-          <label>{ru?'Части':'Parts'} <strong>{parts}</strong><span>{ru?'Сколько частей строит суперпозицию; каждая часть кроме центра даёт один волновой пакет.':'Each part except the centre contributes a wave packet.'}</span><RangeControl min={2} max={24} value={parts} onChange={setParts} /></label>
-          <label>{ru?'Шаги истории':'History steps'} <strong>{steps}</strong><span>{ru?'Длина истории отношений: действие S и устойчивость w накапливаются по шагам — фазы «закручиваются» со временем.':'Track how phase changes as the history grows.'}</span><RangeControl min={1} max={200} value={steps} onChange={setSteps} /></label>
-          <label>{ru?'Центр описания':'Reference part'} <strong>A{center + 1}</strong><span>{ru?'Часть, «глазами» которой строится ψ; все отношения считаются относительно неё.':'The selected origin for ψ.'}</span><RangeControl min={0} max={parts - 1} value={center} onChange={setCenterRaw} /></label>
-          <label>{ru?'Постоянная ħ eff':'Effective ħ'} <strong>{hbar.toFixed(1)}</strong><span>{ru?'Делитель фазы e^(iS/ħ): меньше ħ — быстрее вращаются фазы и резче интерференция.':'Lower values rotate phases faster.'}</span><RangeControl min={2} max={40} value={hbarX10} onChange={setHbarX10} /></label>
-          <label>{ru?'Ширина пакета σ':'Packet width σ'} <strong>{sigma.toFixed(1)}</strong><span>{ru?'Ширина гауссова пакета вокруг каждой части: уже пакет — точнее позиция, шире разброс импульса.':'A narrower packet localises position.'}</span><RangeControl min={5} max={50} value={sigmaX10} onChange={setSigmaX10} /></label>
-          <label>{ru?'Сценарий':'Scenario seed'} <strong>{scenario}</strong><span>{ru?'Зерно генератора истории: детерминированно порождает новую вселенную отношений.':'Choose a repeatable history.'}</span><RangeControl min={0} max={999} value={scenario} onChange={setScenario} /></label>
+          <label>{ru?'Части':'Parts'} <strong>{parts}</strong><span>{ru?'Каждая часть, кроме центра, добавляет один волновой пакет.':'Each part except the centre contributes a wave packet.'}</span><RangeControl min={2} max={24} value={parts} onChange={setParts} /></label>
+          <label>{ru?'Шаги истории':'History steps'} <strong>{steps}</strong><span>{ru?'Проследи, как меняется фаза с каждым шагом.':'Track how phase changes as the history grows.'}</span><RangeControl min={1} max={200} value={steps} onChange={setSteps} /></label>
+          <label>{ru?'Центр описания':'Reference part'} <strong>A{center + 1}</strong><span>{ru?'Модель отсчитывает расстояния от выбранной части.':'The selected origin for ψ.'}</span><RangeControl min={0} max={parts - 1} value={center} onChange={setCenterRaw} /></label>
+          <label>{ru?'Постоянная ħ eff':'Effective ħ'} <strong>{hbar.toFixed(1)}</strong><span>{ru?'Чем меньше ħ, тем быстрее меняется фаза.':'Lower values rotate phases faster.'}</span><RangeControl min={2} max={40} value={hbarX10} onChange={setHbarX10} /></label>
+          <label>{ru?'Ширина пакета σ':'Packet width σ'} <strong>{sigma.toFixed(1)}</strong><span>{ru?'Чем уже пакет, тем точнее задано положение части.':'A narrower packet localises position.'}</span><RangeControl min={5} max={50} value={sigmaX10} onChange={setSigmaX10} /></label>
+          <label>{ru?'Сценарий':'Scenario seed'} <strong>{scenario}</strong><span>{ru?'Один и тот же номер воспроизводит ту же историю.':'Choose a repeatable history.'}</span><RangeControl min={0} max={999} value={scenario} onChange={setScenario} /></label>
           <div className="formulaBox">ψ(u) = Σⱼ √wⱼ · e^(iSⱼ/ħ) · K(u−xⱼ)</div>
         </div>
 
         <div className="waveStage visualizerStage">
           <PhaseSweep labels={['История', 'History']} value={steps} change={setSteps} min={1} max={200} />
           <div className="waveViewport">
-            <article className="wavePrimaryPanel" aria-label="Главный экран волновой функции">
+            <article className="wavePrimaryPanel" aria-label={ru?'Волновая функция':'Wave function'}>
               <div className="wavePanelHeader">
                 <span>ψ ENGINE</span>
-                <strong>Z₆₄ · phase ring</strong>
+                <strong>Z₆₄ · {ru?'кольцо фаз':'phase ring'}</strong>
                 <small>{parts - 1} {ru?'пакетов · пик':'packets · peak'} u={model.peakSite}</small>
               </div>
-              <svg viewBox="0 0 100 92" className="waveSvg waveOrbitalSvg" role="img" aria-label="Плотность вероятности и фаза волновой функции на круговой решётке">
+              <svg viewBox="0 0 100 92" className="waveSvg waveOrbitalSvg" role="img" aria-label={ru?'Вероятность и фаза на кольце':'Probability and phase on a ring'}>
                 <circle cx="50" cy="46" r="26" className="waveRing" />
                 {model.probability.map((value, u) => {
                   const angle = (u / N) * 2 * Math.PI - Math.PI / 2
@@ -249,7 +249,7 @@ export function WaveFunctionSimulation({ embedded = false }: { embedded?: boolea
                       strokeWidth="1.1"
                       strokeLinecap="round"
                     >
-                      <title>{`u=${u} · |ψ|²=${value.toFixed(4)} · фаза=${model.phase[u].toFixed(2)} рад`}</title>
+                      <title>{`u=${u} · |ψ|²=${value.toFixed(4)} · ${ru?'фаза':'phase'}=${model.phase[u].toFixed(2)} ${ru?'рад':'rad'}`}</title>
                     </line>
                   )
                 })}
@@ -259,7 +259,7 @@ export function WaveFunctionSimulation({ embedded = false }: { embedded?: boolea
                   return (
                     <g key={j}>
                       <circle cx={50 + Math.cos(angle) * 22} cy={46 + Math.sin(angle) * 22} r={isCenter ? 2 : 1.3} className={isCenter ? 'wavePart center' : 'wavePart'}>
-                        <title>{isCenter ? `A${j + 1} — центр описания` : `часть A${j + 1}, узел ${position}`}</title>
+                        <title>{isCenter ? `A${j + 1} · ${ru?'центр':'origin'}` : `A${j + 1} · ${ru?'узел':'site'} ${position}`}</title>
                       </circle>
                     </g>
                   )
@@ -287,7 +287,7 @@ export function WaveFunctionSimulation({ embedded = false }: { embedded?: boolea
                   viewBox="0 0 100 40"
                   className="waveSvg waveDensitySvg"
                   role="img"
-                  aria-label="Сравнение квантовой плотности вероятности с классической смесью пакетов"
+                  aria-label={ru?'Сравнение вероятностей с учётом фазы и без неё':'Probabilities with and without phase'}
                   onMouseMove={(event) => {
                     const box = event.currentTarget.getBoundingClientRect()
                     const relative = ((event.clientX - box.left) / box.width) * 100
@@ -315,7 +315,7 @@ export function WaveFunctionSimulation({ embedded = false }: { embedded?: boolea
 
               <article className="waveAuxPanel">
                 <p className="waveChartTitle">{ru?'Импульс |ψ̃(k)|²':'Momentum |ψ̃(k)|²'}</p>
-                <svg viewBox="0 0 100 26" className="waveSvg waveMomentumSvg" role="img" aria-label="Спектр импульсов волновой функции">
+                <svg viewBox="0 0 100 26" className="waveSvg waveMomentumSvg" role="img" aria-label={ru?'Спектр импульсов':'Momentum spectrum'}>
                   <line x1="4" y1="22" x2="96" y2="22" className="waveAxis" />
                   <line x1="50" y1="22" x2="50" y2="23.6" className="waveTick center" />
                   <text x="50" y="25.8" textAnchor="middle" className="waveAxisText">k = 0</text>

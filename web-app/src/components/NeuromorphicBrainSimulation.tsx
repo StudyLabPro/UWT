@@ -70,26 +70,26 @@ export function NeuromorphicBrainSimulation({ embedded = false }: { embedded?: b
   return (
     <section className={embedded ? 'brainLab embeddedVisualizer visualizerShell' : 'brainLab visualizerShell'}>
       <div className="sectionHeader compact visualizerHeader">
-        <p className="kicker">Третий визуализатор · нейроморфные сети</p>
+        <p className="kicker">{ru?'Нейроморфная сеть':'Neuromorphic network'}</p>
         <h2>{ru?'Активность нейронов':'Neural activity'}</h2>
-        <p>{ru?'Выберите нейрон и запустите модель. Проследите, как меняется число импульсных связей в разных режимах.':'Select a neuron and press Play. Compare the number of active connections across modes.'}</p>
+        <p>{ru?'Выбери нейрон и нажми «Пуск». В каком режиме больше связей передают импульсы?':'Select a neuron and press Play. Which mode has the most active links?'}</p>
       </div>
 
       <div className="visualizerGrid brainGrid">
         <div className="brainControls glass visualizerControls">
-          <label>{ru?'Нейроны':'Neurons'} <strong>{neuronsCount}</strong><span>{ru?'Количество узлов сети; больше нейронов — больше возможных синаптических отношений.':'Number of nodes in the network.'}</span><RangeControl min={8} max={96} value={neuronsCount} onChange={setNeuronsCount} /></label>
+          <label>{ru?'Нейроны':'Neurons'} <strong>{neuronsCount}</strong><span>{ru?'Чем больше нейронов, тем больше возможных связей.':'Number of nodes in the network.'}</span><RangeControl min={8} max={96} value={neuronsCount} onChange={setNeuronsCount} /></label>
           <label>{ru?'Активность':'Activity'} <strong>{activity}</strong><span>{ru?'Уровень возбуждения: чем выше, тем больше нейронов и связей переходят в импульсный режим.':'Vary excitation and watch active links.'}</span><RangeControl min={0} max={100} value={activity} onChange={setActivity} /></label>
-          <label>{ru?'Локальный центр':'View centre'} <strong>N{viewCenter + 1}</strong><span>{ru?'Нейрон, относительно которого подсвечиваются связи; аналог центра описания в UWT.':'Highlights the selected neuron and its links.'}</span><RangeControl min={0} max={Math.max(0, neuronsCount - 1)} value={viewCenter} onChange={setViewCenter} /></label>
+          <label>{ru?'Локальный центр':'View centre'} <strong>N{viewCenter + 1}</strong><span>{ru?'Выбери нейрон, чтобы подсветить его связи.':'Highlights the selected neuron and its links.'}</span><RangeControl min={0} max={Math.max(0, neuronsCount - 1)} value={viewCenter} onChange={setViewCenter} /></label>
           <label>{ru?'Режим сети':'Network mode'} <span>{ru?'Покой, фокус, память и перегрузка меняют порог возбуждения, пластичность и устойчивость связей.':'Each mode sets threshold and plasticity.'}</span></label>
           <div className="phaseButtons">
             {(['rest', 'focus', 'memory', 'overload'] as Mode[]).map((item) => <button key={item} type="button" className={mode === item ? 'active' : ''} onClick={() => setMode(item)}>{ru?modeLabels[item]:item}</button>)}
           </div>
-          <div className="formulaBox">{ru?'нейронная мысль = устойчивый путь импульсов':'Active links carry spikes'}</div>
+          <div className="formulaBox">{ru?'Активные связи передают импульсы':'Active links carry spikes'}</div>
         </div>
 
         <div className="brainStage visualizerStage">
           <PhaseSweep labels={['Активность', 'Activity']} value={activity} change={setActivity} />
-          <svg viewBox="0 0 100 100" className="brainSvg" role="img" aria-label="Нейроморфная сеть мозга">
+          <svg viewBox="0 0 100 100" className="brainSvg" role="img" aria-label={ru?'Нейроны и их связи':'Neurons and their connections'}>
             <defs>
               <radialGradient id="neuronGlow"><stop offset="0" stopColor="#f4f1e8" /><stop offset="0.45" stopColor="#7ee0b8" /><stop offset="1" stopColor="#2f80ed" /></radialGradient>
               <filter id="softGlow"><feGaussianBlur stdDeviation="1.4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
